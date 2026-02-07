@@ -65,8 +65,10 @@ public:
 	 * @brief resets the position smoother at the current position with zero velocity and acceleration.
 	 *
 	 * @param position [m] (NED) local vehicle position
+	 * @param velocity [m/s] local vehicle velocity
+	 * @param acceleration [m/s^2] local vehicle acceleration
 	 */
-	void resetPositionSmoother(const matrix::Vector3f &position);
+	void resetPositionSmoother(const matrix::Vector3f &position, const matrix::Vector3f &velocity, const matrix::Vector3f &acceleration);
 
 	/**
 	 * @brief resets the heading smoother at the current heading with zero heading rate and acceleration.
@@ -81,11 +83,13 @@ public:
 	 *
 	 * @param[in] dt [s] time since last control update
 	 * @param[in] position [m] (NED) local vehicle position
+	 * @param[in] velocity [m/s] local vehicle velocity
+	 * @param[in] acceleration [m/s^2] local vehicle acceleration
 	 * @param[in] heading [rad] (from North) vehicle heading
 	 * @param[in] goto_setpoint struct containing current go-to setpoints
 	 * @param[out] trajectory_setpoint struct containing trajectory (tracking) setpoints
 	 */
-	void update(const float dt, const matrix::Vector3f &position, const float heading);
+	void update(const float dt, const matrix::Vector3f &position, const matrix::Vector3f &velocity, const matrix::Vector3f &acceleration, const float heading);
 
 	// Setting all parameters from the outside saves 300bytes flash
 	void setParamMpcAccHor(const float param_mpc_acc_hor) { _param_mpc_acc_hor = param_mpc_acc_hor; }
