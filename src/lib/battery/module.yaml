@@ -191,11 +191,10 @@ parameters:
                     The temperature at which a battery over-temperature fault
                     will be declared, warning the user and advising immediate
                     landing. Note that depending on the vehicle setup, this is
-                    the battery or the power module temperature. Set to 0 to
-                    disable.
+                    the battery or the power module temperature.
             type: float
             unit: celcius
             min: 0.0
             decimal: 1
             increment: 1.0
-            default: 0.0
+            default: 10000.0

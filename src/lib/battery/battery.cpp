@@ -331,7 +331,7 @@ uint16_t Battery::determineFaults()
 		faults |= (1 << battery_status_s::FAULT_SPIKES);
 	}
 
-	if (PX4_ISFINITE(_temperature_c) && _params.temp_max > FLT_EPSILON && _temperature_c > _params.temp_max) {
+	if (PX4_ISFINITE(_temperature_c) && _temperature_c > _params.temp_max) {
 		faults |= (1 << battery_status_s::FAULT_OVER_TEMPERATURE);
 	}
 
