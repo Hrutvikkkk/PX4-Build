@@ -32,6 +32,8 @@ afbrs50 <command> [arguments...]
      [-r <val>]  Sensor rotation - downward facing by default
                  default: 25
 
+   test          Test driver
+
    stop          Stop driver
 ```
 
@@ -104,7 +106,7 @@ Source: [drivers/distance_sensor/lightware_laser_i2c](https://github.com/PX4/PX4
 
 ### Description
 
-I2C bus driver for Lightware SFxx series LIDAR rangefinders: SF10/a, SF10/b, SF10/c, SF11/c, SF/LW20, SF30/d.
+I2C bus driver for Lightware SFxx series LIDAR rangefinders: SF10/a, SF10/b, SF10/c, SF11/c, SF/LW20.
 
 Setup/usage information: https://docs.px4.io/main/en/sensor/sfxx_lidar.html
 
@@ -236,32 +238,6 @@ ll40ls <command> [arguments...]
    stop
 
    status        print status info
-```
-
-## ll40ls_pwm
-
-Source: [drivers/distance_sensor/ll40ls_pwm](https://github.com/PX4/PX4-Autopilot/tree/main/src/drivers/distance_sensor/ll40ls_pwm)
-
-### Description
-
-PWM driver for LidarLite rangefinders.
-
-The sensor/driver must be enabled using the parameter SENS_EN_LL40LS.
-
-Setup/usage information: https://docs.px4.io/main/en/sensor/lidar_lite.html
-
-### Usage {#ll40ls_pwm_usage}
-
-```
-ll40ls_pwm <command> [arguments...]
- Commands:
-   start         Start driver
-     [-R <val>]  Sensor rotation - downward facing by default
-                 default: 25
-
-   status        Print driver status information
-
-   stop          Stop driver
 ```
 
 ## mappydot

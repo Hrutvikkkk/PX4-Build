@@ -10,47 +10,263 @@ If a listed parameter is missing from the Firmware see: [Finding/Updating Parame
 
 <!-- markdown generator: src/lib/parameters/px4params/markdownout.py -->
 
-## ADC
+## UAVCAN Motor Parameters
 
-### ADC_ADS7953_EN (`INT32`) {#ADC_ADS7953_EN}
+### ctl_bw (`INT32`) {#ctl_bw}
 
-Enable ADS7953.
+Speed controller bandwidth.
 
-Enable the driver for the ADS7953 board
+Speed controller bandwidth, in Hz. Higher values result in faster speed and current rise times, but may result in overshoot and higher current consumption. For fixed-wing aircraft, this value should be less than 50 Hz; for multirotors, values up to 100 Hz may provide improvements in responsiveness.
 
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 10       | 250      |           | 75      | Hz   |
 
-### ADC_ADS7953_REFV (`FLOAT`) {#ADC_ADS7953_REFV}
+### ctl_dir (`INT32`) {#ctl_dir}
 
-Applied reference Voltage.
+Reverse direction.
 
-The voltage applied to the ADS7953 board as reference
+Motor spin direction as detected during initial enumeration. Use 0 or 1 to reverse direction.
 
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 2.0      | 3.0      | 0.01      | 2.5     | V    |
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        |           | 1       |
 
-### ADC_TLA2528_EN (`INT32`) {#ADC_TLA2528_EN}
+### ctl_gain (`FLOAT`) {#ctl_gain}
 
-Enable TLA2528.
+Speed (RPM) controller gain.
 
-Enable the driver for the TLA2528
+Determines controller
+aggressiveness; units are amp-seconds per radian. Systems with
+higher rotational inertia (large props) will need gain increased;
+systems with low rotational inertia (small props) may need gain
+decreased. Higher values result in faster response, but may result
+in oscillation and excessive overshoot. Lower values result in a
+slower, smoother response.
 
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
+| Reboot | minValue | maxValue | increment | default | unit  |
+| ------ | -------- | -------- | --------- | ------- | ----- |
+| &nbsp; | 0.00     | 1.00     |           | 1       | C/rad |
 
-### ADC_TLA2528_REFV (`FLOAT`) {#ADC_TLA2528_REFV}
+### ctl_hz_idle (`FLOAT`) {#ctl_hz_idle}
 
-Applied reference Voltage.
+Idle speed (e Hz).
 
-The voltage applied to the TLA2528 board as reference
+Idle speed (e Hz)
 
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 2.0      | 3.0      | 0.01      | 2.5     | V    |
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 3.5     | Hz   |
+
+### ctl_start_rate (`INT32`) {#ctl_start_rate}
+
+Spin-up rate (e Hz/s).
+
+Spin-up rate (e Hz/s)
+
+| Reboot | minValue | maxValue | increment | default | unit  |
+| ------ | -------- | -------- | --------- | ------- | ----- |
+| &nbsp; | 5        | 1000     |           | 25      | 1/s^2 |
+
+### esc_index (`INT32`) {#esc_index}
+
+Index of this ESC in throttle command messages.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 15       |           | 0       |
+
+### id_ext_status (`INT32`) {#id_ext_status}
+
+Extended status ID.
+
+Extended status ID
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 1        | 1000000  |           | 20034   |
+
+### int_ext_status (`INT32`) {#int_ext_status}
+
+Extended status interval (µs).
+
+Extended status interval (µs)
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1000000  |           | 50000   | us   |
+
+### int_status (`INT32`) {#int_status}
+
+ESC status interval (µs).
+
+ESC status interval (µs)
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          | 1000000  |           | 50000   | us   |
+
+### mot_i_max (`FLOAT`) {#mot_i_max}
+
+Motor current limit in amps.
+
+This determines the maximum
+current controller setpoint, as well as the maximum allowable
+current setpoint slew rate. This value should generally be set to
+the continuous current rating listed in the motor’s specification
+sheet, or set equal to the motor’s specified continuous power
+divided by the motor voltage limit.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 1        | 80       |           | 12      | A    |
+
+### mot_kv (`INT32`) {#mot_kv}
+
+Motor Kv in RPM per volt.
+
+This can be taken from the motor’s
+specification sheet; accuracy will help control performance but
+some deviation from the specified value is acceptable.
+
+| Reboot | minValue | maxValue | increment | default | unit  |
+| ------ | -------- | -------- | --------- | ------- | ----- |
+| &nbsp; | 0        | 4000     |           | 2300    | rpm/V |
+
+### mot_ls (`FLOAT`) {#mot_ls}
+
+READ ONLY: Motor inductance in henries.
+
+This is measured on start-up.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0.0     | H    |
+
+### mot_num_poles (`INT32`) {#mot_num_poles}
+
+Number of motor poles.
+
+Used to convert mechanical speeds to
+electrical speeds. This number should be taken from the motor’s
+specification sheet.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 2        | 40       |           | 14      |
+
+### mot_rs (`FLOAT`) {#mot_rs}
+
+READ ONLY: Motor resistance in ohms.
+
+This is measured on start-up. When
+tuning a new motor, check that this value is approximately equal
+to the value shown in the motor’s specification sheet.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0.0     | Ohm  |
+
+### mot_v_accel (`FLOAT`) {#mot_v_accel}
+
+Acceleration limit (V).
+
+Acceleration limit (V)
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.01     | 1.00     |           | 0.5     | V    |
+
+### mot_v_max (`FLOAT`) {#mot_v_max}
+
+Motor voltage limit in volts.
+
+The current controller’s
+commanded voltage will never exceed this value. Note that this may
+safely be above the nominal voltage of the motor; to determine the
+actual motor voltage limit, divide the motor’s rated power by the
+motor current limit.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        |          |           | 14.8    | V    |
+
+## UAVCAN GNSS
+
+### gnss.dyn_model (`INT32`) {#gnss.dyn_model}
+
+GNSS dynamic model.
+
+Dynamic model used in the GNSS positioning engine. 0 –
+Automotive, 1 – Sea, 2 – Airborne.
+
+**Values:**
+
+- `0`: Automotive
+- `1`: Sea
+- `2`: Airborne
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 2        |           | 2       |
+
+### gnss.old_fix_msg (`INT32`) {#gnss.old_fix_msg}
+
+Broadcast old GNSS fix message.
+
+Broadcast the old (deprecated) GNSS fix message
+uavcan.equipment.gnss.Fix alongside the new alternative
+uavcan.equipment.gnss.Fix2. It is recommended to
+disable this feature to reduce the CAN bus traffic.
+
+**Values:**
+
+- `0`: Fix2
+- `1`: Fix and Fix2
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        |           | 1       |
+
+### gnss.warn_dimens (`INT32`) {#gnss.warn_dimens}
+
+device health warning.
+
+Set the device health to Warning if the dimensionality of
+the GNSS solution is less than this value. 3 for the full (3D)
+solution, 2 for planar (2D) solution, 1 for time-only solution,
+0 disables the feature.
+
+**Values:**
+
+- `0`: disables the feature
+- `1`: time-only solution
+- `2`: planar (2D) solution
+- `3`: full (3D) solution
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 3        |           | 0       |
+
+### gnss.warn_sats (`INT32`) {#gnss.warn_sats}
+
+Set the device health to Warning if the number of satellites
+used in the GNSS solution is below this threshold. Zero
+disables the feature
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0       |
+
+### uavcan.pubp-pres (`INT32`) {#uavcan.pubp-pres}
+
+Set the device health to Warning if the number of satellites
+used in the GNSS solution is below this threshold. Zero
+disables the feature
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1000000  |           | 0       | us   |
 
 ## ADSB
 
@@ -58,8 +274,7 @@ The voltage applied to the TLA2528 board as reference
 
 First 4 characters of CALLSIGN.
 
-Sets first 4 characters of a total of 8. Valid characters are A-Z, 0-9, " ". Example "PX4 " -> 1347957792
-For CALLSIGN shorter than 8 characters use the null terminator at the end '\0'.
+Sets first 4 characters of a total of 8. Valid characters are A-Z, 0-9, " ". Example "PX4 " -> 1347957792 For CALLSIGN shorter than 8 characters use the null terminator at the end '\0'.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -69,8 +284,7 @@ For CALLSIGN shorter than 8 characters use the null terminator at the end '\0'.
 
 Second 4 characters of CALLSIGN.
 
-Sets second 4 characters of a total of 8. Valid characters are A-Z, 0-9, " " only. Example "TEST" -> 1413829460
-For CALLSIGN shorter than 8 characters use the null terminator at the end '\0'.
+Sets second 4 characters of a total of 8. Valid characters are A-Z, 0-9, " " only. Example "TEST" -> 1413829460 For CALLSIGN shorter than 8 characters use the null terminator at the end '\0'.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -270,8 +484,7 @@ This parameter defines the squawk code. Value should be between 0000 and 7777.
 
 PCA9685 Output Channel 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -281,8 +494,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 10 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -292,8 +504,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 11 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -303,8 +514,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 12 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -314,8 +524,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 13 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -325,8 +534,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 14 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -336,8 +544,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 15 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -347,8 +554,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 16 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -358,8 +564,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -369,8 +574,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -380,8 +584,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -391,8 +594,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -402,8 +604,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -413,8 +614,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -424,8 +624,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -435,8 +634,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PCA9685 Output Channel 9 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -446,12 +644,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Put the selected channels into Duty-Cycle output mode.
 
-The driver will output standard pulse-width encoded signal without this bit set.
-To make PCA9685 output in duty-cycle fashion, please enable the corresponding
-channel bit here and adjusting standard params to suit your need.
-The driver will have 12bits resolution for duty-cycle output. That means to achieve 0% to 100%
-output range on one channel, the corresponding params MIN and MAX for the channel should be set
-to 0 and 4096. Other standard params follows the same rule.
+The driver will output standard pulse-width encoded signal without this bit set. To make PCA9685 output in duty-cycle fashion, please enable the corresponding channel bit here and adjusting standard params to suit your need. The driver will have 12bits resolution for duty-cycle output. That means to achieve 0% to 100% output range on one channel, the corresponding params MIN and MAX for the channel should be set to 0 and 4096. Other standard params follows the same rule.
 
 **Bitmask:**
 
@@ -476,22 +669,11 @@ to 0 and 4096. Other standard params follows the same rule.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 65535    |           | 0       |
 
-### PCA9685_EN_BUS (`INT32`) {#PCA9685_EN_BUS}
-
-Enable the PCA9685 output driver.
-
-The integer refers to the I2C bus number where PCA9685 is connected.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 10       |           | 0       |
-
 ### PCA9685_FAIL1 (`INT32`) {#PCA9685_FAIL1}
 
 PCA9685 Output Channel 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -501,8 +683,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC1).
 
 PCA9685 Output Channel 10 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC10).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC10).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -512,8 +693,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC10)
 
 PCA9685 Output Channel 11 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC11).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC11).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -523,8 +703,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC11)
 
 PCA9685 Output Channel 12 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC12).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC12).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -534,8 +713,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC12)
 
 PCA9685 Output Channel 13 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC13).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC13).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -545,8 +723,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC13)
 
 PCA9685 Output Channel 14 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC14).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC14).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -556,8 +733,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC14)
 
 PCA9685 Output Channel 15 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC15).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC15).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -567,8 +743,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC15)
 
 PCA9685 Output Channel 16 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC16).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC16).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -578,8 +753,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC16)
 
 PCA9685 Output Channel 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -589,8 +763,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC2).
 
 PCA9685 Output Channel 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -600,8 +773,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC3).
 
 PCA9685 Output Channel 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -611,8 +783,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC4).
 
 PCA9685 Output Channel 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -622,8 +793,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC5).
 
 PCA9685 Output Channel 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -633,8 +803,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC6).
 
 PCA9685 Output Channel 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -644,8 +813,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC7).
 
 PCA9685 Output Channel 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -655,8 +823,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC8).
 
 PCA9685 Output Channel 9 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PCA9685_FUNC9).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PCA9685_FUNC9).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -666,14 +833,7 @@ When set to -1 (default), the value depends on the function (see PCA9685_FUNC9).
 
 PCA9685 Output Channel 1 Output Function.
 
-Select what should be output on PCA9685 Output Channel 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -737,14 +897,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 10 Output Function.
 
-Select what should be output on PCA9685 Output Channel 10.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 10. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -808,14 +961,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 11 Output Function.
 
-Select what should be output on PCA9685 Output Channel 11.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 11. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -879,14 +1025,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 12 Output Function.
 
-Select what should be output on PCA9685 Output Channel 12.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 12. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -950,14 +1089,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 13 Output Function.
 
-Select what should be output on PCA9685 Output Channel 13.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 13. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1021,14 +1153,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 14 Output Function.
 
-Select what should be output on PCA9685 Output Channel 14.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 14. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1092,14 +1217,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 15 Output Function.
 
-Select what should be output on PCA9685 Output Channel 15.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 15. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1163,14 +1281,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 16 Output Function.
 
-Select what should be output on PCA9685 Output Channel 16.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 16. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1234,14 +1345,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 2 Output Function.
 
-Select what should be output on PCA9685 Output Channel 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1305,14 +1409,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 3 Output Function.
 
-Select what should be output on PCA9685 Output Channel 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1376,14 +1473,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 4 Output Function.
 
-Select what should be output on PCA9685 Output Channel 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1447,14 +1537,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 5 Output Function.
 
-Select what should be output on PCA9685 Output Channel 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1518,14 +1601,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 6 Output Function.
 
-Select what should be output on PCA9685 Output Channel 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1589,14 +1665,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 7 Output Function.
 
-Select what should be output on PCA9685 Output Channel 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1660,14 +1729,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 8 Output Function.
 
-Select what should be output on PCA9685 Output Channel 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1731,14 +1793,7 @@ The default failsafe value is set according to the selected function:
 
 PCA9685 Output Channel 9 Output Function.
 
-Select what should be output on PCA9685 Output Channel 9.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PCA9685 Output Channel 9. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -1797,16 +1852,6 @@ The default failsafe value is set according to the selected function:
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 0       |
-
-### PCA9685_I2C_ADDR (`INT32`) {#PCA9685_I2C_ADDR}
-
-I2C address of PCA9685.
-
-The default address is 0x40 (64).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 1        | 127      |           | 64      |
 
 ### PCA9685_MAX1 (`INT32`) {#PCA9685_MAX1}
 
@@ -2132,13 +2177,7 @@ Minimum output value (when not disarmed).
 
 PWM cycle frequency.
 
-Controls the PWM frequency at timing perspective.
-This is independent from PWM update frequency, as PCA9685 is capable to output
-without being continuously commanded by FC.
-Higher frequency leads to more accurate pulse width, but some ESCs and servos may not support it.
-This parameter should be set to the same value as PWM update rate in most case.
-This parameter MUST NOT exceed upper limit of 400.0, if any outputs as generic 1000~2000us
-pulse width is desired. Frequency higher than 400 only makes sense in duty-cycle mode.
+Controls the PWM frequency at timing perspective. This is independent from PWM update frequency, as PCA9685 is capable to output without being continuously commanded by FC. Higher frequency leads to more accurate pulse width, but some ESCs and servos may not support it. This parameter should be set to the same value as PWM update rate in most case. This parameter MUST NOT exceed upper limit of 400.0, if any outputs as generic 1000~2000us pulse width is desired. Frequency higher than 400 only makes sense in duty-cycle mode.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2148,8 +2187,7 @@ pulse width is desired. Frequency higher than 400 only makes sense in duty-cycle
 
 Reverse Output Range for PCA9685 Output.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -2178,131 +2216,17 @@ Note: this is only useful for servos.
 
 PWM update rate.
 
-Controls the update rate of PWM output.
-Flight Controller will inform those numbers of update events in a second, to PCA9685.
-Higher update rate will consume more I2C bandwidth, which may even lead to worse
-output latency, or completely block I2C bus.
+Controls the update rate of PWM output. Flight Controller will inform those numbers of update events in a second, to PCA9685. Higher update rate will consume more I2C bandwidth, which may even lead to worse output latency, or completely block I2C bus.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 50.0     | 400.0    |           | 50.0    |
 
-### PWM_AUX_CENT1 (`INT32`) {#PWM_AUX_CENT1}
-
-PWM Aux 1 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT10 (`INT32`) {#PWM_AUX_CENT10}
-
-PWM Capture 2 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT11 (`INT32`) {#PWM_AUX_CENT11}
-
-PWM Capture 3 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT2 (`INT32`) {#PWM_AUX_CENT2}
-
-PWM Aux 2 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT3 (`INT32`) {#PWM_AUX_CENT3}
-
-PWM Aux 3 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT4 (`INT32`) {#PWM_AUX_CENT4}
-
-PWM Aux 4 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT5 (`INT32`) {#PWM_AUX_CENT5}
-
-PWM Aux 5 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT6 (`INT32`) {#PWM_AUX_CENT6}
-
-PWM Aux 6 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT7 (`INT32`) {#PWM_AUX_CENT7}
-
-PWM Aux 7 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT8 (`INT32`) {#PWM_AUX_CENT8}
-
-PWM Aux 8 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
-### PWM_AUX_CENT9 (`INT32`) {#PWM_AUX_CENT9}
-
-PWM Capture 1 Center Value.
-
-Servo Center output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 2200     |           | -1      |
-
 ### PWM_AUX_DIS1 (`INT32`) {#PWM_AUX_DIS1}
 
 PWM Aux 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2312,8 +2236,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Capture 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2323,8 +2246,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Capture 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2334,8 +2256,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2345,8 +2266,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2356,8 +2276,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2367,8 +2286,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2378,8 +2296,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2389,8 +2306,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2400,8 +2316,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2411,8 +2326,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Capture 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2422,8 +2336,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 PWM Aux 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2433,8 +2346,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
 
 PWM Capture 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2444,8 +2356,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
 
 PWM Capture 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2455,8 +2366,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
 
 PWM Aux 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2466,8 +2376,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC2).
 
 PWM Aux 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2477,8 +2386,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC3).
 
 PWM Aux 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2488,8 +2396,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC4).
 
 PWM Aux 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2499,8 +2406,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC5).
 
 PWM Aux 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2510,8 +2416,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC6).
 
 PWM Aux 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2521,8 +2426,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC7).
 
 PWM Aux 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2532,8 +2436,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC8).
 
 PWM Capture 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -2543,14 +2446,7 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
 
 PWM Aux 1 Output Function.
 
-Select what should be output on PWM Aux 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2618,14 +2514,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Capture 2 Output Function.
 
-Select what should be output on PWM Capture 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Capture 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2693,14 +2582,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Capture 3 Output Function.
 
-Select what should be output on PWM Capture 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Capture 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2768,14 +2650,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 2 Output Function.
 
-Select what should be output on PWM Aux 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2843,14 +2718,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 3 Output Function.
 
-Select what should be output on PWM Aux 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2918,14 +2786,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 4 Output Function.
 
-Select what should be output on PWM Aux 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -2993,14 +2854,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 5 Output Function.
 
-Select what should be output on PWM Aux 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3068,14 +2922,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 6 Output Function.
 
-Select what should be output on PWM Aux 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3143,14 +2990,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 7 Output Function.
 
-Select what should be output on PWM Aux 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3218,14 +3058,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Aux 8 Output Function.
 
-Select what should be output on PWM Aux 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Aux 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3293,14 +3126,7 @@ The default failsafe value is set according to the selected function:
 
 PWM Capture 1 Output Function.
 
-Select what should be output on PWM Capture 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on PWM Capture 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3588,8 +3414,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for PWM AUX.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -3613,8 +3438,7 @@ Note: this is only useful for servos.
 
 Output Protocol Configuration for PWM Aux 1-4.
 
-Select which Output Protocol to use for outputs PWM Aux 1-4.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs PWM Aux 1-4. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -3635,8 +3459,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Output Protocol Configuration for PWM Aux 5-6.
 
-Select which Output Protocol to use for outputs PWM Aux 5-6.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs PWM Aux 5-6. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -3654,8 +3477,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Output Protocol Configuration for PWM Aux 7-8.
 
-Select which Output Protocol to use for outputs PWM Aux 7-8.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs PWM Aux 7-8. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -3673,8 +3495,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Output Protocol Configuration for PWM Capture 1-3.
 
-Select which Output Protocol to use for outputs PWM Capture 1-3.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs PWM Capture 1-3. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -3692,8 +3513,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 MAIN 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3703,8 +3523,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3714,8 +3533,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3725,8 +3543,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3736,8 +3553,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3747,8 +3563,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3758,8 +3573,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3769,8 +3583,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3780,8 +3593,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 MAIN 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3791,8 +3603,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC1)
 
 MAIN 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3802,8 +3613,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC2)
 
 MAIN 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3813,8 +3623,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC3)
 
 MAIN 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3824,8 +3633,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC4)
 
 MAIN 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3835,8 +3643,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC5)
 
 MAIN 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3846,8 +3653,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC6)
 
 MAIN 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3857,8 +3663,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC7)
 
 MAIN 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -3868,14 +3673,7 @@ When set to -1 (default), the value depends on the function (see PWM_MAIN_FUNC8)
 
 MAIN 1 Output Function.
 
-Select what should be output on MAIN 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -3939,14 +3737,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 2 Output Function.
 
-Select what should be output on MAIN 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4010,14 +3801,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 3 Output Function.
 
-Select what should be output on MAIN 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4081,14 +3865,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 4 Output Function.
 
-Select what should be output on MAIN 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4152,14 +3929,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 5 Output Function.
 
-Select what should be output on MAIN 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4223,14 +3993,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 6 Output Function.
 
-Select what should be output on MAIN 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4294,14 +4057,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 7 Output Function.
 
-Select what should be output on MAIN 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4365,14 +4121,7 @@ The default failsafe value is set according to the selected function:
 
 MAIN 8 Output Function.
 
-Select what should be output on MAIN 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on MAIN 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4596,8 +4345,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for PWM MAIN.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -4618,8 +4366,7 @@ Note: this is only useful for servos.
 
 Output Protocol Configuration for MAIN 1-2.
 
-Select which Output Protocol to use for outputs MAIN 1-2.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs MAIN 1-2. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -4637,8 +4384,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Output Protocol Configuration for MAIN 3-4.
 
-Select which Output Protocol to use for outputs MAIN 3-4.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs MAIN 3-4. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -4656,8 +4402,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Output Protocol Configuration for MAIN 5-8.
 
-Select which Output Protocol to use for outputs MAIN 5-8.
-Custom PWM rates can be used by directly setting any value >0.
+Select which Output Protocol to use for outputs MAIN 5-8. Custom PWM rates can be used by directly setting any value >0.
 
 **Values:**
 
@@ -4675,8 +4420,7 @@ Custom PWM rates can be used by directly setting any value >0.
 
 Roboclaw Driver Channel 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4686,8 +4430,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Roboclaw Driver Channel 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4697,8 +4440,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Roboclaw Driver Channel 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see RBCLW_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see RBCLW_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4708,8 +4450,7 @@ When set to -1 (default), the value depends on the function (see RBCLW_FUNC1).
 
 Roboclaw Driver Channel 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see RBCLW_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see RBCLW_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4719,14 +4460,7 @@ When set to -1 (default), the value depends on the function (see RBCLW_FUNC2).
 
 Roboclaw Driver Channel 1 Output Function.
 
-Select what should be output on Roboclaw Driver Channel 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Roboclaw Driver Channel 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4790,14 +4524,7 @@ The default failsafe value is set according to the selected function:
 
 Roboclaw Driver Channel 2 Output Function.
 
-Select what should be output on Roboclaw Driver Channel 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Roboclaw Driver Channel 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -4901,8 +4628,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for Roboclaw Driver.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -4917,41 +4643,7 @@ Note: this is only useful for servos.
 
 SIM_GZ ESC 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_DIS10 (`INT32`) {#SIM_GZ_EC_DIS10}
-
-SIM_GZ ESC 10 Disarmed Value.
-
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_DIS11 (`INT32`) {#SIM_GZ_EC_DIS11}
-
-SIM_GZ ESC 11 Disarmed Value.
-
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_DIS12 (`INT32`) {#SIM_GZ_EC_DIS12}
-
-SIM_GZ ESC 12 Disarmed Value.
-
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4961,8 +4653,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4972,8 +4663,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4983,8 +4673,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -4994,8 +4683,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5005,8 +4693,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5016,8 +4703,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5027,19 +4713,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_DIS9 (`INT32`) {#SIM_GZ_EC_DIS9}
-
-SIM_GZ ESC 9 Disarmed Value.
-
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5049,41 +4723,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ ESC 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC1).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 1000     |           | -1      |
-
-### SIM_GZ_EC_FAIL10 (`INT32`) {#SIM_GZ_EC_FAIL10}
-
-SIM_GZ ESC 10 Failsafe Value.
-
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC10).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 1000     |           | -1      |
-
-### SIM_GZ_EC_FAIL11 (`INT32`) {#SIM_GZ_EC_FAIL11}
-
-SIM_GZ ESC 11 Failsafe Value.
-
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC11).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 1000     |           | -1      |
-
-### SIM_GZ_EC_FAIL12 (`INT32`) {#SIM_GZ_EC_FAIL12}
-
-SIM_GZ ESC 12 Failsafe Value.
-
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC12).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5093,8 +4733,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC1
 
 SIM_GZ ESC 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5104,8 +4743,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC2
 
 SIM_GZ ESC 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5115,8 +4753,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC3
 
 SIM_GZ ESC 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5126,8 +4763,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC4
 
 SIM_GZ ESC 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5137,8 +4773,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC5
 
 SIM_GZ ESC 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5148,8 +4783,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC6
 
 SIM_GZ ESC 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5159,19 +4793,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC7
 
 SIM_GZ ESC 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC8).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 1000     |           | -1      |
-
-### SIM_GZ_EC_FAIL9 (`INT32`) {#SIM_GZ_EC_FAIL9}
-
-SIM_GZ ESC 9 Failsafe Value.
-
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC9).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -5181,227 +4803,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_EC_FUNC9
 
 SIM_GZ ESC 1 Output Function.
 
-Select what should be output on SIM_GZ ESC 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Constant Min
-- `2`: Constant Max
-- `101`: Motor 1
-- `102`: Motor 2
-- `103`: Motor 3
-- `104`: Motor 4
-- `105`: Motor 5
-- `106`: Motor 6
-- `107`: Motor 7
-- `108`: Motor 8
-- `109`: Motor 9
-- `110`: Motor 10
-- `111`: Motor 11
-- `112`: Motor 12
-- `201`: Servo 1
-- `202`: Servo 2
-- `203`: Servo 3
-- `204`: Servo 4
-- `205`: Servo 5
-- `206`: Servo 6
-- `207`: Servo 7
-- `208`: Servo 8
-- `301`: Peripheral via Actuator Set 1
-- `302`: Peripheral via Actuator Set 2
-- `303`: Peripheral via Actuator Set 3
-- `304`: Peripheral via Actuator Set 4
-- `305`: Peripheral via Actuator Set 5
-- `306`: Peripheral via Actuator Set 6
-- `400`: Landing Gear
-- `401`: Parachute
-- `402`: RC Roll
-- `403`: RC Pitch
-- `404`: RC Throttle
-- `405`: RC Yaw
-- `406`: RC Flaps
-- `407`: RC AUX 1
-- `408`: RC AUX 2
-- `409`: RC AUX 3
-- `410`: RC AUX 4
-- `411`: RC AUX 5
-- `412`: RC AUX 6
-- `420`: Gimbal Roll
-- `421`: Gimbal Pitch
-- `422`: Gimbal Yaw
-- `430`: Gripper
-- `440`: Landing Gear Wheel
-- `450`: IC Engine Ignition
-- `451`: IC Engine Throttle
-- `452`: IC Engine Choke
-- `453`: IC Engine Starter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
-### SIM_GZ_EC_FUNC10 (`INT32`) {#SIM_GZ_EC_FUNC10}
-
-SIM_GZ ESC 10 Output Function.
-
-Select what should be output on SIM_GZ ESC 10.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Constant Min
-- `2`: Constant Max
-- `101`: Motor 1
-- `102`: Motor 2
-- `103`: Motor 3
-- `104`: Motor 4
-- `105`: Motor 5
-- `106`: Motor 6
-- `107`: Motor 7
-- `108`: Motor 8
-- `109`: Motor 9
-- `110`: Motor 10
-- `111`: Motor 11
-- `112`: Motor 12
-- `201`: Servo 1
-- `202`: Servo 2
-- `203`: Servo 3
-- `204`: Servo 4
-- `205`: Servo 5
-- `206`: Servo 6
-- `207`: Servo 7
-- `208`: Servo 8
-- `301`: Peripheral via Actuator Set 1
-- `302`: Peripheral via Actuator Set 2
-- `303`: Peripheral via Actuator Set 3
-- `304`: Peripheral via Actuator Set 4
-- `305`: Peripheral via Actuator Set 5
-- `306`: Peripheral via Actuator Set 6
-- `400`: Landing Gear
-- `401`: Parachute
-- `402`: RC Roll
-- `403`: RC Pitch
-- `404`: RC Throttle
-- `405`: RC Yaw
-- `406`: RC Flaps
-- `407`: RC AUX 1
-- `408`: RC AUX 2
-- `409`: RC AUX 3
-- `410`: RC AUX 4
-- `411`: RC AUX 5
-- `412`: RC AUX 6
-- `420`: Gimbal Roll
-- `421`: Gimbal Pitch
-- `422`: Gimbal Yaw
-- `430`: Gripper
-- `440`: Landing Gear Wheel
-- `450`: IC Engine Ignition
-- `451`: IC Engine Throttle
-- `452`: IC Engine Choke
-- `453`: IC Engine Starter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
-### SIM_GZ_EC_FUNC11 (`INT32`) {#SIM_GZ_EC_FUNC11}
-
-SIM_GZ ESC 11 Output Function.
-
-Select what should be output on SIM_GZ ESC 11.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Constant Min
-- `2`: Constant Max
-- `101`: Motor 1
-- `102`: Motor 2
-- `103`: Motor 3
-- `104`: Motor 4
-- `105`: Motor 5
-- `106`: Motor 6
-- `107`: Motor 7
-- `108`: Motor 8
-- `109`: Motor 9
-- `110`: Motor 10
-- `111`: Motor 11
-- `112`: Motor 12
-- `201`: Servo 1
-- `202`: Servo 2
-- `203`: Servo 3
-- `204`: Servo 4
-- `205`: Servo 5
-- `206`: Servo 6
-- `207`: Servo 7
-- `208`: Servo 8
-- `301`: Peripheral via Actuator Set 1
-- `302`: Peripheral via Actuator Set 2
-- `303`: Peripheral via Actuator Set 3
-- `304`: Peripheral via Actuator Set 4
-- `305`: Peripheral via Actuator Set 5
-- `306`: Peripheral via Actuator Set 6
-- `400`: Landing Gear
-- `401`: Parachute
-- `402`: RC Roll
-- `403`: RC Pitch
-- `404`: RC Throttle
-- `405`: RC Yaw
-- `406`: RC Flaps
-- `407`: RC AUX 1
-- `408`: RC AUX 2
-- `409`: RC AUX 3
-- `410`: RC AUX 4
-- `411`: RC AUX 5
-- `412`: RC AUX 6
-- `420`: Gimbal Roll
-- `421`: Gimbal Pitch
-- `422`: Gimbal Yaw
-- `430`: Gripper
-- `440`: Landing Gear Wheel
-- `450`: IC Engine Ignition
-- `451`: IC Engine Throttle
-- `452`: IC Engine Choke
-- `453`: IC Engine Starter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
-### SIM_GZ_EC_FUNC12 (`INT32`) {#SIM_GZ_EC_FUNC12}
-
-SIM_GZ ESC 12 Output Function.
-
-Select what should be output on SIM_GZ ESC 12.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5465,14 +4867,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 2 Output Function.
 
-Select what should be output on SIM_GZ ESC 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5536,14 +4931,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 3 Output Function.
 
-Select what should be output on SIM_GZ ESC 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5607,14 +4995,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 4 Output Function.
 
-Select what should be output on SIM_GZ ESC 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5678,14 +5059,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 5 Output Function.
 
-Select what should be output on SIM_GZ ESC 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5749,14 +5123,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 6 Output Function.
 
-Select what should be output on SIM_GZ ESC 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5820,14 +5187,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 7 Output Function.
 
-Select what should be output on SIM_GZ ESC 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -5891,85 +5251,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ ESC 8 Output Function.
 
-Select what should be output on SIM_GZ ESC 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Constant Min
-- `2`: Constant Max
-- `101`: Motor 1
-- `102`: Motor 2
-- `103`: Motor 3
-- `104`: Motor 4
-- `105`: Motor 5
-- `106`: Motor 6
-- `107`: Motor 7
-- `108`: Motor 8
-- `109`: Motor 9
-- `110`: Motor 10
-- `111`: Motor 11
-- `112`: Motor 12
-- `201`: Servo 1
-- `202`: Servo 2
-- `203`: Servo 3
-- `204`: Servo 4
-- `205`: Servo 5
-- `206`: Servo 6
-- `207`: Servo 7
-- `208`: Servo 8
-- `301`: Peripheral via Actuator Set 1
-- `302`: Peripheral via Actuator Set 2
-- `303`: Peripheral via Actuator Set 3
-- `304`: Peripheral via Actuator Set 4
-- `305`: Peripheral via Actuator Set 5
-- `306`: Peripheral via Actuator Set 6
-- `400`: Landing Gear
-- `401`: Parachute
-- `402`: RC Roll
-- `403`: RC Pitch
-- `404`: RC Throttle
-- `405`: RC Yaw
-- `406`: RC Flaps
-- `407`: RC AUX 1
-- `408`: RC AUX 2
-- `409`: RC AUX 3
-- `410`: RC AUX 4
-- `411`: RC AUX 5
-- `412`: RC AUX 6
-- `420`: Gimbal Roll
-- `421`: Gimbal Pitch
-- `422`: Gimbal Yaw
-- `430`: Gripper
-- `440`: Landing Gear Wheel
-- `450`: IC Engine Ignition
-- `451`: IC Engine Throttle
-- `452`: IC Engine Choke
-- `453`: IC Engine Starter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
-### SIM_GZ_EC_FUNC9 (`INT32`) {#SIM_GZ_EC_FUNC9}
-
-SIM_GZ ESC 9 Output Function.
-
-Select what should be output on SIM_GZ ESC 9.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ ESC 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6032,36 +5314,6 @@ The default failsafe value is set according to the selected function:
 ### SIM_GZ_EC_MAX1 (`INT32`) {#SIM_GZ_EC_MAX1}
 
 SIM_GZ ESC 1 Maximum Value.
-
-Maxmimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 1000    |
-
-### SIM_GZ_EC_MAX10 (`INT32`) {#SIM_GZ_EC_MAX10}
-
-SIM_GZ ESC 10 Maximum Value.
-
-Maxmimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 1000    |
-
-### SIM_GZ_EC_MAX11 (`INT32`) {#SIM_GZ_EC_MAX11}
-
-SIM_GZ ESC 11 Maximum Value.
-
-Maxmimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 1000    |
-
-### SIM_GZ_EC_MAX12 (`INT32`) {#SIM_GZ_EC_MAX12}
-
-SIM_GZ ESC 12 Maximum Value.
 
 Maxmimum output value (when not disarmed).
 
@@ -6139,49 +5391,9 @@ Maxmimum output value (when not disarmed).
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 1000     |           | 1000    |
 
-### SIM_GZ_EC_MAX9 (`INT32`) {#SIM_GZ_EC_MAX9}
-
-SIM_GZ ESC 9 Maximum Value.
-
-Maxmimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 1000    |
-
 ### SIM_GZ_EC_MIN1 (`INT32`) {#SIM_GZ_EC_MIN1}
 
 SIM_GZ ESC 1 Minimum Value.
-
-Minimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_MIN10 (`INT32`) {#SIM_GZ_EC_MIN10}
-
-SIM_GZ ESC 10 Minimum Value.
-
-Minimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_MIN11 (`INT32`) {#SIM_GZ_EC_MIN11}
-
-SIM_GZ ESC 11 Minimum Value.
-
-Minimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
-### SIM_GZ_EC_MIN12 (`INT32`) {#SIM_GZ_EC_MIN12}
-
-SIM_GZ ESC 12 Minimum Value.
 
 Minimum output value (when not disarmed).
 
@@ -6259,22 +5471,11 @@ Minimum output value (when not disarmed).
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 1000     |           | 0       |
 
-### SIM_GZ_EC_MIN9 (`INT32`) {#SIM_GZ_EC_MIN9}
-
-SIM_GZ ESC 9 Minimum Value.
-
-Minimum output value (when not disarmed).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1000     |           | 0       |
-
 ### SIM_GZ_EC_REV (`INT32`) {#SIM_GZ_EC_REV}
 
 Reverse Output Range for SIM_GZ.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -6286,21 +5487,16 @@ Note: this is only useful for servos.
 - `5`: SIM_GZ ESC 6
 - `6`: SIM_GZ ESC 7
 - `7`: SIM_GZ ESC 8
-- `8`: SIM_GZ ESC 9
-- `9`: SIM_GZ ESC 10
-- `10`: SIM_GZ ESC 11
-- `11`: SIM_GZ ESC 12
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 4095     |           | 0       |
+| &nbsp; | 0        | 255      |           | 0       |
 
 ### SIM_GZ_SV_DIS1 (`INT32`) {#SIM_GZ_SV_DIS1}
 
 SIM_GZ Servo 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6310,8 +5506,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6321,8 +5516,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6332,8 +5526,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6343,8 +5536,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6354,8 +5546,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6365,8 +5556,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6376,8 +5566,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6387,8 +5576,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Servo 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6398,8 +5586,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC1
 
 SIM_GZ Servo 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6409,8 +5596,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC2
 
 SIM_GZ Servo 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6420,8 +5606,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC3
 
 SIM_GZ Servo 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6431,8 +5616,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC4
 
 SIM_GZ Servo 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6442,8 +5626,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC5
 
 SIM_GZ Servo 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6453,8 +5636,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC6
 
 SIM_GZ Servo 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6464,8 +5646,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC7
 
 SIM_GZ Servo 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -6475,14 +5656,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_SV_FUNC8
 
 SIM_GZ Servo 1 Output Function.
 
-Select what should be output on SIM_GZ Servo 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6546,14 +5720,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 2 Output Function.
 
-Select what should be output on SIM_GZ Servo 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6617,14 +5784,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 3 Output Function.
 
-Select what should be output on SIM_GZ Servo 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6688,14 +5848,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 4 Output Function.
 
-Select what should be output on SIM_GZ Servo 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6759,14 +5912,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 5 Output Function.
 
-Select what should be output on SIM_GZ Servo 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6830,14 +5976,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 6 Output Function.
 
-Select what should be output on SIM_GZ Servo 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6901,14 +6040,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 7 Output Function.
 
-Select what should be output on SIM_GZ Servo 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -6972,14 +6104,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Servo 8 Output Function.
 
-Select what should be output on SIM_GZ Servo 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Servo 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7203,8 +6328,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for SIM_GZ.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -7225,8 +6349,7 @@ Note: this is only useful for servos.
 
 SIM_GZ Wheels 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7236,8 +6359,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Wheels 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7247,8 +6369,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Wheels 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7258,8 +6379,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Wheels 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7269,8 +6389,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 SIM_GZ Wheels 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7280,8 +6399,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC1
 
 SIM_GZ Wheels 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7291,8 +6409,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC2
 
 SIM_GZ Wheels 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7302,8 +6419,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC3
 
 SIM_GZ Wheels 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -7313,14 +6429,7 @@ When set to -1 (default), the value depends on the function (see SIM_GZ_WH_FUNC4
 
 SIM_GZ Wheels 1 Output Function.
 
-Select what should be output on SIM_GZ Wheels 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Wheels 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7384,14 +6493,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Wheels 2 Output Function.
 
-Select what should be output on SIM_GZ Wheels 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Wheels 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7455,14 +6557,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Wheels 3 Output Function.
 
-Select what should be output on SIM_GZ Wheels 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Wheels 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7526,14 +6621,7 @@ The default failsafe value is set according to the selected function:
 
 SIM_GZ Wheels 4 Output Function.
 
-Select what should be output on SIM_GZ Wheels 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on SIM_GZ Wheels 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7677,8 +6765,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for SIM_GZ.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -7695,14 +6782,7 @@ Note: this is only useful for servos.
 
 TAP ESC Output ESC 1 Output Function.
 
-Select what should be output on TAP ESC Output ESC 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7766,14 +6846,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 2 Output Function.
 
-Select what should be output on TAP ESC Output ESC 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7837,14 +6910,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 3 Output Function.
 
-Select what should be output on TAP ESC Output ESC 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7908,14 +6974,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 4 Output Function.
 
-Select what should be output on TAP ESC Output ESC 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -7979,14 +7038,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 5 Output Function.
 
-Select what should be output on TAP ESC Output ESC 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8050,14 +7102,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 6 Output Function.
 
-Select what should be output on TAP ESC Output ESC 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8121,14 +7166,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 7 Output Function.
 
-Select what should be output on TAP ESC Output ESC 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8192,14 +7230,7 @@ The default failsafe value is set according to the selected function:
 
 TAP ESC Output ESC 8 Output Function.
 
-Select what should be output on TAP ESC Output ESC 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on TAP ESC Output ESC 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8263,8 +7294,7 @@ The default failsafe value is set according to the selected function:
 
 Reverse Output Range for TAP ESC Output.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -8285,8 +7315,7 @@ Note: this is only useful for servos.
 
 UAVCAN ESC 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8296,8 +7325,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC1
 
 UAVCAN ESC 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8307,8 +7335,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC2
 
 UAVCAN ESC 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8318,8 +7345,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC3
 
 UAVCAN ESC 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8329,8 +7355,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC4
 
 UAVCAN ESC 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8340,8 +7365,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC5
 
 UAVCAN ESC 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8351,8 +7375,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC6
 
 UAVCAN ESC 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8362,8 +7385,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC7
 
 UAVCAN ESC 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -8373,14 +7395,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_EC_FUNC8
 
 UAVCAN ESC 1 Output Function.
 
-Select what should be output on UAVCAN ESC 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8444,14 +7459,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 2 Output Function.
 
-Select what should be output on UAVCAN ESC 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8515,14 +7523,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 3 Output Function.
 
-Select what should be output on UAVCAN ESC 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8586,14 +7587,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 4 Output Function.
 
-Select what should be output on UAVCAN ESC 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8657,14 +7651,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 5 Output Function.
 
-Select what should be output on UAVCAN ESC 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8728,14 +7715,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 6 Output Function.
 
-Select what should be output on UAVCAN ESC 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8799,14 +7779,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 7 Output Function.
 
-Select what should be output on UAVCAN ESC 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -8870,14 +7843,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN ESC 8 Output Function.
 
-Select what should be output on UAVCAN ESC 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN ESC 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9101,8 +8067,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for UAVCAN.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -9123,8 +8088,7 @@ Note: this is only useful for servos.
 
 UAVCAN Servo 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9134,8 +8098,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9145,8 +8108,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9156,8 +8118,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9167,8 +8128,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9178,8 +8138,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9189,8 +8148,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9200,8 +8158,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9211,8 +8168,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 UAVCAN Servo 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9222,8 +8178,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC1
 
 UAVCAN Servo 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9233,8 +8188,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC2
 
 UAVCAN Servo 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9244,8 +8198,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC3
 
 UAVCAN Servo 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9255,8 +8208,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC4
 
 UAVCAN Servo 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9266,8 +8218,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC5
 
 UAVCAN Servo 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9277,8 +8228,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC6
 
 UAVCAN Servo 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9288,8 +8238,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC7
 
 UAVCAN Servo 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -9299,14 +8248,7 @@ When set to -1 (default), the value depends on the function (see UAVCAN_SV_FUNC8
 
 UAVCAN Servo 1 Output Function.
 
-Select what should be output on UAVCAN Servo 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9370,14 +8312,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 2 Output Function.
 
-Select what should be output on UAVCAN Servo 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9441,14 +8376,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 3 Output Function.
 
-Select what should be output on UAVCAN Servo 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9512,14 +8440,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 4 Output Function.
 
-Select what should be output on UAVCAN Servo 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9583,14 +8504,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 5 Output Function.
 
-Select what should be output on UAVCAN Servo 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9654,14 +8568,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 6 Output Function.
 
-Select what should be output on UAVCAN Servo 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9725,14 +8632,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 7 Output Function.
 
-Select what should be output on UAVCAN Servo 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -9796,14 +8696,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCAN Servo 8 Output Function.
 
-Select what should be output on UAVCAN Servo 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCAN Servo 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10027,8 +8920,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for UAVCAN.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -10049,8 +8941,7 @@ Note: this is only useful for servos.
 
 UAVCANv1 ESC 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10060,8 +8951,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 10 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC10).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC10).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10071,8 +8961,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 11 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC11).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC11).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10082,8 +8971,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 12 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC12).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC12).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10093,8 +8981,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 13 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC13).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC13).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10104,8 +8991,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 14 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC14).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC14).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10115,8 +9001,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 15 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC15).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC15).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10126,8 +9011,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 16 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC16).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC16).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10137,8 +9021,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC1
 
 UAVCANv1 ESC 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10148,8 +9031,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC2
 
 UAVCANv1 ESC 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10159,8 +9041,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC3
 
 UAVCANv1 ESC 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10170,8 +9051,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC4
 
 UAVCANv1 ESC 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10181,8 +9061,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC5
 
 UAVCANv1 ESC 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10192,8 +9071,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC6
 
 UAVCANv1 ESC 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10203,8 +9081,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC7
 
 UAVCANv1 ESC 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10214,8 +9091,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC8
 
 UAVCANv1 ESC 9 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC9).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC9).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -10225,14 +9101,7 @@ When set to -1 (default), the value depends on the function (see UCAN1_ESC_FUNC9
 
 UAVCANv1 ESC 1 Output Function.
 
-Select what should be output on UAVCANv1 ESC 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10296,14 +9165,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 10 Output Function.
 
-Select what should be output on UAVCANv1 ESC 10.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 10. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10367,14 +9229,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 11 Output Function.
 
-Select what should be output on UAVCANv1 ESC 11.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 11. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10438,14 +9293,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 12 Output Function.
 
-Select what should be output on UAVCANv1 ESC 12.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 12. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10509,14 +9357,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 13 Output Function.
 
-Select what should be output on UAVCANv1 ESC 13.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 13. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10580,14 +9421,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 14 Output Function.
 
-Select what should be output on UAVCANv1 ESC 14.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 14. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10651,14 +9485,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 15 Output Function.
 
-Select what should be output on UAVCANv1 ESC 15.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 15. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10722,14 +9549,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 16 Output Function.
 
-Select what should be output on UAVCANv1 ESC 16.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 16. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10793,14 +9613,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 2 Output Function.
 
-Select what should be output on UAVCANv1 ESC 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10864,14 +9677,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 3 Output Function.
 
-Select what should be output on UAVCANv1 ESC 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -10935,14 +9741,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 4 Output Function.
 
-Select what should be output on UAVCANv1 ESC 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11006,14 +9805,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 5 Output Function.
 
-Select what should be output on UAVCANv1 ESC 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11077,14 +9869,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 6 Output Function.
 
-Select what should be output on UAVCANv1 ESC 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11148,14 +9933,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 7 Output Function.
 
-Select what should be output on UAVCANv1 ESC 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11219,14 +9997,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 8 Output Function.
 
-Select what should be output on UAVCANv1 ESC 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11290,14 +10061,7 @@ The default failsafe value is set according to the selected function:
 
 UAVCANv1 ESC 9 Output Function.
 
-Select what should be output on UAVCANv1 ESC 9.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on UAVCANv1 ESC 9. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11681,8 +10445,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for UAVCANv1.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -11711,14 +10474,7 @@ Note: this is only useful for servos.
 
 VOXL2 IO Output PWM Channel 1 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11782,14 +10538,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 2 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11853,14 +10602,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 3 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11924,14 +10666,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 4 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -11995,14 +10730,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 5 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12066,14 +10794,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 6 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12137,14 +10858,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 7 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12208,14 +10922,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL2 IO Output PWM Channel 8 Output Function.
 
-Select what should be output on VOXL2 IO Output PWM Channel 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL2 IO Output PWM Channel 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12279,8 +10986,7 @@ The default failsafe value is set according to the selected function:
 
 Reverse Output Range for VOXL2 IO Output.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -12301,14 +11007,7 @@ Note: this is only useful for servos.
 
 VOXL ESC Output ESC 1 Output Function.
 
-Select what should be output on VOXL ESC Output ESC 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL ESC Output ESC 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12372,14 +11071,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL ESC Output ESC 2 Output Function.
 
-Select what should be output on VOXL ESC Output ESC 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL ESC Output ESC 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12443,14 +11135,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL ESC Output ESC 3 Output Function.
 
-Select what should be output on VOXL ESC Output ESC 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL ESC Output ESC 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12514,14 +11199,7 @@ The default failsafe value is set according to the selected function:
 
 VOXL ESC Output ESC 4 Output Function.
 
-Select what should be output on VOXL ESC Output ESC 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on VOXL ESC Output ESC 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -12585,8 +11263,7 @@ The default failsafe value is set according to the selected function:
 
 Reverse Output Range for VOXL ESC Output.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -12603,8 +11280,7 @@ Note: this is only useful for servos.
 
 Vertiq IO CVI 0 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12614,8 +11290,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 1 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12625,8 +11300,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 10 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12636,8 +11310,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 11 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12647,8 +11320,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 12 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12658,8 +11330,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 13 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12669,8 +11340,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 14 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12680,8 +11350,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 15 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12691,8 +11360,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 2 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12702,8 +11370,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 3 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12713,8 +11380,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 4 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12724,8 +11390,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 5 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12735,8 +11400,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 6 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12746,8 +11410,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 7 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12757,8 +11420,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 8 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12768,8 +11430,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 9 Disarmed Value.
 
-This is the output value that is set when not armed.
-Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
+This is the output value that is set when not armed. Note that non-motor outputs might already be active in prearm state if COM_PREARM_MODE is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12779,8 +11440,7 @@ Note that non-motor outputs might already be active in prearm state if COM_PREAR
 
 Vertiq IO CVI 0 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC0).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC0).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12790,8 +11450,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC0).
 
 Vertiq IO CVI 1 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC1).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC1).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12801,8 +11460,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC1).
 
 Vertiq IO CVI 10 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC10).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC10).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12812,8 +11470,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC10).
 
 Vertiq IO CVI 11 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC11).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC11).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12823,8 +11480,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC11).
 
 Vertiq IO CVI 12 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC12).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC12).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12834,8 +11490,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC12).
 
 Vertiq IO CVI 13 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC13).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC13).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12845,8 +11500,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC13).
 
 Vertiq IO CVI 14 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC14).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC14).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12856,8 +11510,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC14).
 
 Vertiq IO CVI 15 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC15).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC15).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12867,8 +11520,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC15).
 
 Vertiq IO CVI 2 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC2).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC2).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12878,8 +11530,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC2).
 
 Vertiq IO CVI 3 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC3).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC3).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12889,8 +11540,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC3).
 
 Vertiq IO CVI 4 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC4).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC4).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12900,8 +11550,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC4).
 
 Vertiq IO CVI 5 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC5).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC5).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12911,8 +11560,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC5).
 
 Vertiq IO CVI 6 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC6).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC6).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12922,8 +11570,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC6).
 
 Vertiq IO CVI 7 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC7).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC7).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12933,8 +11580,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC7).
 
 Vertiq IO CVI 8 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC8).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC8).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12944,8 +11590,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC8).
 
 Vertiq IO CVI 9 Failsafe Value.
 
-This is the output value that is set when in failsafe mode.
-When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC9).
+This is the output value that is set when in failsafe mode. When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC9).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -12955,14 +11600,7 @@ When set to -1 (default), the value depends on the function (see VTQ_IO_FUNC9).
 
 Vertiq IO CVI 0 Output Function.
 
-Select what should be output on Vertiq IO CVI 0.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 0. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13026,14 +11664,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 1 Output Function.
 
-Select what should be output on Vertiq IO CVI 1.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 1. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13097,14 +11728,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 10 Output Function.
 
-Select what should be output on Vertiq IO CVI 10.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 10. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13168,14 +11792,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 11 Output Function.
 
-Select what should be output on Vertiq IO CVI 11.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 11. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13239,14 +11856,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 12 Output Function.
 
-Select what should be output on Vertiq IO CVI 12.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 12. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13310,14 +11920,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 13 Output Function.
 
-Select what should be output on Vertiq IO CVI 13.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 13. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13381,14 +11984,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 14 Output Function.
 
-Select what should be output on Vertiq IO CVI 14.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 14. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13452,14 +12048,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 15 Output Function.
 
-Select what should be output on Vertiq IO CVI 15.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 15. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13523,14 +12112,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 2 Output Function.
 
-Select what should be output on Vertiq IO CVI 2.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 2. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13594,14 +12176,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 3 Output Function.
 
-Select what should be output on Vertiq IO CVI 3.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 3. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13665,14 +12240,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 4 Output Function.
 
-Select what should be output on Vertiq IO CVI 4.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 4. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13736,14 +12304,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 5 Output Function.
 
-Select what should be output on Vertiq IO CVI 5.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 5. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13807,14 +12368,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 6 Output Function.
 
-Select what should be output on Vertiq IO CVI 6.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 6. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13878,14 +12432,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 7 Output Function.
 
-Select what should be output on Vertiq IO CVI 7.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 7. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -13949,14 +12496,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 8 Output Function.
 
-Select what should be output on Vertiq IO CVI 8.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 8. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -14020,14 +12560,7 @@ The default failsafe value is set according to the selected function:
 
 Vertiq IO CVI 9 Output Function.
 
-Select what should be output on Vertiq IO CVI 9.
-The default failsafe value is set according to the selected function:
-
-- 'Min' for ConstantMin
-- 'Max' for ConstantMax
-- 'Max' for Parachute
-- ('Max'+'Min')/2 for Servos
-- 'Disarmed' for the rest
+Select what should be output on Vertiq IO CVI 9. The default failsafe value is set according to the selected function: - 'Min' for ConstantMin - 'Max' for ConstantMax - 'Max' for Parachute - ('Max'+'Min')/2 for Servos - 'Disarmed' for the rest
 
 **Values:**
 
@@ -14411,8 +12944,7 @@ Minimum output value (when not disarmed).
 
 Reverse Output Range for Vertiq IO.
 
-Allows to reverse the output range for each channel.
-Note: this is only useful for servos.
+Allows to reverse the output range for each channel. Note: this is only useful for servos.
 
 **Bitmask:**
 
@@ -14464,7 +12996,6 @@ Sideslip measurement noise of the internal wind estimator(s) of the airspeed sel
 Enable checks on airspeed sensors.
 
 Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY > 0.
-Note: The missing data check (bit 0) is implicitly always enabled when ASPD_DO_CHECKS > 0, even if bit 0 is not explicitly set.
 
 **Bitmask:**
 
@@ -14496,11 +13027,7 @@ Fallback options.
 
 First principle airspeed check time window.
 
-Window for comparing airspeed change to throttle and pitch change.
-Triggers when the airspeed change within this window is negative while throttle increases
-and the vehicle pitches down.
-Is meant to catch degrading airspeed blockages as can happen when flying through icing conditions.
-Relies on FW_THR_TRIM being set accurately.
+Window for comparing airspeed change to throttle and pitch change. Triggers when the airspeed change within this window is negative while throttle increases and the vehicle pitches down. Is meant to catch degrading airspeed blockages as can happen when flying through icing conditions. Relies on FW_THR_TRIM being set accurately.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -14510,10 +13037,7 @@ Relies on FW_THR_TRIM being set accurately.
 
 Airspeed failure innovation threshold.
 
-This specifies the minimum airspeed innovation required to trigger a failsafe. Larger values make the check less sensitive,
-smaller values make it more sensitive. Large innovations indicate an inconsistency between predicted (groundspeed - windspeeed)
-and measured airspeed.
-The time required to detect a fault when the threshold is exceeded depends on the size of the exceedance and is controlled by the ASPD_FS_INTEG parameter.
+This specifies the minimum airspeed innovation required to trigger a failsafe. Larger values make the check less sensitive, smaller values make it more sensitive. Large innovations indicate an inconsistency between predicted (groundspeed - windspeeed) and measured airspeed. The time required to detect a fault when the threshold is exceeded depends on the size of the exceedance and is controlled by the ASPD_FS_INTEG parameter.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -14523,8 +13047,7 @@ The time required to detect a fault when the threshold is exceeded depends on th
 
 Airspeed failure innovation integral threshold.
 
-This sets the time integral of airspeed innovation exceedance above ASPD_FS_INNOV required to trigger a failsafe.
-Larger values make the check less sensitive, smaller positive values make it more sensitive.
+This sets the time integral of airspeed innovation exceedance above ASPD_FS_INNOV required to trigger a failsafe. Larger values make the check less sensitive, smaller positive values make it more sensitive.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -14534,8 +13057,7 @@ Larger values make the check less sensitive, smaller positive values make it mor
 
 Airspeed failsafe start delay.
 
-Delay before switching back to using airspeed sensor if checks indicate sensor is good.
-Set to a negative value to disable the re-enabling in flight.
+Delay before switching back to using airspeed sensor if checks indicate sensor is good. Set to a negative value to disable the re-enabling in flight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -14573,9 +13095,9 @@ Scale of airspeed sensor 1.
 
 This is the scale IAS --> CAS of the first airspeed sensor instance
 
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.5      | 2.0      |           | 1.0     |
+| Reboot  | minValue | maxValue | increment | default | unit |
+| ------- | -------- | -------- | --------- | ------- | ---- |
+| &check; | 0.5      | 2.0      |           | 1.0     |
 
 ### ASPD_SCALE_2 (`FLOAT`) {#ASPD_SCALE_2}
 
@@ -14583,9 +13105,9 @@ Scale of airspeed sensor 2.
 
 This is the scale IAS --> CAS of the second airspeed sensor instance
 
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.5      | 2.0      |           | 1.0     |
+| Reboot  | minValue | maxValue | increment | default | unit |
+| ------- | -------- | -------- | --------- | ------- | ---- |
+| &check; | 0.5      | 2.0      |           | 1.0     |
 
 ### ASPD_SCALE_3 (`FLOAT`) {#ASPD_SCALE_3}
 
@@ -14593,9 +13115,9 @@ Scale of airspeed sensor 3.
 
 This is the scale IAS --> CAS of the third airspeed sensor instance
 
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.5      | 2.0      |           | 1.0     |
+| Reboot  | minValue | maxValue | increment | default | unit |
+| ------- | -------- | -------- | --------- | ------- | ---- |
+| &check; | 0.5      | 2.0      |           | 1.0     |
 
 ### ASPD_SCALE_APPLY (`INT32`) {#ASPD_SCALE_APPLY}
 
@@ -14615,8 +13137,7 @@ Controls when to apply the new estimated airspeed scale(s).
 
 Wind estimator true airspeed scale process noise spectral density.
 
-Airspeed scale process noise of the internal wind estimator(s) of the airspeed selector.
-When unaided, the scale uncertainty (1-sigma, unitless) increases by this amount every second.
+Airspeed scale process noise of the internal wind estimator(s) of the airspeed selector. When unaided, the scale uncertainty (1-sigma, unitless) increases by this amount every second.
 
 | Reboot | minValue | maxValue | increment | default | unit         |
 | ------ | -------- | -------- | --------- | ------- | ------------ |
@@ -14644,21 +13165,19 @@ True airspeed measurement noise of the internal wind estimator(s) of the airspee
 
 ### ASPD_WERR_THR (`FLOAT`) {#ASPD_WERR_THR}
 
-Horizontal wind uncertainty threshold for valid ground-minus-wind.
+Horizontal wind uncertainty threshold for synthetic airspeed.
 
-The airspeed alternative derived from groundspeed and heading will be declared valid
-as soon and as long the horizontal wind uncertainty is below this value.
+The synthetic airspeed estimate (from groundspeed and heading) will be declared valid as soon and as long the horizontal wind uncertainty is below this value.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 5        |           | 2.      | m/s  |
+| &nbsp; | 0.001    | 5        |           | 0.55    | m/s  |
 
 ### ASPD_WIND_NSD (`FLOAT`) {#ASPD_WIND_NSD}
 
 Wind estimator wind process noise spectral density.
 
-Wind process noise of the internal wind estimator(s) of the airspeed selector.
-When unaided, the wind estimate uncertainty (1-sigma, in m/s) increases by this amount every second.
+Wind process noise of the internal wind estimator(s) of the airspeed selector. When unaided, the wind estimate uncertainty (1-sigma, in m/s) increases by this amount every second.
 
 | Reboot | minValue | maxValue | increment | default | unit           |
 | ------ | -------- | -------- | --------- | ------- | -------------- |
@@ -14696,8 +13215,7 @@ Enable standalone quaternion based attitude estimator.
 
 External heading usage mode (from Motion capture/Vision).
 
-Set to 1 to use heading estimate from vision.
-Set to 2 to use heading from motion capture.
+Set to 1 to use heading estimate from vision. Set to 2 to use heading from motion capture.
 
 **Values:**
 
@@ -14713,9 +13231,7 @@ Set to 2 to use heading from motion capture.
 
 Magnetic declination, in degrees.
 
-This parameter is not used in normal operation,
-as the declination is looked up based on the
-GPS coordinates of the vehicle.
+This parameter is not used in normal operation, as the declination is looked up based on the GPS coordinates of the vehicle.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -14769,9 +13285,7 @@ Set to 0 to avoid using the magnetometer.
 
 Controls when to apply the new gains.
 
-After the auto-tuning sequence is completed,
-a new set of gains is available and can be applied
-immediately or after landing.
+After the auto-tuning sequence is completed, a new set of gains is available and can be applied immediately or after landing.
 
 **Values:**
 
@@ -14787,11 +13301,7 @@ immediately or after landing.
 
 Tuning axes selection.
 
-Defines which axes will be tuned during the auto-tuning sequence
-Set bits in the following positions to enable:
-0 : Roll
-1 : Pitch
-2 : Yaw
+Defines which axes will be tuned during the auto-tuning sequence Set bits in the following positions to enable: 0 : Roll 1 : Pitch 2 : Yaw
 
 **Bitmask:**
 
@@ -14805,9 +13315,9 @@ Set bits in the following positions to enable:
 
 ### FW_AT_MAN_AUX (`INT32`) {#FW_AT_MAN_AUX}
 
-Enable/disable auto tuning using a manual control AUX input.
+Enable/disable auto tuning using an RC AUX input.
 
-Defines which RC_MAP_AUXn parameter maps the manual control channel used to enable/disable auto tuning.
+Defines which RC_MAP_AUXn parameter maps the RC channel used to enable/disable auto tuning.
 
 **Values:**
 
@@ -14822,6 +13332,26 @@ Defines which RC_MAP_AUXn parameter maps the manual control channel used to enab
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 6        |           | 0       |
+
+### FW_AT_START (`INT32`) {#FW_AT_START}
+
+Start the autotuning sequence.
+
+WARNING: this will inject steps to the rate controller and can be dangerous. Only activate if you know what you are doing, and in a safe environment. Any motion of the remote stick will abort the signal injection and reset this parameter Best is to perform the identification in position or hold mode. Increase the amplitude of the injected signal using FW_AT_SYSID_AMP for more signal/noise ratio
+
+| Reboot | minValue | maxValue | increment | default      | unit |
+| ------ | -------- | -------- | --------- | ------------ | ---- |
+| &nbsp; |          |          |           | Disabled (0) |
+
+### FW_AT_SYSID_AMP (`FLOAT`) {#FW_AT_SYSID_AMP}
+
+Amplitude of the injected signal.
+
+This parameter scales the signal sent to the rate controller during system identification.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.1      | 6.0      |           | 1.0     |
 
 ### FW_AT_SYSID_F0 (`FLOAT`) {#FW_AT_SYSID_F0}
 
@@ -14841,7 +13371,7 @@ Can be set lower or higher than the start frequency
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.1      | 30.0     |           | 10.     | Hz   |
+| &nbsp; | 0.1      | 30.0     |           | 20.     | Hz   |
 
 ### FW_AT_SYSID_TIME (`FLOAT`) {#FW_AT_SYSID_TIME}
 
@@ -14867,18 +13397,13 @@ Type of signal used during system identification to excite the system.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 1       |
+| &nbsp; |          |          |           | 0       |
 
 ### MC_AT_APPLY (`INT32`) {#MC_AT_APPLY}
 
 Controls when to apply the new gains.
 
-After the auto-tuning sequence is completed,
-a new set of gains is available and can be applied
-immediately or after landing.
-WARNING Applying the gains in air is dangerous as there is no
-guarantee that those new gains will be able to stabilize
-the drone properly.
+After the auto-tuning sequence is completed, a new set of gains is available and can be applied immediately or after landing. WARNING Applying the gains in air is dangerous as there is no guarantee that those new gains will be able to stabilize the drone properly.
 
 **Values:**
 
@@ -14906,6 +13431,16 @@ Desired angular rate closed-loop rise time.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0.01     | 0.5      |           | 0.14    | s    |
 
+### MC_AT_START (`INT32`) {#MC_AT_START}
+
+Start the autotuning sequence.
+
+WARNING: this will inject steps to the rate controller and can be dangerous. Only activate if you know what you are doing, and in a safe environment. Any motion of the remote stick will abort the signal injection and reset this parameter Best is to perform the identification in position or hold mode. Increase the amplitude of the injected signal using MC_AT_SYSID_AMP for more signal/noise ratio
+
+| Reboot | minValue | maxValue | increment | default      | unit |
+| ------ | -------- | -------- | --------- | ------------ | ---- |
+| &nbsp; |          |          |           | Disabled (0) |
+
 ### MC_AT_SYSID_AMP (`FLOAT`) {#MC_AT_SYSID_AMP}
 
 Amplitude of the injected signal.
@@ -14920,9 +13455,7 @@ Amplitude of the injected signal.
 
 Battery 1 current per volt (A/V).
 
-The voltage seen by the ADC multiplied by this factor
-will determine the battery current. A value of -1 means to use
-the board default.
+The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -14942,8 +13475,7 @@ Defines the capacity of battery 1 in mAh.
 
 Battery 1 Current ADC Channel.
 
-This parameter specifies the ADC channel used to monitor current of main power battery.
-A value of -1 means to use the board default.
+This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -14953,13 +13485,7 @@ A value of -1 means to use the board default.
 
 Battery 1 idle current overwrite.
 
-This parameter allows to overwrite the current measured during
-idle (unarmed) state with a user-defined constant value (expressed in amperes).
-When the system is armed, the measured current is used. This is useful
-because on certain ESCs current measurements are inaccurate in case of no load.
-Negative values are ignored and will cause the measured current to be used.
-The default value of 0 disables the overwrite, in which case the measured value
-is always used.
+This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15009,21 +13535,12 @@ If non-negative, then this will be used instead of the online estimated internal
 
 Battery 1 monitoring source.
 
-This parameter controls the source of battery data. The value 'Power Module / Analog'
-means that measurements are expected to come from either analog (ADC) inputs
-or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
-measurements read from the board's ADC channels, typically from an onboard
-voltage divider and current shunt, or an external analog power module.
-I2C power monitors are digital sensors on the I2C bus.
-If the value is set to 'External' then the system expects to receive MAVLink
-or CAN battery status messages, or the battery data is published by an external driver.
-If the value is set to 'ESCs', the battery information are taken from the esc_status message.
-This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.
 
 **Values:**
 
 - `-1`: Disabled
-- `0`: Power Module / Analog
+- `0`: Power Module
 - `1`: External
 - `2`: ESCs
 
@@ -15035,10 +13552,7 @@ This requires the ESC to provide both voltage as well as current (via ESC teleme
 
 Battery 1 Voltage ADC Channel.
 
-This parameter specifies the ADC channel used to monitor voltage of main power battery.
-A value of -1 means to use the board default. A value of -2 disables analog monitoring.
-This is useful when the FMU supports both analog and digital voltage monitoring and you want
-to use digital monitoring exclusively.
+This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15048,8 +13562,7 @@ to use digital monitoring exclusively.
 
 Full cell voltage.
 
-Defines the voltage where a single cell of the battery is considered full.
-For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15059,10 +13572,7 @@ For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 Battery 1 voltage divider (V divider).
 
-This is the divider from battery 1 voltage to ADC voltage.
-If using e.g. Mauch power modules the value from the datasheet
-can be applied straight here. A value of -1 means to use
-the board default.
+This is the divider from battery 1 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15072,10 +13582,7 @@ the board default.
 
 Empty cell voltage.
 
-Defines the voltage where a single cell of the battery is considered empty.
-The voltage should be chosen above the steep dropoff at 3.5V. A typical
-lithium battery can only be discharged under high load down to 10% before
-it drops off to a voltage level damaging the cells.
+Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15085,9 +13592,7 @@ it drops off to a voltage level damaging the cells.
 
 Battery 2 current per volt (A/V).
 
-The voltage seen by the ADC multiplied by this factor
-will determine the battery current. A value of -1 means to use
-the board default.
+The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15107,8 +13612,7 @@ Defines the capacity of battery 2 in mAh.
 
 Battery 2 Current ADC Channel.
 
-This parameter specifies the ADC channel used to monitor current of main power battery.
-A value of -1 means to use the board default.
+This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15118,13 +13622,7 @@ A value of -1 means to use the board default.
 
 Battery 2 idle current overwrite.
 
-This parameter allows to overwrite the current measured during
-idle (unarmed) state with a user-defined constant value (expressed in amperes).
-When the system is armed, the measured current is used. This is useful
-because on certain ESCs current measurements are inaccurate in case of no load.
-Negative values are ignored and will cause the measured current to be used.
-The default value of 0 disables the overwrite, in which case the measured value
-is always used.
+This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15174,21 +13672,12 @@ If non-negative, then this will be used instead of the online estimated internal
 
 Battery 2 monitoring source.
 
-This parameter controls the source of battery data. The value 'Power Module / Analog'
-means that measurements are expected to come from either analog (ADC) inputs
-or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
-measurements read from the board's ADC channels, typically from an onboard
-voltage divider and current shunt, or an external analog power module.
-I2C power monitors are digital sensors on the I2C bus.
-If the value is set to 'External' then the system expects to receive MAVLink
-or CAN battery status messages, or the battery data is published by an external driver.
-If the value is set to 'ESCs', the battery information are taken from the esc_status message.
-This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.
 
 **Values:**
 
 - `-1`: Disabled
-- `0`: Power Module / Analog
+- `0`: Power Module
 - `1`: External
 - `2`: ESCs
 
@@ -15200,10 +13689,7 @@ This requires the ESC to provide both voltage as well as current (via ESC teleme
 
 Battery 2 Voltage ADC Channel.
 
-This parameter specifies the ADC channel used to monitor voltage of main power battery.
-A value of -1 means to use the board default. A value of -2 disables analog monitoring.
-This is useful when the FMU supports both analog and digital voltage monitoring and you want
-to use digital monitoring exclusively.
+This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15213,8 +13699,7 @@ to use digital monitoring exclusively.
 
 Full cell voltage.
 
-Defines the voltage where a single cell of the battery is considered full.
-For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15224,10 +13709,7 @@ For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 Battery 2 voltage divider (V divider).
 
-This is the divider from battery 2 voltage to ADC voltage.
-If using e.g. Mauch power modules the value from the datasheet
-can be applied straight here. A value of -1 means to use
-the board default.
+This is the divider from battery 2 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15237,10 +13719,7 @@ the board default.
 
 Empty cell voltage.
 
-Defines the voltage where a single cell of the battery is considered empty.
-The voltage should be chosen above the steep dropoff at 3.5V. A typical
-lithium battery can only be discharged under high load down to 10% before
-it drops off to a voltage level damaging the cells.
+Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15300,21 +13779,12 @@ If non-negative, then this will be used instead of the online estimated internal
 
 Battery 3 monitoring source.
 
-This parameter controls the source of battery data. The value 'Power Module / Analog'
-means that measurements are expected to come from either analog (ADC) inputs
-or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
-measurements read from the board's ADC channels, typically from an onboard
-voltage divider and current shunt, or an external analog power module.
-I2C power monitors are digital sensors on the I2C bus.
-If the value is set to 'External' then the system expects to receive MAVLink
-or CAN battery status messages, or the battery data is published by an external driver.
-If the value is set to 'ESCs', the battery information are taken from the esc_status message.
-This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.
 
 **Values:**
 
 - `-1`: Disabled
-- `0`: Power Module / Analog
+- `0`: Power Module
 - `1`: External
 - `2`: ESCs
 
@@ -15326,8 +13796,7 @@ This requires the ESC to provide both voltage as well as current (via ESC teleme
 
 Full cell voltage.
 
-Defines the voltage where a single cell of the battery is considered full.
-For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15337,10 +13806,7 @@ For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
 
 Empty cell voltage.
 
-Defines the voltage where a single cell of the battery is considered empty.
-The voltage should be chosen above the steep dropoff at 3.5V. A typical
-lithium battery can only be discharged under high load down to 10% before
-it drops off to a voltage level damaging the cells.
+Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15358,8 +13824,7 @@ This parameter is deprecated. Please use BAT1_I_CHANNEL.
 
 Expected battery current in flight.
 
-This value is used to initialize the in-flight average current estimation,
-which in turn is used for estimating remaining flight time and RTL triggering.
+This value is used to initialize the in-flight average current estimation, which in turn is used for estimating remaining flight time and RTL triggering.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15369,9 +13834,7 @@ which in turn is used for estimating remaining flight time and RTL triggering.
 
 Critical threshold.
 
-Sets the threshold when the battery will be reported as critically low.
-This has to be lower than the low threshold. This threshold commonly
-will trigger RTL.
+Sets the threshold when the battery will be reported as critically low. This has to be lower than the low threshold. This threshold commonly will trigger RTL.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15381,9 +13844,7 @@ will trigger RTL.
 
 Emergency threshold.
 
-Sets the threshold when the battery will be reported as dangerously low.
-This has to be lower than the critical threshold. This threshold commonly
-will trigger landing.
+Sets the threshold when the battery will be reported as dangerously low. This has to be lower than the critical threshold. This threshold commonly will trigger landing.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15393,8 +13854,7 @@ will trigger landing.
 
 Low threshold.
 
-Sets the threshold when the battery will be reported as low.
-This has to be higher than the critical threshold.
+Sets the threshold when the battery will be reported as low. This has to be higher than the critical threshold.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15404,8 +13864,7 @@ This has to be higher than the critical threshold.
 
 Offset in volt as seen by the ADC input of the current sensor.
 
-This offset will be subtracted before calculating the battery
-current based on the voltage.
+This offset will be subtracted before calculating the battery current based on the voltage.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15446,7 +13905,6 @@ Specify USB MAVLink mode.
 - `10`: gimbal
 - `11`: onboard_low_bandwidth
 - `12`: uavionix
-- `13`: Low Bandwidth
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15558,8 +14016,7 @@ This parameter sets the time between two consecutive trigger events
 
 Minimum camera trigger interval.
 
-This parameter sets the minimum time between two consecutive trigger events
-the specific camera setup is supporting.
+This parameter sets the minimum time between two consecutive trigger events the specific camera setup is supporting.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15618,9 +14075,7 @@ PWM output to trigger shot.
 
 Circuit breaker for disabling buzzer.
 
-Setting this parameter to 782097 will disable the buzzer audio notification.
-Setting this parameter to 782090 will disable the startup tune, while keeping
-all others enabled.
+Setting this parameter to 782097 will disable the buzzer audio notification. Setting this parameter to 782090 will disable the startup tune, while keeping all others enabled.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15630,10 +14085,7 @@ all others enabled.
 
 Circuit breaker for flight termination.
 
-Setting this parameter to 121212 will disable the flight termination action if triggered
-by the FailureDetector logic or if FMU is lost.
-This circuit breaker does not affect the RC loss, data link loss, geofence,
-and takeoff failure detection safety logic.
+Setting this parameter to 121212 will disable the flight termination action if triggered by the FailureDetector logic or if FMU is lost. This circuit breaker does not affect the RC loss, data link loss, geofence, and takeoff failure detection safety logic.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -15643,8 +14095,7 @@ and takeoff failure detection safety logic.
 
 Circuit breaker for IO safety.
 
-Setting this parameter to 22027 will disable IO safety.
-WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
+Setting this parameter to 22027 will disable IO safety. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15654,9 +14105,7 @@ WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 Circuit breaker for power supply check.
 
-Setting this parameter to 894281 will disable the power valid
-checks in the commander.
-WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
+Setting this parameter to 894281 will disable the power valid checks in the commander. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15666,12 +14115,7 @@ WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 Circuit breaker for USB link check.
 
-Setting this parameter to 197848 will disable the USB connected
-checks in the commander, setting it to 0 keeps them enabled (recommended).
-We are generally recommending to not fly with the USB link
-connected and production vehicles should set this parameter to
-zero to prevent users from flying USB powered. However, for R&D purposes
-it has proven over the years to work just fine.
+Setting this parameter to 197848 will disable the USB connected checks in the commander, setting it to 0 keeps them enabled (recommended). We are generally recommending to not fly with the USB link connected and production vehicles should set this parameter to zero to prevent users from flying USB powered. However, for R&D purposes it has proven over the years to work just fine.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15681,9 +14125,7 @@ it has proven over the years to work just fine.
 
 Circuit breaker for arming in fixed-wing mode check.
 
-Setting this parameter to 159753 will enable arming in fixed-wing
-mode for VTOLs.
-WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
+Setting this parameter to 159753 will enable arming in fixed-wing mode for VTOLs. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15695,8 +14137,7 @@ WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK
 
 Set the actuator failure failsafe mode.
 
-Note: actuator failure needs to be enabled and configured via FD*ACT*\*
-parameters.
+Note: actuator failure needs to be enabled and configured via FD*ACT*\* parameters.
 
 **Values:**
 
@@ -15739,12 +14180,7 @@ Used if arm authorization is requested by COM_ARM_AUTH_REQ.
 
 Arm authorization method.
 
-Methods:
-
-- one arm: request authorization and arm when authorization is received
-- two step arm: 1st arm command request an authorization and
-  2nd arm command arm the drone if authorized
-  Used if arm authorization is requested by COM_ARM_AUTH_REQ.
+Methods: - one arm: request authorization and arm when authorization is received - two step arm: 1st arm command request an authorization and 2nd arm command arm the drone if authorized Used if arm authorization is requested by COM_ARM_AUTH_REQ.
 
 **Values:**
 
@@ -15769,8 +14205,7 @@ By default off. The default allows to arm the vehicle without a arm authorizatio
 
 Arm authorization timeout.
 
-Timeout for authorizer answer.
-Used if arm authorization is requested by COM_ARM_AUTH_REQ.
+Timeout for authorizer answer. Used if arm authorization is requested by COM_ARM_AUTH_REQ.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15780,8 +14215,7 @@ Used if arm authorization is requested by COM_ARM_AUTH_REQ.
 
 Minimum battery level for arming.
 
-Threshold for battery percentage below arming is prohibited.
-A negative value means BAT_CRIT_THR is the threshold.
+Threshold for battery percentage below arming is prohibited. A negative value means BAT_CRIT_THR is the threshold.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15791,8 +14225,7 @@ A negative value means BAT_CRIT_THR is the threshold.
 
 Enable checks on ESCs that report telemetry.
 
-If this parameter is set, the system will check ESC's online status and failures.
-This param is specific for ESCs reporting status. It shall be used only if ESCs support telemetry.
+If this parameter is set, the system will check ESC's online status and failures. This param is specific for ESCs reporting status. It shall be used only if ESCs support telemetry.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -15802,8 +14235,7 @@ This param is specific for ESCs reporting status. It shall be used only if ESCs 
 
 Enable FMU SD card hardfault detection check.
 
-This check detects if there are hardfault files present on the
-SD card. If so, and the parameter is enabled, arming is prevented.
+This check detects if there are hardfault files present on the SD card. If so, and the parameter is enabled, arming is prevented.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -15839,8 +14271,7 @@ Set -1 to disable the check.
 
 Enable mag strength preflight check.
 
-Check if the estimator detects a strong magnetic
-disturbance (check enabled by EKF2_MAG_CHECK)
+Check if the estimator detects a strong magnetic disturbance (check enabled by EKF2_MAG_CHECK)
 
 **Values:**
 
@@ -15866,9 +14297,7 @@ The default allows to arm the vehicle without a valid mission.
 
 Enable Drone ID system detection and health check.
 
-This check detects if the Open Drone ID system is missing.
-Depending on the value of the parameter, the check can be
-disabled, warn only or deny arming.
+This check detects if the Open Drone ID system is missing. Depending on the value of the parameter, the check can be disabled, warn only or deny arming.
 
 **Values:**
 
@@ -15884,9 +14313,7 @@ disabled, warn only or deny arming.
 
 Enable FMU SD card detection check.
 
-This check detects if the FMU SD card is missing.
-Depending on the value of the parameter, the check can be
-disabled, warn only or deny arming.
+This check detects if the FMU SD card is missing. Depending on the value of the parameter, the check can be disabled, warn only or deny arming.
 
 **Values:**
 
@@ -15902,8 +14329,7 @@ disabled, warn only or deny arming.
 
 Arm switch is a momentary button.
 
-0: Arming/disarming triggers on switch transition.
-1: Arming/disarming triggers when holding the momentary button down like the stick gesture.
+0: Arming/disarming triggers on switch transition. 1: Arming/disarming triggers when holding the momentary button down for COM_RC_ARM_HYST like the stick gesture.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -15911,17 +14337,15 @@ Arm switch is a momentary button.
 
 ### COM_ARM_WO_GPS (`INT32`) {#COM_ARM_WO_GPS}
 
-Arming without GNSS configuration.
+GPS preflight check.
 
-Configures whether arming is allowed without GNSS, for modes that require a global position
-(specifically, in those modes when a check defined by EKF2_GPS_CHECK fails).
-The settings deny arming and warn, allow arming and warn, or silently allow arming.
+Measures taken when a check defined by EKF2_GPS_CHECK is failing.
 
 **Values:**
 
 - `0`: Deny arming
-- `1`: Allow arming (with warning)
-- `2`: Allow arming (no warning)
+- `1`: Warning only
+- `2`: Disabled
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15931,8 +14355,7 @@ The settings deny arming and warn, allow arming and warn, or silently allow armi
 
 Maximum allowed CPU load to still arm.
 
-The check fails if the CPU load is above this threshold for 2s.
-A negative value disables the check.
+The check fails if the CPU load is above this threshold for 2s. A negative value disables the check.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15942,9 +14365,7 @@ A negative value disables the check.
 
 Time-out for auto disarm after landing.
 
-A non-zero, positive value specifies the time-out period in seconds after which the vehicle will be
-automatically disarmed in case a landing situation has been detected during this period.
-A zero or negative value means that automatic disarming triggered by landing detection is disabled.
+A non-zero, positive value specifies the time-out period in seconds after which the vehicle will be automatically disarmed in case a landing situation has been detected during this period. A zero or negative value means that automatic disarming triggered by landing detection is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -15954,10 +14375,7 @@ A zero or negative value means that automatic disarming triggered by landing det
 
 Allow disarming via switch/stick/button on multicopters in manual thrust modes.
 
-0: Disallow disarming when not landed
-1: Allow disarming in multicopter flight in modes where
-the thrust is directly controlled by thr throttle stick
-e.g. Stabilized, Acro
+0: Disallow disarming when not landed 1: Allow disarming in multicopter flight in modes where the thrust is directly controlled by thr throttle stick e.g. Stabilized, Acro
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -15967,10 +14385,7 @@ e.g. Stabilized, Acro
 
 Time-out for auto disarm if not taking off.
 
-A non-zero, positive value specifies the time in seconds, within which the
-vehicle is expected to take off after arming. In case the vehicle didn't takeoff
-within the timeout it disarms again.
-A negative value disables autmoatic disarming triggered by a pre-takeoff timeout.
+A non-zero, positive value specifies the time in seconds, within which the vehicle is expected to take off after arming. In case the vehicle didn't takeoff within the timeout it disarms again. A negative value disables autmoatic disarming triggered by a pre-takeoff timeout.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16006,11 +14421,7 @@ After this amount of seconds without datalink, the GCS connection lost mode trig
 
 Delay between failsafe condition triggered and failsafe reaction.
 
-Before entering failsafe (RTL, Land, Hold), wait COM_FAIL_ACT_T seconds in Hold mode
-for the user to realize.
-During that time the user can switch modes, but cannot take over control via the stick override feature (see COM_RC_OVERRIDE).
-Afterwards the configured failsafe action is triggered and the user may use stick override.
-A zero value disables the delay.
+Before entering failsafe (RTL, Land, Hold), wait COM_FAIL_ACT_T seconds in Hold mode for the user to realize. During that time the user cannot take over control via the stick override feature (see COM_RC_OVERRIDE). Afterwards the configured failsafe action is triggered and the user may use stick override. A zero value disables the delay and the user cannot take over via stick movements (switching modes is still allowed).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16020,9 +14431,7 @@ A zero value disables the delay.
 
 Next flight UUID.
 
-This number is incremented automatically after every flight on
-disarming in order to remember the next flight UUID.
-The first flight is 0.
+This number is incremented automatically after every flight on disarming in order to remember the next flight UUID. The first flight is 0.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16032,8 +14441,7 @@ The first flight is 0.
 
 Mode slot 1.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16052,7 +14460,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16070,8 +14477,7 @@ selected flight mode will be applied.
 
 Mode slot 2.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16090,7 +14496,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16108,8 +14513,7 @@ selected flight mode will be applied.
 
 Mode slot 3.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16128,7 +14532,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16146,8 +14549,7 @@ selected flight mode will be applied.
 
 Mode slot 4.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16166,7 +14568,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16184,8 +14585,7 @@ selected flight mode will be applied.
 
 Mode slot 5.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16204,7 +14604,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16222,8 +14621,7 @@ selected flight mode will be applied.
 
 Mode slot 6.
 
-If the main switch channel is in this range the
-selected flight mode will be applied.
+If the main switch channel is in this range the selected flight mode will be applied.
 
 **Values:**
 
@@ -16242,7 +14640,6 @@ selected flight mode will be applied.
 - `11`: Land
 - `12`: Follow Me
 - `13`: Precision Land
-- `16`: Altitude Cruise
 - `100`: External Mode 1
 - `101`: External Mode 2
 - `102`: External Mode 3
@@ -16260,8 +14657,7 @@ selected flight mode will be applied.
 
 Remaining flight time low failsafe.
 
-Action the system takes when the remaining flight time is below
-the estimated time it takes to reach the RTL destination.
+Action the system takes when the remaining flight time is below the estimated time it takes to reach the RTL destination.
 
 **Values:**
 
@@ -16271,15 +14667,13 @@ the estimated time it takes to reach the RTL destination.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          | 1         | 0       |
+| &nbsp; |          |          | 1         | 3       |
 
 ### COM_FLT_PROFILE (`INT32`) {#COM_FLT_PROFILE}
 
 User Flight Profile.
 
-Describes the intended use of the vehicle.
-Can be used by ground control software or log post processing.
-This param does not influence the behavior within the firmware. This means for example the control logic is independent of the setting of this param (but depends on other params).
+Describes the intended use of the vehicle. Can be used by ground control software or log post processing. This param does not influence the behavior within the firmware. This means for example the control logic is independent of the setting of this param (but depends on other params).
 
 **Values:**
 
@@ -16296,13 +14690,7 @@ This param does not influence the behavior within the firmware. This means for e
 
 Maximum allowed flight time.
 
-The vehicle aborts the current operation and returns to launch when
-the time since takeoff is above this value. It is not possible to resume the
-mission or switch to any auto mode other than RTL or Land. Taking over in any manual
-mode is still possible.
-Starting from 90% of the maximum flight time, a warning message will be sent
-every 1 minute with the remaining time until automatic RTL.
-Set to -1 to disable.
+The vehicle aborts the current operation and returns to launch when the time since takeoff is above this value. It is not possible to resume the mission or switch to any auto mode other than RTL or Land. Taking over in any manual mode is still possible. Starting from 90% of the maximum flight time, a warning message will be sent every 1 minute with the remaining time until automatic RTL. Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16332,8 +14720,7 @@ After this amount of seconds without datalink the data link lost mode triggers
 
 High Latency Datalink regain time threshold.
 
-After a data link loss: after this number of seconds with a healthy datalink the 'datalink loss'
-flag is set back to false
+After a data link loss: after this number of seconds with a healthy datalink the 'datalink loss' flag is set back to false
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16343,10 +14730,7 @@ flag is set back to false
 
 Home position enabled.
 
-Set home position automatically if possible.
-During missions, the latitude/longitude of the home position is locked and will not reset during intermediate landings.
-It will only update once the mission is complete or landed outside of a mission.
-However, the altitude is still being adjusted to correct for GNSS vertical drift in the first 2 minutes after takeoff.
+Set home position automatically if possible. During missions, the home position is locked and will not reset during intermediate landings. It will only update once the mission is complete or landed outside of a mission.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -16356,9 +14740,7 @@ However, the altitude is still being adjusted to correct for GNSS vertical drift
 
 Allows setting the home position after takeoff.
 
-If set to true, the autopilot is allowed to set its home position after takeoff
-The true home position is back-computed if a local position is estimate if available.
-If no local position is available, home is set to the current position.
+If set to true, the autopilot is allowed to set its home position after takeoff The true home position is back-computed if a local position is estimate if available. If no local position is available, home is set to the current position.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -16368,8 +14750,7 @@ If no local position is available, home is set to the current position.
 
 Imbalanced propeller failsafe mode.
 
-Action the system takes when an imbalanced propeller is detected by the failure detector.
-See also FD_IMB_PROP_THR to set the failure threshold.
+Action the system takes when an imbalanced propeller is detected by the failure detector. See also FD_IMB_PROP_THR to set the failure threshold.
 
 **Values:**
 
@@ -16386,8 +14767,6 @@ See also FD_IMB_PROP_THR to set the failure threshold.
 
 Timeout value for disarming when kill switch is engaged.
 
-Use RC_MAP_KILL_SW to map a kill switch.
-
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0.0      | 30.0     | 0.1       | 5.0     | s    |
@@ -16396,10 +14775,7 @@ Use RC_MAP_KILL_SW to map a kill switch.
 
 Timeout for detecting a failure after takeoff.
 
-A non-zero, positive value specifies the timeframe in seconds within failure detector is allowed to disarm the vehicle
-if attitude exceeds the limits defined in FD_FAIL_P and FD_FAIL_R.
-The check is not executed for flight modes that do support acrobatic maneuvers, e.g: Acro (MC/FW) and Manual (FW).
-A zero or negative value means that the check is disabled.
+A non-zero, positive value specifies the timeframe in seconds within failure detector is allowed to disarm the vehicle if attitude exceeds the limits defined in FD_FAIL_P and FD_FAIL_R. The check is not executed for flight modes that do support acrobatic maneuvers, e.g: Acro (MC/FW) and Manual (FW). A zero or negative value means that the check is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16409,8 +14785,7 @@ A zero or negative value means that the check is disabled.
 
 Battery failsafe mode.
 
-Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR
-for definition of battery states.
+Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.
 
 **Values:**
 
@@ -16426,9 +14801,7 @@ for definition of battery states.
 
 External mode identifier 0.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16438,9 +14811,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 1.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16450,9 +14821,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 2.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16462,9 +14831,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 3.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16474,9 +14841,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 4.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16486,9 +14851,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 5.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16498,9 +14861,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 6.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16510,9 +14871,7 @@ which is required when mapping an external mode to an RC switch.
 
 External mode identifier 7.
 
-This parameter is automatically set to identify external modes. It ensures that modes
-get assigned to the same index independent from their startup order,
-which is required when mapping an external mode to an RC switch.
+This parameter is automatically set to identify external modes. It ensures that modes get assigned to the same index independent from their startup order, which is required when mapping an external mode to an RC switch.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16532,8 +14891,7 @@ By default disabled for safety reasons
 
 Enable Actuator Testing.
 
-If set, enables the actuator test interface via MAVLink (ACTUATOR_TEST), that
-allows spinning the motors and moving the servos for testing purposes.
+If set, enables the actuator test interface via MAVLink (ACTUATOR_TEST), that allows spinning the motors and moving the servos for testing purposes.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -16551,8 +14909,7 @@ Time-out to wait when onboard computer connection is lost before warning about l
 
 Set offboard loss failsafe mode.
 
-The offboard loss failsafe will only be entered after a timeout,
-set by COM_OF_LOSS_T in seconds.
+The offboard loss failsafe will only be entered after a timeout, set by COM_OF_LOSS_T in seconds.
 
 **Values:**
 
@@ -16587,16 +14944,26 @@ Expect and require a healthy MAVLink parachute system.
 | ------ | -------- | -------- | --------- | ------------ | ---- |
 | &nbsp; |          |          |           | Disabled (0) |
 
+### COM_POSCTL_NAVL (`INT32`) {#COM_POSCTL_NAVL}
+
+Position mode navigation loss response.
+
+This sets the flight mode that will be used if navigation accuracy is no longer adequate for position control in manual Position mode.
+
+**Values:**
+
+- `0`: Altitude mode
+- `1`: Land mode (descend)
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0       |
+
 ### COM_POS_FS_EPH (`FLOAT`) {#COM_POS_FS_EPH}
 
 Horizontal position error threshold for hovering systems.
 
-This is the horizontal position error (EPH) threshold that will trigger a failsafe.
-If the previous position error was below this threshold, there is an additional
-factor of 2.5 applied (threshold for invalidation 2.5 times the one for validation).
-Only used for multicopters and VTOLs in hover mode.
-Independent from estimator positioning data timeout threshold (see EKF2_NOAID_TOUT).
-Set to -1 to disable.
+This is the horizontal position error (EPH) threshold that will trigger a failsafe. If the previous position error was below this threshold, there is an additional factor of 2.5 applied (threshold for invalidation 2.5 times the one for validation). Only used for multicopters and VTOLs in hover mode. Independent from estimator positioning data timeout threshold (see EKF2_NOAID_TOUT). Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16606,10 +14973,7 @@ Set to -1 to disable.
 
 Low position accuracy action.
 
-Action the system takes when the estimated position has an accuracy below the specified threshold.
-See COM_POS_LOW_EPH to set the failsafe threshold.
-The failsafe action is only executed if the vehicle is in auto mission or auto loiter mode,
-otherwise it is only a warning.
+Action the system takes when the estimated position has an accuracy below the specified threshold. See COM_POS_LOW_EPH to set the failsafe threshold. The failsafe action is only executed if the vehicle is in auto mission or auto loiter mode, otherwise it is only a warning.
 
 **Values:**
 
@@ -16628,10 +14992,7 @@ otherwise it is only a warning.
 
 Low position accuracy failsafe threshold.
 
-This triggers the action specified in COM_POS_LOW_ACT if the estimated position accuracy is below this threshold.
-Local position has to be still declared valid, which requires some kind of velocity aiding or large dead-reckoning time (EKF2_NOAID_TOUT),
-and a high failsafe threshold (COM_POS_FS_EPH).
-Set to -1 to disable.
+This triggers the action specified in COM_POS_LOW_ACT if the estimated position accuracy is below this threshold. Local position has to be still declared valid, which requires some kind of velocity aiding or large dead-reckoning time (EKF2_NOAID_TOUT), and a high failsafe threshold (COM_POS_FS_EPH). Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16641,8 +15002,7 @@ Set to -1 to disable.
 
 Required number of redundant power modules.
 
-This configures a check to verify the expected number of 5V rail power supplies are present. By default only one is expected.
-Note: CBRK_SUPPLY_CHK disables all power checks including this one.
+This configures a check to verify the expected number of 5V rail power supplies are present. By default only one is expected. Note: CBRK_SUPPLY_CHK disables all power checks including this one.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16652,8 +15012,7 @@ Note: CBRK_SUPPLY_CHK disables all power checks including this one.
 
 Condition to enter prearmed mode.
 
-Condition to enter the prearmed state, an intermediate state between disarmed and armed
-in which non-throttling actuators are active.
+Condition to enter the prearmed state, an intermediate state between disarmed and armed in which non-throttling actuators are active.
 
 **Values:**
 
@@ -16684,8 +15043,7 @@ Set action after a quadchute.
 
 Maximum allowed RAM usage to pass checks.
 
-The check fails if the RAM usage is above this threshold.
-A negative value disables the check.
+The check fails if the RAM usage is above this threshold. A negative value disables the check.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16693,63 +15051,53 @@ A negative value disables the check.
 
 ### COM_RCL_EXCEPT (`INT32`) {#COM_RCL_EXCEPT}
 
-Manual control loss exceptions.
+RC loss exceptions.
 
-Specify modes where manual control loss is ignored and no failsafe is triggered.
-External modes requiring stick input will still failsafe.
+Specify modes in which RC loss is ignored and the failsafe action not triggered.
 
 **Bitmask:**
 
 - `0`: Mission
 - `1`: Hold
 - `2`: Offboard
-- `3`: External Mode
-- `4`: Altitude Cruise
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 31       |           | 0       |
+| &nbsp; | 0        | 7        |           | 0       |
+
+### COM_RC_ARM_HYST (`INT32`) {#COM_RC_ARM_HYST}
+
+RC input arm/disarm command duration.
+
+The default value of 1000 requires the stick to be held in the arm or disarm position for 1 second.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 100      | 1500     |           | 1000    | ms   |
 
 ### COM_RC_IN_MODE (`INT32`) {#COM_RC_IN_MODE}
 
-Manual control input source configuration.
+RC control input mode.
 
-Selects stick input selection behavior:
-either a traditional remote control receiver (RC) or a MAVLink joystick (MANUAL_CONTROL message)
-Priority sources are immediately switched to whenever they get valid.
-0 RC only. Requires valid RC calibration.
-1 MAVLink only. RC and related checks are disabled.
-2 Switches only if current source becomes invalid.
-3 Locks to the first valid source until reboot.
-4 Ignores all sources.
-5 RC priority, then MAVLink (lower instance before higher)
-6 MAVLink priority (lower instance before higher), then RC
-7 RC priority, then MAVLink (higher instance before lower)
-8 MAVLink priority (higher instance before lower), then RC
+A value of 0 enables RC transmitter control (only). A valid RC transmitter calibration is required. A value of 1 allows joystick control only. RC input handling and the associated checks are disabled. A value of 2 allows either RC Transmitter or Joystick input. The first valid input is used, will fallback to other sources if the input stream becomes invalid. A value of 3 allows either input from RC or joystick. The first available source is selected and used until reboot. A value of 4 ignores any stick input.
 
 **Values:**
 
-- `0`: RC only
-- `1`: MAVLink only
-- `2`: RC or MAVLink with fallback
-- `3`: RC or MAVLink keep first
-- `4`: Disable manual control
-- `5`: Prio: RC > MAVL 1 > MAVL 2
-- `6`: Prio: MAVL 1 > MAVL 2 > RC
-- `7`: Prio: RC > MAVL 2 > MAVL 1
-- `8`: Prio: MAVL 2 > MAVL 1 > RC
+- `0`: RC Transmitter only
+- `1`: Joystick only
+- `2`: RC and Joystick with fallback
+- `3`: RC or Joystick keep first
+- `4`: Stick input disabled
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 8        |           | 3       |
+| &nbsp; | 0        | 4        |           | 3       |
 
 ### COM_RC_LOSS_T (`FLOAT`) {#COM_RC_LOSS_T}
 
 Manual control loss timeout.
 
-The time in seconds without a new setpoint from RC or Joystick, after which the connection is considered lost.
-This must be kept short as the vehicle will use the last supplied setpoint until the timeout triggers.
-Ensure the value is not set lower than the update interval of the RC or Joystick.
+The time in seconds without a new setpoint from RC or Joystick, after which the connection is considered lost. This must be kept short as the vehicle will use the last supplied setpoint until the timeout triggers.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16757,12 +15105,9 @@ Ensure the value is not set lower than the update interval of the RC or Joystick
 
 ### COM_RC_OVERRIDE (`INT32`) {#COM_RC_OVERRIDE}
 
-Enable manual control stick override.
+Enable RC stick override of auto and/or offboard modes.
 
-When enabled, moving the sticks more than COM_RC_STICK_OV
-immediately gives control back to the pilot by switching to Position mode and
-if position is unavailable Altitude mode.
-Note: Only has an effect on multicopters, and VTOLs in multicopter mode.
+When RC stick override is enabled, moving the RC sticks more than COM_RC_STICK_OV immediately gives control back to the pilot by switching to Position mode and if position is unavailable Altitude mode. Note: Only has an effect on multicopters, and VTOLs in multicopter mode.
 
 **Bitmask:**
 
@@ -16775,10 +15120,9 @@ Note: Only has an effect on multicopters, and VTOLs in multicopter mode.
 
 ### COM_RC_STICK_OV (`FLOAT`) {#COM_RC_STICK_OV}
 
-Stick override threshold.
+RC stick override threshold.
 
-If COM_RC_OVERRIDE is enabled and the joystick input is moved more than this threshold
-the autopilot the pilot takes over control.
+If COM_RC_OVERRIDE is enabled and the joystick input is moved more than this threshold the autopilot the pilot takes over control.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16788,12 +15132,7 @@ the autopilot the pilot takes over control.
 
 Enforced delay between arming and further navigation.
 
-The minimal time from arming the motors until moving the vehicle is possible is COM_SPOOLUP_TIME seconds.
-Goal:
-
-- Motors and propellers spool up to idle speed before getting commanded to spin faster
-- Timeout for ESCs and smart batteries to successfulyy do failure checks
-  e.g. for stuck rotors before the vehicle is off the ground
+The minimal time from arming the motors until moving the vehicle is possible is COM_SPOOLUP_TIME seconds. Goal: - Motors and propellers spool up to idle speed before getting commanded to spin faster - Timeout for ESCs and smart batteries to successfulyy do failure checks e.g. for stuck rotors before the vehicle is off the ground
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16828,10 +15167,7 @@ Allows to start the vehicle by throwing it into the air.
 
 Minimum speed for the throw start.
 
-When the throw launch is enabled, the drone will only allow motors to spin after this speed
-is exceeded before detecting the freefall. This is a safety feature to ensure the drone does
-not turn on after accidental drop or a rapid movement before the throw.
-Set to 0 to disable.
+When the throw launch is enabled, the drone will only allow motors to spin after this speed is exceeded before detecting the freefall. This is a safety feature to ensure the drone does not turn on after accidental drop or a rapid movement before the throw. Set to 0 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16841,10 +15177,7 @@ Set to 0 to disable.
 
 Horizontal velocity error threshold.
 
-This is the horizontal velocity error (EVH) threshold that will trigger a failsafe.
-The default is appropriate for a multicopter. Can be increased for a fixed-wing.
-If the previous velocity error was below this threshold, there is an additional
-factor of 2.5 applied (threshold for invalidation 2.5 times the one for validation).
+This is the horizontal velocity error (EVH) threshold that will trigger a failsafe. The default is appropriate for a multicopter. Can be increased for a fixed-wing. If the previous velocity error was below this threshold, there is an additional factor of 2.5 applied (threshold for invalidation 2.5 times the one for validation).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16854,8 +15187,7 @@ factor of 2.5 applied (threshold for invalidation 2.5 times the one for validati
 
 High wind speed failsafe threshold.
 
-Wind speed threshold above which an automatic failsafe action is triggered.
-Failsafe action can be specified with COM_WIND_MAX_ACT.
+Wind speed threshold above which an automatic failsafe action is triggered. Failsafe action can be specified with COM_WIND_MAX_ACT.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16865,11 +15197,7 @@ Failsafe action can be specified with COM_WIND_MAX_ACT.
 
 High wind failsafe mode.
 
-Action the system takes when a wind speed above the specified threshold is detected.
-See COM_WIND_MAX to set the failsafe threshold.
-If enabled, it is not possible to resume the mission or switch to any auto mode other than
-RTL or Land if this threshold is exceeded. Taking over in any manual
-mode is still possible.
+Action the system takes when a wind speed above the specified threshold is detected. See COM_WIND_MAX to set the failsafe threshold. If enabled, it is not possible to resume the mission or switch to any auto mode other than RTL or Land if this threshold is exceeded. Taking over in any manual mode is still possible.
 
 **Values:**
 
@@ -16888,9 +15216,7 @@ mode is still possible.
 
 Wind speed warning threshold.
 
-A warning is triggered if the currently estimated wind speed is above this value.
-Warning is sent periodically (every 1 minute).
-Set to -1 to disable.
+A warning is triggered if the currently estimated wind speed is above this value. Warning is sent periodically (every 1 minute). Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -16900,9 +15226,7 @@ Set to -1 to disable.
 
 Set GCS connection loss failsafe mode.
 
-The GCS connection loss failsafe will only be entered after a timeout,
-set by COM_DL_LOSS_T in seconds. Once the timeout occurs the selected
-action will be executed.
+The GCS connection loss failsafe will only be entered after a timeout, set by COM_DL_LOSS_T in seconds. Once the timeout occurs the selected action will be executed.
 
 **Values:**
 
@@ -16919,10 +15243,9 @@ action will be executed.
 
 ### NAV_RCL_ACT (`INT32`) {#NAV_RCL_ACT}
 
-Set manual control loss failsafe mode.
+Set RC loss failsafe mode.
 
-The manual control loss failsafe will only be entered after a timeout,
-set by COM_RC_LOSS_T in seconds.
+The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.
 
 **Values:**
 
@@ -16950,8 +15273,7 @@ UAVCAN/CAN v1 bus bitrate.
 
 Cyphal.
 
-0 - Cyphal disabled.
-1 - Enables Cyphal
+0 - Cyphal disabled. 1 - Enables Cyphal
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -16961,7 +15283,7 @@ Cyphal.
 
 Cyphal Node ID.
 
-Read the specs at https://opencyphal.org/ to learn more about Node ID.
+Read the specs at http://uavcan.org to learn more about Node ID.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -17149,8 +15471,7 @@ sensor_gps uORB over Cyphal publication port ID.
 
 DSHOT 3D deadband high.
 
-When the actuator_output is between DSHOT_3D_DEAD_L and DSHOT_3D_DEAD_H, motor will not spin.
-This value is with respect to the mixer_module range (0-1999), not the DSHOT values.
+When the actuator_output is between DSHOT_3D_DEAD_L and DSHOT_3D_DEAD_H, motor will not spin. This value is with respect to the mixer_module range (0-1999), not the DSHOT values.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -17160,8 +15481,7 @@ This value is with respect to the mixer_module range (0-1999), not the DSHOT val
 
 DSHOT 3D deadband low.
 
-When the actuator_output is between DSHOT_3D_DEAD_L and DSHOT_3D_DEAD_H, motor will not spin.
-This value is with respect to the mixer_module range (0-1999), not the DSHOT values.
+When the actuator_output is between DSHOT_3D_DEAD_L and DSHOT_3D_DEAD_H, motor will not spin. This value is with respect to the mixer_module range (0-1999), not the DSHOT values.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -17171,11 +15491,7 @@ This value is with respect to the mixer_module range (0-1999), not the DSHOT val
 
 Allows for 3d mode when using DShot and suitable mixer.
 
-WARNING: ESC must be configured for 3D mode, and DSHOT_MIN set to 0.
-This splits the throttle ranges in two.
-Direction 1) 48 is the slowest, 1047 is the fastest.
-Direction 2) 1049 is the slowest, 2047 is the fastest.
-When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.
+WARNING: ESC must be configured for 3D mode, and DSHOT_MIN set to 0. This splits the throttle ranges in two. Direction 1) 48 is the slowest, 1047 is the fastest. Direction 2) 1049 is the slowest, 2047 is the fastest. When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -17185,9 +15501,7 @@ When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.
 
 Enable bidirectional DShot.
 
-This parameter enables bidirectional DShot which provides RPM feedback.
-Note that this requires ESCs that support bidirectional DSHot, e.g. BlHeli32.
-This is not the same as DShot telemetry which requires an additional serial connection.
+This parameter enables bidirectional DShot which provides RPM feedback. Note that this requires ESCs that support bidirectional DSHot, e.g. BlHeli32. This is not the same as DShot telemetry which requires an additional serial connection.
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -17197,13 +15511,11 @@ This is not the same as DShot telemetry which requires an additional serial conn
 
 Minimum DShot Motor Output.
 
-Minimum Output Value for DShot in percent. The value depends on the ESC. Make
-sure to set this high enough so that the motors are always spinning while
-armed.
+Minimum Output Value for DShot in percent. The value depends on the ESC. Make sure to set this high enough so that the motors are always spinning while armed.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        | 0.01      | 0.055   | norm |
+| &nbsp; | 0        | 1        | 0.01      | 0.055   | %    |
 
 ### DSHOT_TEL_CFG (`INT32`) {#DSHOT_TEL_CFG}
 
@@ -17234,10 +15546,7 @@ Configure on which serial port to run DShot Driver.
 
 Number of magnetic poles of the motors.
 
-Specify the number of magnetic poles of the motors.
-It is required to compute the RPM value from the eRPM returned with the ESC telemetry.
-Either get the number from the motor spec sheet or count the magnets on the bell of the motor (not the stator magnets).
-Typical motors for 5 inch props have 14 poles.
+Specify the number of magnetic poles of the motors. It is required to compute the RPM value from the eRPM returned with the ESC telemetry. Either get the number from the motor spec sheet or count the magnets on the bell of the motor (not the stator magnets). Typical motors for 5 inch props have 14 poles.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -17341,21 +15650,6 @@ Sets the number of standard deviations used by the innovation consistency test.
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 1.0      |          |           | 3.0     | SD   |
-
-### EKF2_AGP_MODE (`INT32`) {#EKF2_AGP_MODE}
-
-Fusion reset mode.
-
-Automatic: reset on fusion timeout if no other source of position is available Dead-reckoning: reset on fusion timeout if no source of velocity is available
-
-**Values:**
-
-- `0`: Automatic
-- `1`: Dead-reckoning
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
 
 ### EKF2_AGP_NOISE (`FLOAT`) {#EKF2_AGP_NOISE}
 
@@ -17544,16 +15838,6 @@ EKF2 enable.
 | ------ | -------- | -------- | --------- | ----------- | ---- |
 | &nbsp; |          |          |           | Enabled (1) |
 
-### EKF2_ENGINE_WRM (`INT32`) {#EKF2_ENGINE_WRM}
-
-Enable constant position fusion during engine warmup.
-
-When enabled, constant position fusion is enabled when the vehicle is landed and armed. This is intended for IC engine warmup (e.g., fuel engines on catapult) to allow mode transitions to auto/takeoff despite vibrations from running engines.
-
-| Reboot | minValue | maxValue | increment | default      | unit |
-| ------ | -------- | -------- | --------- | ------------ | ---- |
-| &nbsp; |          |          |           | Disabled (0) |
-
 ### EKF2_EVA_NOISE (`FLOAT`) {#EKF2_EVA_NOISE}
 
 Measurement noise for vision angle measurements.
@@ -17740,12 +16024,10 @@ Each threshold value is defined by the parameter indicated next to the check. Dr
 - `7`: Horizontal speed offset (EKF2_REQ_HDRIFT)
 - `8`: Vertical speed offset (EKF2_REQ_VDRIFT)
 - `9`: Spoofing
-- `10`: GPS fix type (EKF2_REQ_FIX)
-- `11`: Jamming
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 4095     |           | 2047    |
+| &nbsp; | 0        | 1023     |           | 1023    |
 
 ### EKF2_GPS_CTRL (`INT32`) {#EKF2_GPS_CTRL}
 
@@ -17766,34 +16048,17 @@ Set bits in the following positions to enable: 0 : Longitude and latitude fusion
 
 ### EKF2_GPS_DELAY (`FLOAT`) {#EKF2_GPS_DELAY}
 
-GPS measurement delay relative to IMU measurement.
-
-GPS measurement delay relative to IMU measurement if PPS time correction is not available/enabled (PPS_CAP_ENABLE).
+GPS measurement delay relative to IMU measurements.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 0        | 300      |           | 110     | ms   |
 
-### EKF2_GPS_MODE (`INT32`) {#EKF2_GPS_MODE}
-
-Fusion reset mode.
-
-Automatic: reset on fusion timeout if no other source of position is available. Dead-reckoning: reset on fusion timeout if no source of velocity is available.
-
-**Values:**
-
-- `0`: Automatic
-- `1`: Dead-reckoning
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
 ### EKF2_GPS_POS_X (`FLOAT`) {#EKF2_GPS_POS_X}
 
 X position of GPS antenna in body frame.
 
-Forward (roll) axis with origin relative to vehicle centre of gravity
+Forward axis with origin relative to vehicle centre of gravity
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -17803,7 +16068,7 @@ Forward (roll) axis with origin relative to vehicle centre of gravity
 
 Y position of GPS antenna in body frame.
 
-Right (pitch) axis with origin relative to vehicle centre of gravity
+Forward axis with origin relative to vehicle centre of gravity
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -17813,7 +16078,7 @@ Right (pitch) axis with origin relative to vehicle centre of gravity
 
 Z position of GPS antenna in body frame.
 
-Down (yaw) axis with origin relative to vehicle centre of gravity
+Forward axis with origin relative to vehicle centre of gravity
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18125,7 +16390,7 @@ If the vehicle is on ground, is not moving as determined by the motion test and 
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     |          |           | 0.01    | m    |
+| &nbsp; | 0.01     |          |           | 0.1     | m    |
 
 ### EKF2_MULTI_IMU (`INT32`) {#EKF2_MULTI_IMU}
 
@@ -18356,26 +16621,6 @@ Required EPV to use GPS.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 2        | 100      |           | 5.0     | m    |
 
-### EKF2_REQ_FIX (`INT32`) {#EKF2_REQ_FIX}
-
-Required GPS fix.
-
-Minimum GPS fix type required for GPS usage.
-
-**Values:**
-
-- `0`: No fix required
-- `2`: 2D fix
-- `3`: 3D fix
-- `4`: RTCM code differential
-- `5`: RTK float
-- `6`: RTK fixed
-- `8`: Extrapolated
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 3       |
-
 ### EKF2_REQ_GPS_H (`FLOAT`) {#EKF2_REQ_GPS_H}
 
 Required GPS health time on startup.
@@ -18435,6 +16680,16 @@ If the vehicle absolute altitude exceeds this value then the estimator will not 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 1.0      | 10.0     |           | 5.0     | m    |
+
+### EKF2_RNG_A_IGATE (`FLOAT`) {#EKF2_RNG_A_IGATE}
+
+Gate size used for innovation consistency checks for range aid fusion.
+
+A lower value means HAGL needs to be more stable in order to use range finder for height estimation in range aid mode
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.1      | 5.0      |           | 1.0     | SD   |
 
 ### EKF2_RNG_A_VMAX (`FLOAT`) {#EKF2_RNG_A_VMAX}
 
@@ -18720,11 +16975,7 @@ Required esc hardware version.
 
 RC Loss Alarm.
 
-Enable/disable event task for RC Loss. When enabled, an alarm tune will be
-played via buzzer or ESCs, if supported. The alarm will sound after a disarm,
-if the vehicle was previously armed and only if the vehicle had RC signal at
-some point. Particularly useful for locating crashed drones without a GPS
-sensor.
+Enable/disable event task for RC Loss. When enabled, an alarm tune will be played via buzzer or ESCs, if supported. The alarm will sound after a disarm, if the vehicle was previously armed and only if the vehicle had RC signal at some point. Particularly useful for locating crashed drones without a GPS sensor.
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -18734,12 +16985,7 @@ sensor.
 
 Status Display.
 
-Enable/disable event task for displaying the vehicle status using arm-mounted
-LEDs. When enabled and if the vehicle supports it, LEDs will flash
-indicating various vehicle status changes. Currently PX4 has not implemented
-any specific status events.
-
--
+Enable/disable event task for displaying the vehicle status using arm-mounted LEDs. When enabled and if the vehicle supports it, LEDs will flash indicating various vehicle status changes. Currently PX4 has not implemented any specific status events. -
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -18771,8 +17017,7 @@ Applies to both directions in all manual modes with attitude stabilization
 
 Maximum manually added yaw rate.
 
-This is the maximally added yaw rate setpoint from the yaw stick in any attitude controlled flight mode.
-It is added to the yaw rate setpoint generated by the controller for turn coordination.
+This is the maximally added yaw rate setpoint from the yaw stick in any attitude controlled flight mode. It is added to the yaw rate setpoint generated by the controller for turn coordination.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -18782,9 +17027,7 @@ It is added to the yaw rate setpoint generated by the controller for turn coordi
 
 Pitch setpoint offset (pitch at level flight).
 
-An airframe specific offset of the pitch setpoint in degrees, the value is
-added to the pitch setpoint and should correspond to the pitch at
-typical cruise speed of the airframe.
+An airframe specific offset of the pitch setpoint in degrees, the value is added to the pitch setpoint and should correspond to the pitch at typical cruise speed of the airframe.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18810,8 +17053,7 @@ Maximum positive / up pitch rate setpoint.
 
 Attitude pitch time constant.
 
-This defines the latency between a pitch step input and the achieved setpoint
-(inverse to a P gain). Smaller systems may require smaller values.
+This defines the latency between a pitch step input and the achieved setpoint (inverse to a P gain). Smaller systems may require smaller values.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18829,8 +17071,7 @@ Maximum roll rate setpoint.
 
 Attitude Roll Time Constant.
 
-This defines the latency between a roll step input and the achieved setpoint
-(inverse to a P gain). Smaller systems may require smaller values.
+This defines the latency between a roll step input and the achieved setpoint (inverse to a P gain). Smaller systems may require smaller values.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18848,8 +17089,7 @@ Wheel steering rate feed forward.
 
 Wheel steering rate integrator gain.
 
-This gain defines how much control response will result out of a steady
-state error. It trims any constant error.
+This gain defines how much control response will result out of a steady state error. It trims any constant error.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -18867,8 +17107,7 @@ Wheel steering rate integrator limit.
 
 Wheel steering rate proportional gain.
 
-This defines how much the wheel steering input will be commanded depending on the
-current body angular rate error.
+This defines how much the wheel steering input will be commanded depending on the current body angular rate error.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -18878,8 +17117,7 @@ current body angular rate error.
 
 Enable wheel steering controller.
 
-Only enabled during automatic runway takeoff and landing.
-In all manual modes the wheel is directly controlled with yaw stick.
+Only enabled during automatic runway takeoff and landing. In all manual modes the wheel is directly controlled with yaw stick.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -18889,8 +17127,7 @@ In all manual modes the wheel is directly controlled with yaw stick.
 
 Maximum wheel steering rate.
 
-This limits the maximum wheel steering rate the controller will output (in degrees per
-second).
+This limits the maximum wheel steering rate the controller will output (in degrees per second).
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -18910,8 +17147,7 @@ Maximum yaw rate setpoint.
 
 Flaps setting during landing.
 
-Sets a fraction of full flaps during landing.
-Also applies to flaperons if enabled in the mixer/allocation.
+Sets a fraction of full flaps during landing. Also applies to flaperons if enabled in the mixer/allocation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18921,13 +17157,7 @@ Also applies to flaperons if enabled in the mixer/allocation.
 
 Bit mask to set the automatic landing abort conditions.
 
-Terrain estimation:
-bit 0: Abort if terrain is not found
-bit 1: Abort if terrain times out (after a first successful measurement)
-The last estimate is always used as ground, whether the last valid measurement or the land waypoint, depending on the
-selected abort criteria, until an abort condition is entered. If FW_LND_USETER == 0, these bits are ignored.
-TODO: Extend automatic abort conditions
-e.g. glide slope tracking error (horizontal and vertical)
+Terrain estimation: bit 0: Abort if terrain is not found bit 1: Abort if terrain times out (after a first successful measurement) The last estimate is always used as ground, whether the last valid measurement or the land waypoint, depending on the selected abort criteria, until an abort condition is entered. If FW_LND_USETER == 0, these bits are ignored. TODO: Extend automatic abort conditions e.g. glide slope tracking error (horizontal and vertical)
 
 **Bitmask:**
 
@@ -18942,8 +17172,7 @@ e.g. glide slope tracking error (horizontal and vertical)
 
 Landing airspeed.
 
-The calibrated airspeed setpoint during landing.
-If set <= 0, landing airspeed = FW_AIRSPD_MIN by default.
+The calibrated airspeed setpoint during landing. If set <= 0, landing airspeed = FW_AIRSPD_MIN by default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -18953,20 +17182,17 @@ If set <= 0, landing airspeed = FW_AIRSPD_MIN by default.
 
 Maximum landing slope angle.
 
-Typically the desired landing slope angle when landing configuration (flaps, airspeed) is enabled.
-Set this value within the vehicle's performance limits.
+Typically the desired landing slope angle when landing configuration (flaps, airspeed) is enabled. Set this value within the vehicle's performance limits.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 1.0      | 45.0     | 0.5       | 5.0     | deg  |
+| &nbsp; | 1.0      | 15.0     | 0.5       | 5.0     | deg  |
 
 ### FW_LND_EARLYCFG (`INT32`) {#FW_LND_EARLYCFG}
 
 Early landing configuration deployment.
 
-Allows to deploy the landing configuration (flaps, landing airspeed, etc.) already in
-the loiter-down waypoint before the final approach.
-Otherwise is enabled only in the final approach.
+Allows to deploy the landing configuration (flaps, landing airspeed, etc.) already in the loiter-down waypoint before the final approach. Otherwise is enabled only in the final approach.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -19016,9 +17242,7 @@ TECS will attempt to control the aircraft to this sink rate via pitch angle (thr
 
 Landing flare time.
 
-Multiplied by the descent rate to calculate a dynamic altitude at which
-to trigger the flare.
-NOTE: max(FW_LND_FLALT, FW_LND_FL_TIME \* descent rate) is taken as the flare altitude
+Multiplied by the descent rate to calculate a dynamic altitude at which to trigger the flare. NOTE: max(FW_LND_FLALT, FW_LND_FL_TIME \* descent rate) is taken as the flare altitude
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19028,11 +17252,7 @@ NOTE: max(FW_LND_FLALT, FW_LND_FL_TIME \* descent rate) is taken as the flare al
 
 Landing touchdown nudging option.
 
-Approach angle nudging: shifts the touchdown point laterally while keeping the approach entrance point constant
-Approach path nudging: shifts the touchdown point laterally along with the entire approach path
-This is useful for manually adjusting the landing point in real time when map or GNSS errors cause an offset from the
-desired landing vector. Nudging is done with yaw stick, constrained to FW_LND_TD_OFF (in meters) and the direction is
-relative to the vehicle heading (stick deflection to the right = land point moves to the right as seen by the vehicle).
+Approach angle nudging: shifts the touchdown point laterally while keeping the approach entrance point constant Approach path nudging: shifts the touchdown point laterally along with the entire approach path This is useful for manually adjusting the landing point in real time when map or GNSS errors cause an offset from the desired landing vector. Nudging is done with yaw stick, constrained to FW_LND_TD_OFF (in meters) and the direction is relative to the vehicle heading (stick deflection to the right = land point moves to the right as seen by the vehicle).
 
 **Values:**
 
@@ -19056,11 +17276,7 @@ Maximum lateral position offset for the touchdown point.
 
 Landing touchdown time (since flare start).
 
-This is the time after the start of flaring that we expect the vehicle to touch the runway.
-At this time, a 0.5s clamp down ramp will engage, constraining the pitch setpoint to RWTO_PSP.
-If enabled, ensure that RWTO_PSP is configured appropriately for full gear contact on ground roll.
-Set to -1.0 to disable touchdown clamping. E.g. it may not be desirable to clamp on belly landings.
-The touchdown time will be constrained to be greater than or equal to the flare time (FW_LND_FL_TIME).
+This is the time after the start of flaring that we expect the vehicle to touch the runway. At this time, a 0.5s clamp down ramp will engage, constraining the pitch setpoint to RWTO_PSP. If enabled, ensure that RWTO_PSP is configured appropriately for full gear contact on ground roll. Set to -1.0 to disable touchdown clamping. E.g. it may not be desirable to clamp on belly landings. The touchdown time will be constrained to be greater than or equal to the flare time (FW_LND_FL_TIME).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19080,10 +17296,7 @@ The TECS altitude time constant (FW_T_ALT_TC) is multiplied by this value.
 
 Use terrain estimation during landing.
 
-This is critical for detecting when to flare, and should be enabled if possible.
-If enabled and no measurement is found within a given timeout, the landing waypoint altitude will be used OR the landing
-will be aborted, depending on the criteria set in FW_LND_ABORT.
-If disabled, FW_LND_ABORT terrain based criteria are ignored.
+This is critical for detecting when to flare, and should be enabled if possible. If enabled and no measurement is found within a given timeout, the landing waypoint altitude will be used OR the landing will be aborted, depending on the criteria set in FW_LND_ABORT. If disabled, FW_LND_ABORT terrain based criteria are ignored.
 
 **Values:**
 
@@ -19109,8 +17322,7 @@ Spoiler landing setting.
 
 Flaps setting during take-off.
 
-Sets a fraction of full flaps during take-off.
-Also applies to flaperons if enabled in the mixer/allocation.
+Sets a fraction of full flaps during take-off. Also applies to flaperons if enabled in the mixer/allocation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19140,8 +17352,7 @@ Launch is detected when acceleration in body forward direction is above FW_LAUN_
 
 Fixed-wing launch detection.
 
-Enables automatic launch detection based on measured acceleration. Use for hand- or catapult-launched vehicles.
-Not compatible with runway takeoff.
+Enables automatic launch detection based on measured acceleration. Use for hand- or catapult-launched vehicles. Not compatible with runway takeoff.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -19161,8 +17372,7 @@ Start the motor(s) this amount of seconds after launch is detected.
 
 Takeoff Airspeed.
 
-The calibrated airspeed setpoint during the takeoff climbout.
-If set <= 0, FW_AIRSPD_MIN will be set by default.
+The calibrated airspeed setpoint during the takeoff climbout. If set <= 0, FW_AIRSPD_MIN will be set by default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19174,7 +17384,7 @@ Minimum pitch during takeoff.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -5.0     | 80.0     | 0.5       | 10.0    | deg  |
+| &nbsp; | -5.0     | 30.0     | 0.5       | 10.0    | deg  |
 
 ## FW General
 
@@ -19182,13 +17392,11 @@ Minimum pitch during takeoff.
 
 GPS failure loiter time.
 
-The time the system should do open loop loiter and wait for GPS recovery
-before it starts descending. Set to 0 to disable. Roll angle is set to FW_GPSF_R.
-Does only apply for fixed-wing vehicles or VTOLs with NAV_FORCE_VT set to 0.
+The time the system should do open loop loiter and wait for GPS recovery before it starts descending. Set to 0 to disable. Roll angle is set to FW_GPSF_R. Does only apply for fixed-wing vehicles or VTOLs with NAV_FORCE_VT set to 0.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        |          |           | 30      | s    |
+| &nbsp; | 0        | 3600     |           | 30      | s    |
 
 ### FW_GPSF_R (`FLOAT`) {#FW_GPSF_R}
 
@@ -19198,7 +17406,7 @@ Roll angle in GPS failure loiter mode.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 60.0     | 0.5       | 15.0    | deg  |
+| &nbsp; | 0.0      | 30.0     | 0.5       | 15.0    | deg  |
 
 ### FW_POS_STK_CONF (`INT32`) {#FW_POS_STK_CONF}
 
@@ -19223,7 +17431,7 @@ Applies in any altitude controlled flight mode.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 80.0     | 0.5       | 30.0    | deg  |
+| &nbsp; | 0.0      | 60.0     | 0.5       | 30.0    | deg  |
 
 ### FW_P_LIM_MIN (`FLOAT`) {#FW_P_LIM_MIN}
 
@@ -19243,7 +17451,7 @@ Applies in any altitude controlled flight mode.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 35.0     | 75.0     | 0.5       | 50.0    | deg  |
+| &nbsp; | 35.0     | 65.0     | 0.5       | 50.0    | deg  |
 
 ### FW_THR_IDLE (`FLOAT`) {#FW_THR_IDLE}
 
@@ -19253,14 +17461,13 @@ This is the minimum throttle while on the ground ("landed") in auto modes.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 1.0      | 0.01      | 0.0     | norm |
+| &nbsp; | 0.0      | 0.4      | 0.01      | 0.0     | norm |
 
 ### FW_THR_MAX (`FLOAT`) {#FW_THR_MAX}
 
 Throttle limit max.
 
-Applies in any altitude controlled flight mode.
-Should be set accordingly to achieve FW_T_CLMB_MAX.
+Applies in any altitude controlled flight mode. Should be set accordingly to achieve FW_T_CLMB_MAX.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19270,9 +17477,7 @@ Should be set accordingly to achieve FW_T_CLMB_MAX.
 
 Throttle limit min.
 
-Applies in any altitude controlled flight mode.
-Usually set to 0 but can be increased to prevent the motor from stopping when
-descending, which can increase achievable descent rates.
+Applies in any altitude controlled flight mode. Usually set to 0 but can be increased to prevent the motor from stopping when descending, which can increase achievable descent rates.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19282,32 +17487,27 @@ descending, which can increase achievable descent rates.
 
 Default target climbrate.
 
-In auto modes: default climb rate output by controller to achieve altitude setpoints.
-In manual modes: maximum climb rate setpoint.
+In auto modes: default climb rate output by controller to achieve altitude setpoints. In manual modes: maximum climb rate setpoint.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.1      |          | 0.01      | 3.0     | m/s  |
+| &nbsp; | 0.5      | 15       | 0.01      | 3.0     | m/s  |
 
 ### FW_T_SINK_R_SP (`FLOAT`) {#FW_T_SINK_R_SP}
 
 Default target sinkrate.
 
-In auto modes: default sink rate output by controller to achieve altitude setpoints.
-In manual modes: maximum sink rate setpoint.
+In auto modes: default sink rate output by controller to achieve altitude setpoints. In manual modes: maximum sink rate setpoint.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.1      |          | 0.01      | 2.0     | m/s  |
+| &nbsp; | 0.5      | 15       | 0.01      | 2.0     | m/s  |
 
 ### FW_T_SPDWEIGHT (`FLOAT`) {#FW_T_SPDWEIGHT}
 
 Speed <--> Altitude weight.
 
-Adjusts the amount of weighting that the pitch control
-applies to speed vs height errors.
-0 -> control height only
-2 -> control speed only (gliders)
+Adjusts the amount of weighting that the pitch control applies to speed vs height errors. 0 -> control height only 2 -> control speed only (gliders)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19317,8 +17517,7 @@ applies to speed vs height errors.
 
 Height (AGL) of the wings when the aircraft is on the ground.
 
-This is used to constrain a minimum altitude below which we keep wings level to avoid wing tip strike. It's safer
-to give a slight margin here (> 0m)
+This is used to constrain a minimum altitude below which we keep wings level to avoid wing tip strike. It's safer to give a slight margin here (> 0m)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19340,8 +17539,7 @@ This is used for limiting the roll setpoint near the ground. (if multiple wings,
 
 Path navigation roll slew rate limit.
 
-Maximum change in roll angle setpoint per second.
-Applied in all Auto modes, plus manual Position & Altitude modes.
+Maximum change in roll angle setpoint per second. Applied in all Auto modes, plus manual Position & Altitude modes.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -19353,8 +17551,7 @@ Applied in all Auto modes, plus manual Position & Altitude modes.
 
 Minimum groundspeed.
 
-The controller will increase the commanded airspeed to maintain
-this minimum groundspeed to the next waypoint.
+The controller will increase the commanded airspeed to maintain this minimum groundspeed to the next waypoint.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19382,8 +17579,7 @@ Altitude error time constant.
 
 Fast descend: minimum altitude error.
 
-Minimum altitude error needed to descend with max airspeed and minimal throttle.
-A negative value disables fast descend.
+Minimum altitude error needed to descend with max airspeed and minimal throttle. A negative value disables fast descend.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19401,8 +17597,7 @@ Height rate feed forward.
 
 Integrator gain pitch.
 
-Increase it to trim out speed and height offsets faster,
-with the downside of possible overshoots and oscillations.
+Increase it to trim out speed and height offsets faster, with the downside of possible overshoots and oscillations.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19420,9 +17615,7 @@ Pitch damping gain.
 
 Roll -> Throttle feedforward.
 
-Is used to compensate for the additional drag created by turning.
-Increase this gain if the aircraft initially loses energy in turns
-and reduce if the aircraft initially gains energy in turns.
+Is used to compensate for the additional drag created by turning. Increase this gain if the aircraft initially loses energy in turns and reduce if the aircraft initially gains energy in turns.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19458,8 +17651,7 @@ For the airspeed filter in TECS.
 
 Process noise standard deviation for the airspeed rate.
 
-This is defining the noise in the airspeed rate for the constant airspeed rate model
-of the TECS airspeed filter.
+This is defining the noise in the airspeed rate for the constant airspeed rate model of the TECS airspeed filter.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -19507,8 +17699,7 @@ This is the damping gain for the throttle demand loop.
 
 Integrator gain throttle.
 
-Increase it to trim out speed and height offsets faster,
-with the downside of possible overshoots and oscillations.
+Increase it to trim out speed and height offsets faster, with the downside of possible overshoots and oscillations.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19518,11 +17709,7 @@ with the downside of possible overshoots and oscillations.
 
 Low-height threshold for tighter altitude tracking.
 
-Height above ground threshold below which tighter altitude
-tracking gets enabled (see FW_LND_THRTC_SC). Below this height, TECS smoothly
-(1 sec / sec) transitions the altitude tracking time constant from FW_T_ALT_TC
-to FW_LND_THRTC_SC\*FW_T_ALT_TC.
--1 to disable.
+Height above ground threshold below which tighter altitude tracking gets enabled (see FW_LND_THRTC_SC). Below this height, TECS smoothly (1 sec / sec) transitions the altitude tracking time constant from FW_T_ALT_TC to FW_LND_THRTC_SC\*FW_T_ALT_TC. -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19532,9 +17719,7 @@ to FW_LND_THRTC_SC\*FW_T_ALT_TC.
 
 Maximum vertical acceleration.
 
-This is the maximum vertical acceleration
-either up or down that the controller will use to correct speed
-or height errors.
+This is the maximum vertical acceleration either up or down that the controller will use to correct speed or height errors.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -19544,9 +17729,7 @@ or height errors.
 
 Wind-based airspeed scaling factor.
 
-Multiplying this factor with the current absolute wind estimate gives the airspeed offset
-added to the minimum airspeed setpoint limit. This helps to make the
-system more robust against disturbances (turbulence) in high wind.
+Multiplying this factor with the current absolute wind estimate gives the airspeed offset added to the minimum airspeed setpoint limit. This helps to make the system more robust against disturbances (turbulence) in high wind.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19568,8 +17751,7 @@ Damping ratio of NPFG control law.
 
 Enable automatic lower bound on the NPFG period.
 
-Avoids limit cycling from a too aggressively tuned period/damping combination.
-If false, also disables upper bound NPFG_PERIOD_UB.
+Avoids limit cycling from a too aggressively tuned period/damping combination. If false, also disables upper bound NPFG_PERIOD_UB.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -19589,8 +17771,7 @@ Period of NPFG control law.
 
 Period safety factor.
 
-Multiplied by period for conservative minimum period bounding (when period lower
-bounding is enabled). 1.0 bounds at marginal stability.
+Multiplied by period for conservative minimum period bounding (when period lower bounding is enabled). 1.0 bounds at marginal stability.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19600,8 +17781,7 @@ bounding is enabled). 1.0 bounds at marginal stability.
 
 Roll time constant.
 
-Time constant of roll controller command / response, modeled as first order delay.
-Used to determine lower period bound. Setting zero disables automatic period bounding.
+Time constant of roll controller command / response, modeled as first order delay. Used to determine lower period bound. Setting zero disables automatic period bounding.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19611,8 +17791,7 @@ Used to determine lower period bound. Setting zero disables automatic period bou
 
 NPFG switch distance multiplier.
 
-Multiplied by the track error boundary to determine when the aircraft switches
-to the next waypoint and/or path segment. Should be less than 1.
+Multiplied by the track error boundary to determine when the aircraft switches to the next waypoint and/or path segment. Should be less than 1.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19654,13 +17833,7 @@ The maximal airspeed (calibrated airspeed) the user is able to command.
 
 Minimum Airspeed (CAS).
 
-The minimal airspeed (calibrated airspeed) the user is able to command.
-Further, if the airspeed falls below this value, the TECS controller will try to
-increase airspeed more aggressively.
-Has to be set according to the vehicle's stall speed (which should be set in FW_AIRSPD_STALL),
-with some margin between the stall speed and minimum airspeed.
-This value corresponds to the desired minimum speed with the default load factor (level flight, default weight),
-and is automatically adpated to the current load factor (calculated from roll setpoint and WEIGHT_GROSS/WEIGHT_BASE).
+The minimal airspeed (calibrated airspeed) the user is able to command. Further, if the airspeed falls below this value, the TECS controller will try to increase airspeed more aggressively. Has to be set according to the vehicle's stall speed (which should be set in FW_AIRSPD_STALL), with some margin between the stall speed and minimum airspeed. This value corresponds to the desired minimum speed with the default load factor (level flight, default weight), and is automatically adpated to the current load factor (calculated from roll setpoint and WEIGHT_GROSS/WEIGHT_BASE).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19670,9 +17843,7 @@ and is automatically adpated to the current load factor (calculated from roll se
 
 Stall Airspeed (CAS).
 
-The stall airspeed (calibrated airspeed) of the vehicle.
-It is used for airspeed sensor failure detection and for the control
-surface scaling airspeed limits.
+The stall airspeed (calibrated airspeed) of the vehicle. It is used for airspeed sensor failure detection and for the control surface scaling airspeed limits.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19682,9 +17853,7 @@ surface scaling airspeed limits.
 
 Trim (Cruise) Airspeed.
 
-The trim CAS (calibrated airspeed) of the vehicle. If an airspeed controller is active,
-this is the default airspeed setpoint that the controller will try to achieve.
-This value corresponds to the trim airspeed with the default load factor (level flight, default weight).
+The trim CAS (calibrated airspeed) of the vehicle. If an airspeed controller is active, this is the default airspeed setpoint that the controller will try to achieve. This value corresponds to the trim airspeed with the default load factor (level flight, default weight).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19694,9 +17863,7 @@ This value corresponds to the trim airspeed with the default load factor (level 
 
 Service ceiling.
 
-Altitude in standard atmosphere at which the vehicle in normal configuration (WEIGHT_BASE) is still able to achieve a maximum climb rate of
-0.5m/s at maximum throttle (FW_THR_MAX). Used to compensate for air density in FW_T_CLMB_MAX.
-Set negative to disable.
+Altitude in standard atmosphere at which the vehicle in normal configuration (WEIGHT_BASE) is still able to achieve a maximum climb rate of 0.5m/s at maximum throttle (FW_THR_MAX). Used to compensate for air density in FW_T_CLMB_MAX. Set negative to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19706,8 +17873,7 @@ Set negative to disable.
 
 Throttle at max airspeed.
 
-Required throttle (at sea level, standard atmosphere) for level flight at maximum airspeed FW_AIRSPD_MAX
-Set to 0 to disable mapping of airspeed to trim throttle.
+Required throttle (at sea level, standard atmosphere) for level flight at maximum airspeed FW_AIRSPD_MAX Set to 0 to disable mapping of airspeed to trim throttle.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19717,8 +17883,7 @@ Set to 0 to disable mapping of airspeed to trim throttle.
 
 Throttle at min airspeed.
 
-Required throttle (at sea level, standard atmosphere) for level flight at minimum airspeed FW_AIRSPD_MIN
-Set to 0 to disable mapping of airspeed to trim throttle below FW_AIRSPD_TRIM.
+Required throttle (at sea level, standard atmosphere) for level flight at minimum airspeed FW_AIRSPD_MIN Set to 0 to disable mapping of airspeed to trim throttle below FW_AIRSPD_TRIM.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19738,33 +17903,27 @@ Required throttle (at sea level, standard atmosphere) for level flight at FW_AIR
 
 Maximum climb rate.
 
-This is the maximum calibrated climb rate that the aircraft can achieve with
-the throttle set to FW_THR_MAX and the airspeed set to the
-trim value. For electric aircraft make sure this number can be
-achieved towards the end of flight when the battery voltage has reduced.
+This is the maximum calibrated climb rate that the aircraft can achieve with the throttle set to FW_THR_MAX and the airspeed set to the trim value. For electric aircraft make sure this number can be achieved towards the end of flight when the battery voltage has reduced.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 1.0      |          | 0.5       | 5.0     | m/s  |
+| &nbsp; | 1.0      | 15.0     | 0.5       | 5.0     | m/s  |
 
 ### FW_T_SINK_MIN (`FLOAT`) {#FW_T_SINK_MIN}
 
 Minimum descent rate.
 
-This is the minimum calibrated sink rate of the aircraft with the throttle
-set to THR_MIN and flown at the same airspeed as used
-to measure FW_T_CLMB_MAX.
+This is the minimum calibrated sink rate of the aircraft with the throttle set to THR_MIN and flown at the same airspeed as used to measure FW_T_CLMB_MAX.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 1.0      |          | 0.5       | 2.0     | m/s  |
+| &nbsp; | 1.0      | 5.0      | 0.5       | 2.0     | m/s  |
 
 ### WEIGHT_BASE (`FLOAT`) {#WEIGHT_BASE}
 
 Vehicle base weight.
 
-This is the weight of the vehicle at which it's performance limits were derived. A zero or negative value
-disables trim throttle and minimum airspeed compensation based on weight.
+This is the weight of the vehicle at which it's performance limits were derived. A zero or negative value disables trim throttle and minimum airspeed compensation based on weight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19774,9 +17933,7 @@ disables trim throttle and minimum airspeed compensation based on weight.
 
 Vehicle gross weight.
 
-This is the actual weight of the vehicle at any time. This value will differ from WEIGHT_BASE in case weight was added
-or removed from the base weight. Examples are the addition of payloads or larger batteries. A zero or negative value
-disables trim throttle and minimum airspeed compensation based on weight.
+This is the actual weight of the vehicle at any time. This value will differ from WEIGHT_BASE in case weight was added or removed from the base weight. Examples are the addition of payloads or larger batteries. A zero or negative value disables trim throttle and minimum airspeed compensation based on weight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19796,10 +17953,7 @@ Acro body roll max rate setpoint.
 
 Enable yaw rate controller in Acro.
 
-If this parameter is set to 1, the yaw rate controller is enabled in Fixed-wing Acro mode.
-Otherwise the pilot commands directly the yaw actuator.
-It is disabled by default because an active yaw rate controller will fight against the
-natural turn coordination of the plane.
+If this parameter is set to 1, the yaw rate controller is enabled in Fixed-wing Acro mode. Otherwise the pilot commands directly the yaw actuator. It is disabled by default because an active yaw rate controller will fight against the natural turn coordination of the plane.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -19825,11 +17979,7 @@ Acro body yaw max rate setpoint.
 
 Enable airspeed scaling.
 
-This enables a logic that automatically adjusts the output of the rate controller to take
-into account the real torque produced by an aerodynamic control surface given
-the current deviation from the trim airspeed (FW_AIRSPD_TRIM).
-Enable when using aerodynamic control surfaces (e.g.: plane)
-Disable when using rotor wings (e.g.: autogyro)
+This enables a logic that automatically adjusts the output of the rate controller to take into account the real torque produced by an aerodynamic control surface given the current deviation from the trim airspeed (FW_AIRSPD_TRIM). Enable when using aerodynamic control surfaces (e.g.: plane) Disable when using rotor wings (e.g.: autogyro)
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -19839,8 +17989,7 @@ Disable when using rotor wings (e.g.: autogyro)
 
 Enable throttle scale by battery level.
 
-This compensates for voltage drop of the battery over time by attempting to
-normalize performance across the operating range of the battery.
+This compensates for voltage drop of the battery over time by attempting to normalize performance across the operating range of the battery.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -19906,30 +18055,11 @@ This increment is added to TRIM_YAW when airspeed is FW_AIRSPD_MIN.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | -0.5     | 0.5      | 0.01      | 0.0     |
 
-### FW_GC_EN (`INT32`) {#FW_GC_EN}
-
-Enable rate gain compression.
-
-| Reboot | minValue | maxValue | increment | default     | unit |
-| ------ | -------- | -------- | --------- | ----------- | ---- |
-| &nbsp; |          |          |           | Enabled (1) |
-
-### FW_GC_GAIN_MIN (`FLOAT`) {#FW_GC_GAIN_MIN}
-
-Compression gain lower limit.
-
-The range of the compression gain is between this parameter and 1.0
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 1.0      | 0.01      | 0.3     |
-
 ### FW_MAN_P_SC (`FLOAT`) {#FW_MAN_P_SC}
 
 Manual pitch scale.
 
-Scale factor applied to the desired pitch actuator command in full manual mode. This parameter allows
-to adjust the throws of the control surfaces.
+Scale factor applied to the desired pitch actuator command in full manual mode. This parameter allows to adjust the throws of the control surfaces.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19939,8 +18069,7 @@ to adjust the throws of the control surfaces.
 
 Manual roll scale.
 
-Scale factor applied to the desired roll actuator command in full manual mode. This parameter allows
-to adjust the throws of the control surfaces.
+Scale factor applied to the desired roll actuator command in full manual mode. This parameter allows to adjust the throws of the control surfaces.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -19950,8 +18079,7 @@ to adjust the throws of the control surfaces.
 
 Manual yaw scale.
 
-Scale factor applied to the desired yaw actuator command in full manual mode. This parameter allows
-to adjust the throws of the control surfaces.
+Scale factor applied to the desired yaw actuator command in full manual mode. This parameter allows to adjust the throws of the control surfaces.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20005,9 +18133,7 @@ Pitch rate proportional gain.
 
 Roll control to yaw control feedforward gain.
 
-This gain can be used to counteract the "adverse yaw" effect for fixed wings.
-When the plane enters a roll it will tend to yaw the nose out of the turn.
-This gain enables the use of a yaw actuator to counteract this effect.
+This gain can be used to counteract the "adverse yaw" effect for fixed wings. When the plane enters a roll it will tend to yaw the nose out of the turn. This gain enables the use of a yaw actuator to counteract this effect.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20075,12 +18201,7 @@ Chose source for manual setting of spoilers in manual flight modes.
 
 Use airspeed for control.
 
-If set to 1, the airspeed measurement data, if valid, is used in the following controllers:
-
-- Rate controller: output scaling
-- Attitude controller: coordinated turn controller
-- Position controller: airspeed setpoint tracking, takeoff logic
-- VTOL: transition logic
+If set to 1, the airspeed measurement data, if valid, is used in the following controllers: - Rate controller: output scaling - Attitude controller: coordinated turn controller - Position controller: airspeed setpoint tracking, takeoff logic - VTOL: transition logic
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -20134,9 +18255,7 @@ Yaw rate proportional gain.
 
 Enable Actuator Failure check.
 
-If enabled, failure detector will verify that for motors, a minimum amount of ESC current per throttle
-level is being consumed.
-Otherwise this indicates an motor failure.
+If enabled, failure detector will verify that for motors, a minimum amount of ESC current per throttle level is being consumed. Otherwise this indicates an motor failure.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -20166,8 +18285,7 @@ Motor failure triggers only above this throttle value.
 
 Motor Failure Time Threshold.
 
-Motor failure triggers only if the throttle threshold and the
-current to throttle threshold are violated for this time.
+Motor failure triggers only if the throttle threshold and the current to throttle threshold are violated for this time.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20177,8 +18295,7 @@ current to throttle threshold are violated for this time.
 
 Enable checks on ESCs that report their arming state.
 
-If enabled, failure detector will verify that all the ESCs have successfully armed when the vehicle has transitioned to the armed state.
-Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback is received the failure detector will auto disarm the vehicle.
+If enabled, failure detector will verify that all the ESCs have successfully armed when the vehicle has transitioned to the armed state. Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback is received the failure detector will auto disarm the vehicle.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -20188,8 +18305,7 @@ Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback i
 
 Enable PWM input on for engaging failsafe from an external automatic trigger system (ATS).
 
-Enabled on either AUX5 or MAIN5 depending on board.
-External ATS is required by ASTM F3322-18.
+Enabled on either AUX5 or MAIN5 depending on board. External ATS is required by ASTM F3322-18.
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -20209,12 +18325,7 @@ External ATS is required by ASTM F3322-18.
 
 FailureDetector Max Pitch.
 
-Maximum pitch angle before FailureDetector triggers the attitude_failure flag.
-The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0),
-which sets outputs to their failsafe values.
-On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM),
-which disarms motors but does not set outputs to failsafe values.
-Setting this parameter to 0 disables the check
+Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20234,12 +18345,7 @@ Seconds (decimal) that pitch has to exceed FD_FAIL_P before being considered as 
 
 FailureDetector Max Roll.
 
-Maximum roll angle before FailureDetector triggers the attitude_failure flag.
-The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0),
-which sets outputs to their failsafe values.
-On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM),
-which disarms motors but does not set outputs to failsafe values.
-Setting this parameter to 0 disables the check
+Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20259,9 +18365,7 @@ Seconds (decimal) that roll has to exceed FD_FAIL_R before being considered as a
 
 Imbalanced propeller check threshold.
 
-Value at which the imbalanced propeller metric (based on horizontal and
-vertical acceleration variance) triggers a failure
-Setting this value to 0 disables the feature.
+Value at which the imbalanced propeller metric (based on horizontal and vertical acceleration variance) triggers a failure Setting this value to 0 disables the feature.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20287,7 +18391,7 @@ Yaw behaviour during orbit flight.
 - `1`: Hold Initial Heading
 - `2`: Uncontrolled
 - `3`: Hold Front Tangent to Circle
-- `4`: Manually (yaw stick) Controlled
+- `4`: RC Controlled
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20299,10 +18403,7 @@ Yaw behaviour during orbit flight.
 
 Altitude control mode.
 
-Maintain altitude or track target's altitude. When maintaining the altitude,
-the drone can crash into terrain when the target moves uphill. When tracking
-the target's altitude, the follow altitude FLW_TGT_HT should be high enough
-to prevent terrain collisions due to GPS inaccuracies of the target.
+Maintain altitude or track target's altitude. When maintaining the altitude, the drone can crash into terrain when the target moves uphill. When tracking the target's altitude, the follow altitude FLW_TGT_HT should be high enough to prevent terrain collisions due to GPS inaccuracies of the target.
 
 **Values:**
 
@@ -20328,11 +18429,7 @@ The distance in meters to follow the target at
 
 Follow Angle setting in degrees.
 
-Angle to follow the target from. 0.0 Equals straight in front of the target's
-course (direction of motion) and the angle increases in clockwise direction,
-meaning Right-side would be 90.0 degrees while Left-side is -90.0 degrees
-Note: When the user force sets the angle out of the min/max range, it will be
-wrapped (e.g. 480 -> 120) in the range to gracefully handle the out of range.
+Angle to follow the target from. 0.0 Equals straight in front of the target's course (direction of motion) and the angle increases in clockwise direction, meaning Right-side would be 90.0 degrees while Left-side is -90.0 degrees Note: When the user force sets the angle out of the min/max range, it will be wrapped (e.g. 480 -> 120) in the range to gracefully handle the out of range.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20352,8 +18449,7 @@ Following height above the target
 
 Maximum tangential velocity setting for generating the follow orbit trajectory.
 
-This is the maximum tangential velocity the drone will circle around the target whenever
-an orbit angle setpoint changes. Higher value means more aggressive follow behavior.
+This is the maximum tangential velocity the drone will circle around the target whenever an orbit angle setpoint changes. Higher value means more aggressive follow behavior.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20400,17 +18496,7 @@ Configure on which serial port to run Main GPS.
 
 GNSS Systems for Primary GPS (integer bitmask).
 
-This integer bitmask controls the set of GNSS systems used by the receiver. Check your
-receiver's documentation on how many systems are supported to be used in parallel.
-Currently this functionality is just implemented for u-blox receivers.
-When no bits are set, the receiver's default configuration should be used.
-Set bits true to enable:
-0 : Use GPS (with QZSS)
-1 : Use SBAS (multiple GPS augmentation systems)
-2 : Use Galileo
-3 : Use BeiDou
-4 : Use GLONASS
-5 : Use NAVIC
+This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC
 
 **Bitmask:**
 
@@ -20429,8 +18515,7 @@ Set bits true to enable:
 
 Protocol for Main GPS.
 
-Select the GPS protocol over serial.
-Auto-detection will probe all protocols, and thus is a bit slower.
+Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.
 
 **Values:**
 
@@ -20475,17 +18560,7 @@ Configure on which serial port to run Secondary GPS.
 
 GNSS Systems for Secondary GPS (integer bitmask).
 
-This integer bitmask controls the set of GNSS systems used by the receiver. Check your
-receiver's documentation on how many systems are supported to be used in parallel.
-Currently this functionality is just implemented for u-blox receivers.
-When no bits are set, the receiver's default configuration should be used.
-Set bits true to enable:
-0 : Use GPS (with QZSS)
-1 : Use SBAS (multiple GPS augmentation systems)
-2 : Use Galileo
-3 : Use BeiDou
-4 : Use GLONASS
-5 : Use NAVIC
+This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC
 
 **Bitmask:**
 
@@ -20504,8 +18579,7 @@ Set bits true to enable:
 
 Protocol for Secondary GPS.
 
-Select the GPS protocol over serial.
-Auto-detection will probe all protocols, and thus is a bit slower.
+Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.
 
 **Values:**
 
@@ -20521,28 +18595,11 @@ Auto-detection will probe all protocols, and thus is a bit slower.
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 0        | 6        |           | 1       |
 
-### GPS_CFG_WIPE (`INT32`) {#GPS_CFG_WIPE}
-
-Wipes the flash config of UBX modules.
-
-Some UBX modules have a FLASH that allows to store persistent configuration that will be loaded on start.
-PX4 does override all configuration parameters it needs in RAM, which takes precedence over the values in FLASH.
-However, configuration parameters that are not overriden by PX4 can still cause unexpected problems during flight.
-To avoid these kind of problems a clean config can be reached by wiping the FLASH on boot.
-Note: Currently only supported on UBX.
-
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
-
 ### GPS_DUMP_COMM (`INT32`) {#GPS_DUMP_COMM}
 
 Log GPS communication data.
 
-If this is set to 1, all GPS communication data will be published via uORB,
-and written to the log file as gps_dump message.
-If this is set to 2, the main GPS is configured to output RTCM data,
-which is then logged as gps_dump and can be used for PPK.
+If this is set to 1, all GPS communication data will be published via uORB, and written to the log file as gps_dump message. If this is set to 2, the main GPS is configured to output RTCM data, which is then logged as gps_dump and can be used for PPK.
 
 **Values:**
 
@@ -20558,8 +18615,7 @@ which is then logged as gps_dump and can be used for PPK.
 
 Enable sat info (if available).
 
-Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
-Not available on MTK.
+Enable publication of satellite info (ORB_ID(satellite_info)) if possible. Not available on MTK.
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -20569,9 +18625,7 @@ Not available on MTK.
 
 u-blox F9P UART2 Baudrate.
 
-Select a baudrate for the F9P's UART2 port.
-In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections.
-Set this to 57600 if you want to attach a telemetry radio on UART2.
+Select a baudrate for the F9P's UART2 port. In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections. Set this to 57600 if you want to attach a telemetry radio on UART2.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -20598,8 +18652,7 @@ u-blox protocol configuration for interfaces.
 
 u-blox GPS dynamic platform model.
 
-u-blox receivers support different dynamic platform models to adjust the navigation engine to
-the expected application environment.
+u-blox receivers support different dynamic platform models to adjust the navigation engine to the expected application environment.
 
 **Values:**
 
@@ -20617,16 +18670,7 @@ the expected application environment.
 
 u-blox GPS Mode.
 
-Select the u-blox configuration setup. Most setups will use the default, including RTK and
-dual GPS without heading.
-If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5.
-The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output
-heading information, whereas the secondary will act as moving base.
-Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the
-F9P units are connected to each other.
-Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required.
-RTK is still possible with this setup.
-Mode 6 is intended for use with a ground control station (not necessarily an RTK correction base).
+Select the u-blox configuration setup. Most setups will use the default, including RTK and dual GPS without heading. If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5. The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output heading information, whereas the secondary will act as moving base. Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the F9P units are connected to each other. Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required. RTK is still possible with this setup.
 
 **Values:**
 
@@ -20636,33 +18680,16 @@ Mode 6 is intended for use with a ground control station (not necessarily an RTK
 - `3`: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
 - `4`: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
 - `5`: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)
-- `6`: Ground Control Station (UART2 outputs NMEA)
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 0        | 1        |           | 0       |
 
-### GPS_UBX_PPK (`INT32`) {#GPS_UBX_PPK}
-
-Enable MSM7 message output for PPK workflow.
-
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
-
 ### GPS_YAW_OFFSET (`FLOAT`) {#GPS_YAW_OFFSET}
 
 Heading/Yaw offset for dual antenna GPS.
 
-Heading offset angle for dual antenna GPS setups that support heading estimation.
-Set this to 0 if the antennas are parallel to the forward-facing direction
-of the vehicle and the rover (or Unicore primary) antenna is in front.
-The offset angle increases clockwise.
-Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux)
-antenna is placed on the right side of the vehicle and the moving base
-antenna is on the left side.
-(Note: the Unicore primary antenna is the one connected on the right as seen
-from the top).
+Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover (or Unicore primary) antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux) antenna is placed on the right side of the vehicle and the moving base antenna is on the left side. (Note: the Unicore primary antenna is the one connected on the right as seen from the top).
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -20684,8 +18711,7 @@ Enables the PPS capture module to refine the GPS time from pulses detected on a 
 
 Geofence violation action.
 
-Note: Setting this value to 4 enables flight termination,
-which will kill the vehicle on violation of the fence.
+Note: Setting this value to 4 enables flight termination, which will kill the vehicle on violation of the fence.
 
 **Values:**
 
@@ -20704,8 +18730,7 @@ which will kill the vehicle on violation of the fence.
 
 Max horizontal distance from Home.
 
-Maximum horizontal distance in meters the vehicle can be from Home before triggering a geofence action.
-Disabled if 0.
+Maximum horizontal distance in meters the vehicle can be from Home before triggering a geofence action. Disabled if 0.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20715,8 +18740,7 @@ Disabled if 0.
 
 Max vertical distance from Home.
 
-Maximum vertical distance in meters the vehicle can be from Home before triggering a geofence action.
-Disabled if 0.
+Maximum vertical distance in meters the vehicle can be from Home before triggering a geofence action. Disabled if 0.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20726,10 +18750,7 @@ Disabled if 0.
 
 [EXPERIMENTAL] Use Pre-emptive geofence triggering.
 
-WARNING: This experimental feature may cause flyaways. Use at your own risk.
-Predict the motion of the vehicle and trigger the breach if it is determined that the current trajectory
-would result in a breach happening before the vehicle can make evasive maneuvers.
-The vehicle is then re-routed to a safe hold position (stop for multirotor, loiter for fixed wing).
+WARNING: This experimental feature may cause flyaways. Use at your own risk. Predict the motion of the vehicle and trigger the breach if it is determined that the current trajectory would result in a breach happening before the vehicle can make evasive maneuvers. The vehicle is then re-routed to a safe hold position (stop for multirotor, loiter for fixed wing).
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -20739,9 +18760,7 @@ The vehicle is then re-routed to a safe hold position (stop for multirotor, loit
 
 Geofence source.
 
-Select which position source should be used. Selecting GPS instead of global position makes sure that there is
-no dependence on the position estimator
-0 = global position, 1 = GPS
+Select which position source should be used. Selecting GPS instead of global position makes sure that there is no dependence on the position estimator 0 = global position, 1 = GPS
 
 **Values:**
 
@@ -20758,9 +18777,7 @@ no dependence on the position estimator
 
 Airframe selection.
 
-Defines which mixer implementation to use.
-Some are generic, while others are specifically fit to a certain vehicle with a fixed set of actuators.
-'Custom' should only be used if noting else can be used.
+Defines which mixer implementation to use. Some are generic, while others are specifically fit to a certain vehicle with a fixed set of actuators. 'Custom' should only be used if noting else can be used.
 
 **Values:**
 
@@ -20789,8 +18806,7 @@ Some are generic, while others are specifically fit to a certain vehicle with a 
 
 Motor failure handling mode.
 
-This is used to specify how to handle motor failures
-reported by failure detector.
+This is used to specify how to handle motor failures reported by failure detector.
 
 **Values:**
 
@@ -20805,8 +18821,7 @@ reported by failure detector.
 
 Collective pitch curve at position 0.
 
-Defines the collective pitch at the interval position 0 for a given thrust setpoint.
-Use negative values if the swash plate needs to move down to provide upwards thrust.
+Defines the collective pitch at the interval position 0 for a given thrust setpoint. Use negative values if the swash plate needs to move down to provide upwards thrust.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20816,8 +18831,7 @@ Use negative values if the swash plate needs to move down to provide upwards thr
 
 Collective pitch curve at position 1.
 
-Defines the collective pitch at the interval position 1 for a given thrust setpoint.
-Use negative values if the swash plate needs to move down to provide upwards thrust.
+Defines the collective pitch at the interval position 1 for a given thrust setpoint. Use negative values if the swash plate needs to move down to provide upwards thrust.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20827,8 +18841,7 @@ Use negative values if the swash plate needs to move down to provide upwards thr
 
 Collective pitch curve at position 2.
 
-Defines the collective pitch at the interval position 2 for a given thrust setpoint.
-Use negative values if the swash plate needs to move down to provide upwards thrust.
+Defines the collective pitch at the interval position 2 for a given thrust setpoint. Use negative values if the swash plate needs to move down to provide upwards thrust.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20838,8 +18851,7 @@ Use negative values if the swash plate needs to move down to provide upwards thr
 
 Collective pitch curve at position 3.
 
-Defines the collective pitch at the interval position 3 for a given thrust setpoint.
-Use negative values if the swash plate needs to move down to provide upwards thrust.
+Defines the collective pitch at the interval position 3 for a given thrust setpoint. Use negative values if the swash plate needs to move down to provide upwards thrust.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20849,8 +18861,7 @@ Use negative values if the swash plate needs to move down to provide upwards thr
 
 Collective pitch curve at position 4.
 
-Defines the collective pitch at the interval position 4 for a given thrust setpoint.
-Use negative values if the swash plate needs to move down to provide upwards thrust.
+Defines the collective pitch at the interval position 4 for a given thrust setpoint. Use negative values if the swash plate needs to move down to provide upwards thrust.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20870,8 +18881,7 @@ Same definition as the proportional gain but for integral.
 
 Proportional gain for rpm control.
 
-Ratio between rpm error devided by 1000 to how much normalized output gets added to correct for it.
-motor_command = throttle_curve + CA_HELI_RPM_P \* (rpm_setpoint - rpm_measurement) / 1000
+Ratio between rpm error devided by 1000 to how much normalized output gets added to correct for it. motor_command = throttle_curve + CA_HELI_RPM_P \* (rpm_setpoint - rpm_measurement) / 1000
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20941,10 +18951,7 @@ Defines the output throttle at the interval position 4.
 
 Main rotor turns counter-clockwise.
 
-Default configuration is for a clockwise turning main rotor and
-positive thrust of the tail rotor is expected to rotate the vehicle clockwise.
-Set this parameter to true if the tail rotor provides thrust in counter-clockwise direction
-which is mostly the case when the main rotor turns counter-clockwise.
+Default configuration is for a clockwise turning main rotor and positive thrust of the tail rotor is expected to rotate the vehicle clockwise. Set this parameter to true if the tail rotor provides thrust in counter-clockwise direction which is mostly the case when the main rotor turns counter-clockwise.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -20954,12 +18961,7 @@ which is mostly the case when the main rotor turns counter-clockwise.
 
 Offset for yaw compensation based on collective pitch.
 
-This allows to specify which collective pitch command results in the least amount of rotor drag.
-This is used to increase the accuracy of the yaw drag torque compensation based on collective pitch
-by aligning the lowest rotor drag with zero compensation.
-For symmetric profile blades this is the command that results in exactly 0° collective blade angle.
-For lift profile blades this is typically a command resulting in slightly negative collective blade angle.
-tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
+This allows to specify which collective pitch command results in the least amount of rotor drag. This is used to increase the accuracy of the yaw drag torque compensation based on collective pitch by aligning the lowest rotor drag with zero compensation. For symmetric profile blades this is the command that results in exactly 0° collective blade angle. For lift profile blades this is typically a command resulting in slightly negative collective blade angle. tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20969,9 +18971,7 @@ tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
 
 Scale for yaw compensation based on collective pitch.
 
-This allows to add a proportional factor of the collective pitch command to the yaw command.
-A negative value is needed when positive thrust of the tail rotor rotates the vehicle opposite to the main rotor turn direction.
-tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
+This allows to add a proportional factor of the collective pitch command to the yaw command. A negative value is needed when positive thrust of the tail rotor rotates the vehicle opposite to the main rotor turn direction. tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20981,9 +18981,7 @@ tail_output += CA_HELI_YAW_CP_S \* abs(collective_pitch - CA_HELI_YAW_CP_O)
 
 Scale for yaw compensation based on throttle.
 
-This allows to add a proportional factor of the throttle command to the yaw command.
-A negative value is needed when positive thrust of the tail rotor rotates the vehicle opposite to the main rotor turn direction.
-tail_output += CA_HELI_YAW_TH_S \* throttle
+This allows to add a proportional factor of the throttle command to the yaw command. A negative value is needed when positive thrust of the tail rotor rotates the vehicle opposite to the main rotor turn direction. tail_output += CA_HELI_YAW_TH_S \* throttle
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -20993,9 +18991,7 @@ tail_output += CA_HELI_YAW_TH_S \* throttle
 
 Throw angle of swashplate servo at maximum commands for linearization.
 
-Used to linearize mechanical output of swashplate servos to avoid axis coupling and binding with 4 servo redundancy.
-This requires a symmetric setup where the servo horn is exactly centered with a 0 command.
-Setting to zero disables feature.
+Used to linearize mechanical output of swashplate servos to avoid axis coupling and binding with 4 servo redundancy. This requires a symmetric setup where the servo horn is exactly centered with a 0 command. Setting to zero disables feature.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21005,8 +19001,7 @@ Setting to zero disables feature.
 
 Control allocation method.
 
-Selects the algorithm and desaturation method.
-If set to Automatic, the selection is based on the airframe (CA_AIRFRAME).
+Selects the algorithm and desaturation method. If set to Automatic, the selection is based on the airframe (CA_AIRFRAME).
 
 **Values:**
 
@@ -21022,9 +19017,7 @@ If set to Automatic, the selection is based on the airframe (CA_AIRFRAME).
 
 Motor 0 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21034,9 +19027,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 10 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21046,9 +19037,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 11 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21058,9 +19047,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 1 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21070,9 +19057,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 2 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21082,9 +19067,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 3 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21094,9 +19077,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 4 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21106,9 +19087,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 5 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21118,9 +19097,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 6 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21130,9 +19107,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 7 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21142,9 +19117,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 8 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21154,9 +19127,7 @@ Zero means that slew rate limiting is disabled.
 
 Motor 9 slew rate limit.
 
-Forces the motor output signal to take at least the configured time (in seconds)
-to traverse its full range (normally [0, 1], or if reversible [-1, 1]).
-Zero means that slew rate limiting is disabled.
+Forces the motor output signal to take at least the configured time (in seconds) to traverse its full range (normally [0, 1], or if reversible [-1, 1]). Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21196,9 +19167,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 0.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21208,9 +19177,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 0.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21292,9 +19259,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 10.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21304,9 +19269,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 10.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21388,9 +19351,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 11.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21400,9 +19361,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 11.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21484,9 +19443,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 1.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21496,9 +19453,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 1.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21580,9 +19535,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 2.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21592,9 +19545,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 2.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21676,9 +19627,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 3.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21688,9 +19637,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 3.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21772,9 +19719,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 4.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21784,9 +19729,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 4.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21868,9 +19811,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 5.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21880,9 +19821,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 5.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21964,9 +19903,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 6.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -21976,9 +19913,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 6.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22060,9 +19995,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 7.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22072,9 +20005,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 7.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22156,9 +20087,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 8.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22168,9 +20097,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 8.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22252,9 +20179,7 @@ Only the direction is considered (the vector is normalized).
 
 Thrust coefficient of rotor 9.
 
-The thrust coefficient if defined as Thrust = CT \* u^2,
-where u (with value between actuator minimum and maximum)
-is the output signal sent to the motor controller.
+The thrust coefficient if defined as Thrust = CT \* u^2, where u (with value between actuator minimum and maximum) is the output signal sent to the motor controller.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22264,9 +20189,7 @@ is the output signal sent to the motor controller.
 
 Moment coefficient of rotor 9.
 
-The moment coefficient if defined as Torque = KM \* Thrust.
-Use a positive value for a rotor with CCW rotation.
-Use a negative value for a rotor with CW rotation.
+The moment coefficient if defined as Torque = KM \* Thrust. Use a positive value for a rotor with CCW rotation. Use a negative value for a rotor with CW rotation.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22461,9 +20384,7 @@ Number of swash plates servos.
 
 Servo 0 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22473,9 +20394,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 1 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22485,9 +20404,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 2 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22497,9 +20414,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 3 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22509,9 +20424,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 4 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22521,9 +20434,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 5 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22533,9 +20444,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 6 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22545,9 +20454,7 @@ Zero means that slew rate limiting is disabled.
 
 Servo 7 slew rate limit.
 
-Forces the servo output signal to take at least the configured time (in seconds)
-to traverse its full range [-100%, 100%].
-Zero means that slew rate limiting is disabled.
+Forces the servo output signal to take at least the configured time (in seconds) to traverse its full range [-100%, 100%]. Zero means that slew rate limiting is disabled.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22574,8 +20481,6 @@ Control Surface 0 configuration as spoiler.
 Control Surface 0 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22656,8 +20561,6 @@ Control Surface 1 configuration as spoiler.
 Control Surface 1 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22738,8 +20641,6 @@ Control Surface 2 configuration as spoiler.
 Control Surface 2 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22820,8 +20721,6 @@ Control Surface 3 configuration as spoiler.
 Control Surface 3 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22902,8 +20801,6 @@ Control Surface 4 configuration as spoiler.
 Control Surface 4 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -22984,8 +20881,6 @@ Control Surface 5 configuration as spoiler.
 Control Surface 5 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23066,8 +20961,6 @@ Control Surface 6 configuration as spoiler.
 Control Surface 6 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23148,8 +21041,6 @@ Control Surface 7 configuration as spoiler.
 Control Surface 7 trim.
 
 Can be used to add an offset to the servo control.
-NOTE: Do not use for PWM servos. Use the PWM CENTER parameters instead (e.g., PWM_MAIN_CENT, PWM_AUX_CENT) instead.
-This parameter can only be set if all PWM Center parameters are set to default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23250,8 +21141,7 @@ Define if this servo is used for additional control.
 
 Tilt Servo 0 Tilt Angle at Maximum.
 
-Defines the tilt angle when the servo is at the maximum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the maximum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23261,8 +21151,7 @@ An angle of zero means upwards.
 
 Tilt Servo 0 Tilt Angle at Minimum.
 
-Defines the tilt angle when the servo is at the minimum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the minimum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23272,9 +21161,7 @@ An angle of zero means upwards.
 
 Tilt Servo 0 Tilt Direction.
 
-Defines the direction the servo tilts towards when moving towards the maximum tilt angle.
-For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front',
-the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
+Defines the direction the servo tilts towards when moving towards the maximum tilt angle. For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front', the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
 
 **Values:**
 
@@ -23306,8 +21193,7 @@ Define if this servo is used for additional control.
 
 Tilt Servo 1 Tilt Angle at Maximum.
 
-Defines the tilt angle when the servo is at the maximum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the maximum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23317,8 +21203,7 @@ An angle of zero means upwards.
 
 Tilt Servo 1 Tilt Angle at Minimum.
 
-Defines the tilt angle when the servo is at the minimum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the minimum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23328,9 +21213,7 @@ An angle of zero means upwards.
 
 Tilt Servo 1 Tilt Direction.
 
-Defines the direction the servo tilts towards when moving towards the maximum tilt angle.
-For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front',
-the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
+Defines the direction the servo tilts towards when moving towards the maximum tilt angle. For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front', the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
 
 **Values:**
 
@@ -23362,8 +21245,7 @@ Define if this servo is used for additional control.
 
 Tilt Servo 2 Tilt Angle at Maximum.
 
-Defines the tilt angle when the servo is at the maximum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the maximum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23373,8 +21255,7 @@ An angle of zero means upwards.
 
 Tilt Servo 2 Tilt Angle at Minimum.
 
-Defines the tilt angle when the servo is at the minimum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the minimum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23384,9 +21265,7 @@ An angle of zero means upwards.
 
 Tilt Servo 2 Tilt Direction.
 
-Defines the direction the servo tilts towards when moving towards the maximum tilt angle.
-For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front',
-the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
+Defines the direction the servo tilts towards when moving towards the maximum tilt angle. For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front', the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
 
 **Values:**
 
@@ -23418,8 +21297,7 @@ Define if this servo is used for additional control.
 
 Tilt Servo 3 Tilt Angle at Maximum.
 
-Defines the tilt angle when the servo is at the maximum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the maximum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23429,8 +21307,7 @@ An angle of zero means upwards.
 
 Tilt Servo 3 Tilt Angle at Minimum.
 
-Defines the tilt angle when the servo is at the minimum.
-An angle of zero means upwards.
+Defines the tilt angle when the servo is at the minimum. An angle of zero means upwards.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23440,9 +21317,7 @@ An angle of zero means upwards.
 
 Tilt Servo 3 Tilt Direction.
 
-Defines the direction the servo tilts towards when moving towards the maximum tilt angle.
-For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front',
-the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
+Defines the direction the servo tilts towards when moving towards the maximum tilt angle. For example if the minimum tilt angle is -90, the maximum 90, and the direction 'Towards Front', the motor axis aligns with the XZ-plane, points towards -X at the minimum and +X at the maximum tilt.
 
 **Values:**
 
@@ -23473,8 +21348,7 @@ Total number of Tilt Servos.
 
 Servo 1 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23484,8 +21358,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 2 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23495,8 +21368,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 3 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23506,8 +21378,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 4 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23517,8 +21388,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 5 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23528,8 +21398,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 6 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23539,8 +21408,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 7 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23550,8 +21418,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 8 Angle at Maximum.
 
-Defines the angle when the servo is at the maximum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
+Defines the angle when the servo is at the maximum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MAXA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23561,8 +21428,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 1 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23572,8 +21438,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 2 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23583,8 +21448,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 3 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23594,8 +21458,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 4 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23605,8 +21468,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 5 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23616,8 +21478,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 6 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23627,8 +21488,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 7 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23638,8 +21498,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Servo 8 Angle at Minimum.
 
-Defines the angle when the servo is at the minimum.
-Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
+Defines the angle when the servo is at the minimum. Currently only supported in gz simulation and must be coherent with .sdf file and CA_SV_TL{n}\_MINA.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23651,8 +21510,7 @@ Currently only supported in gz simulation and must be coherent with .sdf file an
 
 Gate size for acceleration fusion.
 
-Sets the number of standard deviations used
-by the innovation consistency test.
+Sets the number of standard deviations used by the innovation consistency test.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23662,8 +21520,7 @@ by the innovation consistency test.
 
 1-sigma initial hover thrust uncertainty.
 
-Sets the number of standard deviations used
-by the innovation consistency test.
+Sets the number of standard deviations used by the innovation consistency test.
 
 | Reboot | minValue | maxValue | increment | default | unit              |
 | ------ | -------- | -------- | --------- | ------- | ----------------- |
@@ -23673,9 +21530,7 @@ by the innovation consistency test.
 
 Hover thrust process noise.
 
-Reduce to make the hover thrust estimate
-more stable, increase if the real hover thrust
-is expected to change quickly over time.
+Reduce to make the hover thrust estimate more stable, increase if the real hover thrust is expected to change quickly over time.
 
 | Reboot | minValue | maxValue | increment | default | unit                |
 | ------ | -------- | -------- | --------- | ------- | ------------------- |
@@ -23685,10 +21540,7 @@ is expected to change quickly over time.
 
 Max deviation from MPC_THR_HOVER.
 
-Defines the range of the hover thrust estimate around MPC_THR_HOVER.
-A value of 0.2 with MPC_THR_HOVER at 0.5 results in a range of [0.3, 0.7].
-Set to a large value if the vehicle operates in varying physical conditions that
-affect the required hover thrust strongly (e.g. differently sized payloads).
+Defines the range of the hover thrust estimate around MPC_THR_HOVER. A value of 0.2 with MPC_THR_HOVER at 0.5 results in a range of [0.3, 0.7]. Set to a large value if the vehicle operates in varying physical conditions that affect the required hover thrust strongly (e.g. differently sized payloads).
 
 | Reboot | minValue | maxValue | increment | default | unit              |
 | ------ | -------- | -------- | --------- | ------- | ----------------- |
@@ -23698,9 +21550,7 @@ affect the required hover thrust strongly (e.g. differently sized payloads).
 
 Horizontal velocity threshold for sensitivity reduction.
 
-Above this speed, the measurement noise is linearly increased
-to reduce the sensitivity of the estimator from biased measurement.
-Set to a low value on vehicles with large lifting surfaces.
+Above this speed, the measurement noise is linearly increased to reduce the sensitivity of the estimator from biased measurement. Set to a low value on vehicles with large lifting surfaces.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23710,9 +21560,7 @@ Set to a low value on vehicles with large lifting surfaces.
 
 Vertical velocity threshold for sensitivity reduction.
 
-Above this speed, the measurement noise is linearly increased
-to reduce the sensitivity of the estimator from biased measurement.
-Set to a low value on vehicles affected by air drag when climbing or descending.
+Above this speed, the measurement noise is linearly increased to reduce the sensitivity of the estimator from biased measurement. Set to a low value on vehicles affected by air drag when climbing or descending.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23732,9 +21580,9 @@ Duration of choking during startup.
 
 Enable internal combustion engine.
 
-| Reboot | minValue | maxValue | increment | default      | unit |
-| ------ | -------- | -------- | --------- | ------------ | ---- |
-| &nbsp; |          |          |           | Disabled (0) |
+| Reboot | minValue | maxValue | increment | default     | unit |
+| ------ | -------- | -------- | --------- | ----------- | ---- |
+| &nbsp; |          |          |           | Enabled (1) |
 
 ### ICE_IGN_DELAY (`FLOAT`) {#ICE_IGN_DELAY}
 
@@ -23763,7 +21611,6 @@ Engine start/stop input source.
 - `0`: On arming - disarming
 - `1`: Aux1
 - `2`: Aux2
-- `3`: On Vtol Transitions
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23773,8 +21620,7 @@ Engine start/stop input source.
 
 Fault detection if it stops in running state.
 
-Enables restart if a fault is detected during the running state. Otherwise
-commands continues in running state until given an user request off.
+Enables restart if a fault is detected during the running state. Otherwise commands continues in running state until given an user request off.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -23897,8 +21743,7 @@ Maximum airspeed allowed in the landed state
 
 Fixed-wing land detector: max rotational speed.
 
-Maximum allowed norm of the angular velocity in the landed state.
-Only used if neither airspeed nor groundspeed can be used for landing detection.
+Maximum allowed norm of the angular velocity in the landed state. Only used if neither airspeed nor groundspeed can be used for landing detection.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -23918,9 +21763,7 @@ Time the land conditions (speeds and acceleration) have to be satisfied to detec
 
 Fixed-wing land detector: Max horizontal velocity threshold.
 
-Maximum horizontal velocity allowed in the landed state.
-A factor of 0.7 is applied in case of airspeed-less flying
-(either because no sensor is present or sensor data got invalid in flight).
+Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23950,8 +21793,7 @@ Maximum horizontal (x,y body axes) acceleration allowed in the landed state
 
 Ground effect altitude for multicopters.
 
-The height above ground below which ground effect creates barometric altitude errors.
-A negative value indicates no ground effect.
+The height above ground below which ground effect creates barometric altitude errors. A negative value indicates no ground effect.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23971,9 +21813,7 @@ Maximum allowed norm of the angular velocity (roll, pitch) in the landed state.
 
 Multicopter land detection trigger time.
 
-Total time it takes to go through all three land detection stages:
-ground contact, maybe landed, landed
-when all necessary conditions are constantly met.
+Total time it takes to go through all three land detection stages: ground contact, maybe landed, landed when all necessary conditions are constantly met.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -23993,10 +21833,7 @@ Maximum horizontal velocity allowed in the landed state
 
 Multicopter vertical velocity threshold.
 
-Vertical velocity threshold to detect landing.
-Has to be set lower than the expected minimal speed for landing,
-which is either MPC_LAND_SPEED or MPC_LAND_CRWL.
-This is enforced by an automatic check.
+Vertical velocity threshold to detect landing. Has to be set lower than the expected minimal speed for landing, which is either MPC_LAND_SPEED or MPC_LAND_CRWL. This is enforced by an automatic check.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -24006,8 +21843,7 @@ This is enforced by an automatic check.
 
 Total flight time in microseconds.
 
-Total flight time of this autopilot. Higher 32 bits of the value.
-Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
+Total flight time of this autopilot. Higher 32 bits of the value. Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -24017,8 +21853,7 @@ Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
 
 Total flight time in microseconds.
 
-Total flight time of this autopilot. Lower 32 bits of the value.
-Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
+Total flight time of this autopilot. Lower 32 bits of the value. Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -24030,8 +21865,7 @@ Flight time in microseconds = (LND_FLIGHT_T_HI << 32) | LND_FLIGHT_T_LO.
 
 Acceleration uncertainty.
 
-Variance of acceleration measurement used for landing target position prediction.
-Higher values results in tighter following of the measurements and more lenient outlier rejection
+Variance of acceleration measurement used for landing target position prediction. Higher values results in tighter following of the measurements and more lenient outlier rejection
 
 | Reboot | minValue | maxValue | increment | default | unit      |
 | ------ | -------- | -------- | --------- | ------- | --------- |
@@ -24041,8 +21875,7 @@ Higher values results in tighter following of the measurements and more lenient 
 
 Landing target measurement uncertainty.
 
-Variance of the landing target measurement from the driver.
-Higher values result in less aggressive following of the measurement and a smoother output as well as fewer rejected measurements.
+Variance of the landing target measurement from the driver. Higher values result in less aggressive following of the measurement and a smoother output as well as fewer rejected measurements.
 
 | Reboot | minValue | maxValue | increment | default | unit       |
 | ------ | -------- | -------- | --------- | ------- | ---------- |
@@ -24052,9 +21885,7 @@ Higher values result in less aggressive following of the measurement and a smoot
 
 Landing target mode.
 
-Configure the mode of the landing target. Depending on the mode, the landing target observations are used differently to aid position estimation.
-Mode Moving: The landing target may be moving around while in the field of view of the vehicle. Landing target measurements are not used to aid positioning.
-Mode Stationary: The landing target is stationary. Measured velocity w.r.t. the landing target is used to aid velocity estimation.
+Configure the mode of the landing target. Depending on the mode, the landing target observations are used differently to aid position estimation. Mode Moving: The landing target may be moving around while in the field of view of the vehicle. Landing target measurements are not used to aid positioning. Mode Stationary: The landing target is stationary. Measured velocity w.r.t. the landing target is used to aid velocity estimation.
 
 **Values:**
 
@@ -24156,8 +21987,7 @@ Initial variance of the relative landing target velocity in x and y directions
 
 Accelerometer xy noise density.
 
-Data sheet noise density = 150ug/sqrt(Hz) = 0.0015 m/s^2/sqrt(Hz)
-Larger than data sheet to account for tilt error.
+Data sheet noise density = 150ug/sqrt(Hz) = 0.0015 m/s^2/sqrt(Hz) Larger than data sheet to account for tilt error.
 
 | Reboot | minValue | maxValue | increment | default | unit           |
 | ------ | -------- | -------- | --------- | ------- | -------------- |
@@ -24267,16 +22097,7 @@ Optical flow scale.
 
 Integer bitmask controlling data fusion.
 
-Set bits in the following positions to enable:
-0 : Set to true to fuse GPS data if available, also requires GPS for altitude init
-1 : Set to true to fuse optical flow data if available
-2 : Set to true to fuse vision position
-3 : Set to true to enable landing target
-4 : Set to true to fuse land detector
-5 : Set to true to publish AGL as local position down component
-6 : Set to true to enable flow gyro compensation
-7 : Set to true to enable baro fusion
-default (145 - GPS, baro, land detector)
+Set bits in the following positions to enable: 0 : Set to true to fuse GPS data if available, also requires GPS for altitude init 1 : Set to true to fuse optical flow data if available 2 : Set to true to fuse vision position 3 : Set to true to enable landing target 4 : Set to true to fuse land detector 5 : Set to true to publish AGL as local position down component 6 : Set to true to enable flow gyro compensation 7 : Set to true to enable baro fusion default (145 - GPS, baro, land detector)
 
 **Bitmask:**
 
@@ -24403,8 +22224,7 @@ Accel bias propagation noise density.
 
 Position propagation noise density.
 
-Increase to trust measurements more.
-Decrease to trust model more.
+Increase to trust measurements more. Decrease to trust model more.
 
 | Reboot | minValue | maxValue | increment | default | unit         |
 | ------ | -------- | -------- | --------- | ------- | ------------ |
@@ -24422,8 +22242,7 @@ Terrain random walk noise density, hilly/outdoor (0.1), flat/Indoor (0.001).
 
 Velocity propagation noise density.
 
-Increase to trust measurements more.
-Decrease to trust model more.
+Increase to trust measurements more. Decrease to trust model more.
 
 | Reboot | minValue | maxValue | increment | default | unit           |
 | ------ | -------- | -------- | --------- | ------- | -------------- |
@@ -24519,8 +22338,7 @@ Required z standard deviation to publish altitude/ terrain.
 
 Broadcast heartbeats on local network for MAVLink instance 0.
 
-This allows a ground control station to automatically find the drone
-on the local network.
+This allows a ground control station to automatically find the drone on the local network.
 
 **Values:**
 
@@ -24562,8 +22380,7 @@ Configure on which serial port to run MAVLink.
 
 Enable serial flow control for instance 0.
 
-This is used to force flow control on or off for the the mavlink
-instance. By default it is auto detected. Use when auto detection fails.
+This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.
 
 **Values:**
 
@@ -24579,10 +22396,7 @@ instance. By default it is auto detected. Use when auto detection fails.
 
 Enable MAVLink Message forwarding for instance 0.
 
-If enabled, forward incoming MAVLink messages to other MAVLink ports if the
-message is either broadcast or the target is not the autopilot.
-This allows for example a GCS to talk to a camera that is connected to the
-autopilot via MAVLink (on a different link than the GCS).
+If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -24592,9 +22406,7 @@ autopilot via MAVLink (on a different link than the GCS).
 
 Configures the frequency of HIGH_LATENCY2 stream for instance 0.
 
-Positive real value that configures the transmission frequency of the
-HIGH_LATENCY2 stream for instance 0, configured in iridium mode.
-This parameter has no effect if the instance mode is different from iridium.
+Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 0, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24604,8 +22416,7 @@ This parameter has no effect if the instance mode is different from iridium.
 
 MAVLink Mode for instance 0.
 
-The MAVLink Mode defines the set of streamed messages (for example the
-vehicle's attitude) and their sending rates.
+The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.
 
 **Values:**
 
@@ -24630,9 +22441,7 @@ vehicle's attitude) and their sending rates.
 
 Enable software throttling of mavlink on instance 0.
 
-If enabled, MAVLink messages will be throttled according to
-`txbuf` field reported by radio_status.
-Requires a radio to send the mavlink message RADIO_STATUS.
+If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -24642,12 +22451,7 @@ Requires a radio to send the mavlink message RADIO_STATUS.
 
 Maximum MAVLink sending rate for instance 0.
 
-Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
-If the configured streams exceed the maximum rate, the sending rate of
-each stream is automatically decreased.
-If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
-This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
-8N1-configured links).
+Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24657,8 +22461,7 @@ This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
 
 MAVLink Remote Port for instance 0.
 
-If ethernet enabled and selected as configuration for MAVLink instance 0,
-selected remote port will be set and used in MAVLink instance 0.
+If ethernet enabled and selected as configuration for MAVLink instance 0, selected remote port will be set and used in MAVLink instance 0.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24668,8 +22471,7 @@ selected remote port will be set and used in MAVLink instance 0.
 
 MAVLink Network Port for instance 0.
 
-If ethernet enabled and selected as configuration for MAVLink instance 0,
-selected udp port will be set and used in MAVLink instance 0.
+If ethernet enabled and selected as configuration for MAVLink instance 0, selected udp port will be set and used in MAVLink instance 0.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24679,8 +22481,7 @@ selected udp port will be set and used in MAVLink instance 0.
 
 Broadcast heartbeats on local network for MAVLink instance 1.
 
-This allows a ground control station to automatically find the drone
-on the local network.
+This allows a ground control station to automatically find the drone on the local network.
 
 **Values:**
 
@@ -24722,8 +22523,7 @@ Configure on which serial port to run MAVLink.
 
 Enable serial flow control for instance 1.
 
-This is used to force flow control on or off for the the mavlink
-instance. By default it is auto detected. Use when auto detection fails.
+This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.
 
 **Values:**
 
@@ -24739,10 +22539,7 @@ instance. By default it is auto detected. Use when auto detection fails.
 
 Enable MAVLink Message forwarding for instance 1.
 
-If enabled, forward incoming MAVLink messages to other MAVLink ports if the
-message is either broadcast or the target is not the autopilot.
-This allows for example a GCS to talk to a camera that is connected to the
-autopilot via MAVLink (on a different link than the GCS).
+If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -24752,9 +22549,7 @@ autopilot via MAVLink (on a different link than the GCS).
 
 Configures the frequency of HIGH_LATENCY2 stream for instance 1.
 
-Positive real value that configures the transmission frequency of the
-HIGH_LATENCY2 stream for instance 1, configured in iridium mode.
-This parameter has no effect if the instance mode is different from iridium.
+Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 1, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24764,8 +22559,7 @@ This parameter has no effect if the instance mode is different from iridium.
 
 MAVLink Mode for instance 1.
 
-The MAVLink Mode defines the set of streamed messages (for example the
-vehicle's attitude) and their sending rates.
+The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.
 
 **Values:**
 
@@ -24790,9 +22584,7 @@ vehicle's attitude) and their sending rates.
 
 Enable software throttling of mavlink on instance 1.
 
-If enabled, MAVLink messages will be throttled according to
-`txbuf` field reported by radio_status.
-Requires a radio to send the mavlink message RADIO_STATUS.
+If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -24802,12 +22594,7 @@ Requires a radio to send the mavlink message RADIO_STATUS.
 
 Maximum MAVLink sending rate for instance 1.
 
-Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
-If the configured streams exceed the maximum rate, the sending rate of
-each stream is automatically decreased.
-If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
-This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
-8N1-configured links).
+Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24817,8 +22604,7 @@ This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
 
 MAVLink Remote Port for instance 1.
 
-If ethernet enabled and selected as configuration for MAVLink instance 1,
-selected remote port will be set and used in MAVLink instance 1.
+If ethernet enabled and selected as configuration for MAVLink instance 1, selected remote port will be set and used in MAVLink instance 1.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24828,8 +22614,7 @@ selected remote port will be set and used in MAVLink instance 1.
 
 MAVLink Network Port for instance 1.
 
-If ethernet enabled and selected as configuration for MAVLink instance 1,
-selected udp port will be set and used in MAVLink instance 1.
+If ethernet enabled and selected as configuration for MAVLink instance 1, selected udp port will be set and used in MAVLink instance 1.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24839,8 +22624,7 @@ selected udp port will be set and used in MAVLink instance 1.
 
 Broadcast heartbeats on local network for MAVLink instance 2.
 
-This allows a ground control station to automatically find the drone
-on the local network.
+This allows a ground control station to automatically find the drone on the local network.
 
 **Values:**
 
@@ -24882,8 +22666,7 @@ Configure on which serial port to run MAVLink.
 
 Enable serial flow control for instance 2.
 
-This is used to force flow control on or off for the the mavlink
-instance. By default it is auto detected. Use when auto detection fails.
+This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.
 
 **Values:**
 
@@ -24899,10 +22682,7 @@ instance. By default it is auto detected. Use when auto detection fails.
 
 Enable MAVLink Message forwarding for instance 2.
 
-If enabled, forward incoming MAVLink messages to other MAVLink ports if the
-message is either broadcast or the target is not the autopilot.
-This allows for example a GCS to talk to a camera that is connected to the
-autopilot via MAVLink (on a different link than the GCS).
+If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -24912,9 +22692,7 @@ autopilot via MAVLink (on a different link than the GCS).
 
 Configures the frequency of HIGH_LATENCY2 stream for instance 2.
 
-Positive real value that configures the transmission frequency of the
-HIGH_LATENCY2 stream for instance 2, configured in iridium mode.
-This parameter has no effect if the instance mode is different from iridium.
+Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 2, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24924,8 +22702,7 @@ This parameter has no effect if the instance mode is different from iridium.
 
 MAVLink Mode for instance 2.
 
-The MAVLink Mode defines the set of streamed messages (for example the
-vehicle's attitude) and their sending rates.
+The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.
 
 **Values:**
 
@@ -24950,9 +22727,7 @@ vehicle's attitude) and their sending rates.
 
 Enable software throttling of mavlink on instance 2.
 
-If enabled, MAVLink messages will be throttled according to
-`txbuf` field reported by radio_status.
-Requires a radio to send the mavlink message RADIO_STATUS.
+If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -24962,12 +22737,7 @@ Requires a radio to send the mavlink message RADIO_STATUS.
 
 Maximum MAVLink sending rate for instance 2.
 
-Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
-If the configured streams exceed the maximum rate, the sending rate of
-each stream is automatically decreased.
-If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
-This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
-8N1-configured links).
+Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24977,8 +22747,7 @@ This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
 
 MAVLink Remote Port for instance 2.
 
-If ethernet enabled and selected as configuration for MAVLink instance 2,
-selected remote port will be set and used in MAVLink instance 2.
+If ethernet enabled and selected as configuration for MAVLink instance 2, selected remote port will be set and used in MAVLink instance 2.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -24988,8 +22757,7 @@ selected remote port will be set and used in MAVLink instance 2.
 
 MAVLink Network Port for instance 2.
 
-If ethernet enabled and selected as configuration for MAVLink instance 2,
-selected udp port will be set and used in MAVLink instance 2.
+If ethernet enabled and selected as configuration for MAVLink instance 2, selected udp port will be set and used in MAVLink instance 2.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -25007,8 +22775,7 @@ MAVLink component ID.
 
 Forward external setpoint messages.
 
-If set to 1 incoming external setpoint messages will be directly forwarded
-to the controllers if in offboard control mode
+If set to 1 incoming external setpoint messages will be directly forwarded to the controllers if in offboard control mode
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -25018,8 +22785,7 @@ to the controllers if in offboard control mode
 
 Parameter hash check.
 
-Disabling the parameter hash check functionality will make the mavlink instance
-stream parameters continuously.
+Disabling the parameter hash check functionality will make the mavlink instance stream parameters continuously.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -25029,8 +22795,7 @@ stream parameters continuously.
 
 Heartbeat message forwarding.
 
-The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'.
-The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.
+The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'. The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -25042,20 +22807,19 @@ MAVLink protocol version.
 
 **Values:**
 
-- `1`: Version 1 with auto-upgrade to v2 if detected
-- `2`: Version 2
+- `0`: Default to 1, switch to 2 if GCS sends version 2
+- `1`: Always use version 1
+- `2`: Always use version 2
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 2       |
+| &nbsp; |          |          |           | 0       |
 
 ### MAV_RADIO_TOUT (`INT32`) {#MAV_RADIO_TOUT}
 
 Timeout in seconds for the RADIO_STATUS reports coming in.
 
-If the connected radio stops reporting RADIO_STATUS for a certain time,
-a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow
-control is reset.
+If the connected radio stops reporting RADIO_STATUS for a certain time, a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow control is reset.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25065,10 +22829,7 @@ control is reset.
 
 MAVLink SiK Radio ID.
 
-When non-zero the MAVLink app will attempt to configure the
-SiK radio to this ID and re-set the parameter to 0. If the value
-is negative it will reset the complete radio config to
-factory defaults. Only applies if this mavlink instance is going through a SiK radio
+When non-zero the MAVLink app will attempt to configure the SiK radio to this ID and re-set the parameter to 0. If the value is negative it will reset the complete radio config to factory defaults. Only applies if this mavlink instance is going through a SiK radio
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25081,36 +22842,6 @@ MAVLink system ID.
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 1        | 250      |           | 1       |
-
-### MAV_S_FORWARD (`INT32`) {#MAV_S_FORWARD}
-
-Enable MAVLink forwarding on TELEM2.
-
-TELEM2 on Skynode only.
-
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
-
-### MAV_S_MODE (`INT32`) {#MAV_S_MODE}
-
-MAVLink Mode for SOM to FMU communication channel.
-
-The MAVLink Mode defines the set of streamed messages (for example the
-vehicle's attitude) and their sending rates.
-
-**Values:**
-
-- `0`: Normal
-- `2`: Onboard
-- `5`: Config
-- `7`: Minimal
-- `11`: Onboard Low Bandwidth
-- `13`: Low Bandwidth
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 11      |
 
 ### MAV_TYPE (`INT32`) {#MAV_TYPE}
 
@@ -25208,8 +22939,7 @@ Defines which ODR rate to use during data polling.
 
 Enable online mag bias calibration.
 
-This enables continuous calibration of the magnetometers
-before takeoff using gyro data.
+This enables continuous calibration of the magnetometers before takeoff using gyro data.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -25219,8 +22949,7 @@ before takeoff using gyro data.
 
 Mag bias estimator learning gain.
 
-Increase to make the estimator more responsive
-Decrease to make the estimator more robust to noise
+Increase to make the estimator more responsive Decrease to make the estimator more robust to noise
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25232,34 +22961,17 @@ Decrease to make the estimator more robust to noise
 
 Enable arm/disarm stick gesture.
 
-This determines if moving the left stick to the lower right
-arms and to the lower left disarms the vehicle.
+This determines if moving the left stick to the lower right arms and to the lower left disarms the vehicle.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
 | &nbsp; |          |          |           | Enabled (1) |
 
-### MAN_DEADZONE (`FLOAT`) {#MAN_DEADZONE}
-
-Deadzone for sticks (only specific use cases).
-
-Range around stick center ignored to prevent
-vehicle drift from stick hardware inaccuracy.
-Does not apply to any precise constant input like
-throttle and attitude or rate piloting.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        | 0.01      | 0.1     |
-
 ### MAN_KILL_GEST_T (`FLOAT`) {#MAN_KILL_GEST_T}
 
 Trigger time for kill stick gesture.
 
-The timeout for holding the left stick to the lower left
-and the right stick to the lower right at the same time until the gesture
-kills the actuators one-way.
-A negative value disables the feature.
+The timeout for holding the left stick to the lower left and the right stick to the lower right at the same time until the gesture kills the actuators one-way. A negative value disables the feature.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25271,13 +22983,7 @@ A negative value disables the feature.
 
 Timeout to allow the payload to execute the mission command.
 
-Ensure:
-gripper: NAV_CMD_DO_GRIPPER
-has released before continuing mission.
-winch: CMD_DO_WINCH
-has delivered before continuing mission.
-gimbal: CMD_DO_GIMBAL_MANAGER_PITCHYAW
-has reached the commanded orientation before beginning to take pictures.
+Ensure: gripper: NAV_CMD_DO_GRIPPER has released before continuing mission. winch: CMD_DO_WINCH has delivered before continuing mission. gimbal: CMD_DO_GIMBAL_MANAGER_PITCHYAW has reached the commanded orientation before beginning to take pictures.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25287,9 +22993,7 @@ has reached the commanded orientation before beginning to take pictures.
 
 Maximal horizontal distance from Home to first waypoint.
 
-There will be a warning message if the current waypoint is more distant than MIS_DIST_1WP from Home.
-Has no effect on mission validity.
-Set a value of zero or less to disable.
+There will be a warning message if the current waypoint is more distant than MIS_DIST_1WP from Home. Has no effect on mission validity. Set a value of zero or less to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25299,9 +23003,7 @@ Set a value of zero or less to disable.
 
 Landing abort min altitude.
 
-Minimum altitude above landing point that the vehicle will climb to after an aborted landing.
-Then vehicle will loiter in this altitude until further command is received.
-Only applies to fixed-wing vehicles.
+Minimum altitude above landing point that the vehicle will climb to after an aborted landing. Then vehicle will loiter in this altitude until further command is received. Only applies to fixed-wing vehicles.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25311,8 +23013,7 @@ Only applies to fixed-wing vehicles.
 
 Enable yaw control of the mount. (Only affects multicopters and ROI mission items).
 
-If enabled, yaw commands will be sent to the mount and the vehicle will follow its heading towards the flight direction.
-If disabled, the vehicle will yaw towards the ROI.
+If enabled, yaw commands will be sent to the mount and the vehicle will follow its heading towards the flight direction. If disabled, the vehicle will yaw towards the ROI.
 
 **Values:**
 
@@ -25327,8 +23028,7 @@ If disabled, the vehicle will yaw towards the ROI.
 
 Default take-off altitude.
 
-This is the relative altitude the system will take off to
-if not otherwise specified.
+This is the relative altitude the system will take off to if not otherwise specified.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25338,8 +23038,7 @@ if not otherwise specified.
 
 Mission takeoff/landing required.
 
-Specifies if a mission has to contain a takeoff and/or mission landing.
-Validity of configured takeoffs/landings is checked independently of the setting here.
+Specifies if a mission has to contain a takeoff and/or mission landing. Validity of configured takeoffs/landings is checked independently of the setting here.
 
 **Values:**
 
@@ -25366,10 +23065,7 @@ Max yaw error in degrees needed for waypoint heading acceptance.
 
 Time in seconds we wait on reaching target heading at a waypoint if it is forced.
 
-If set > 0 it will ignore the target heading for normal waypoint acceptance. If the
-waypoint forces the heading the timeout will matter. For example on VTOL forwards transition.
-Mainly useful for VTOLs that have less yaw authority and might not reach target
-yaw in wind. Disabled by default.
+If set > 0 it will ignore the target heading for normal waypoint acceptance. If the waypoint forces the heading the timeout will matter. For example on VTOL forwards transition. Mainly useful for VTOLs that have less yaw authority and might not reach target yaw in wind. Disabled by default.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25396,8 +23092,7 @@ Heading behavior in autonomous modes.
 
 Acceptance Radius.
 
-Default acceptance radius, overridden by acceptance radius of waypoint if set.
-For fixed wing the npfg switch distance is used for horizontal acceptance.
+Default acceptance radius, overridden by acceptance radius of waypoint if set. For fixed wing the npfg switch distance is used for horizontal acceptance.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25415,8 +23110,7 @@ Force VTOL mode takeoff and land.
 
 FW Altitude Acceptance Radius before a landing.
 
-Altitude acceptance used for the last waypoint before a fixed-wing landing. This is usually smaller
-than the standard vertical acceptance because close to the ground higher accuracy is required.
+Altitude acceptance used for the last waypoint before a fixed-wing landing. This is usually smaller than the standard vertical acceptance because close to the ground higher accuracy is required.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25436,13 +23130,11 @@ Acceptance radius for fixedwing altitude.
 
 Loiter radius (FW only).
 
-Default value of loiter radius in fixed-wing mode (e.g. for Loiter mode).
-The direction of the loiter can be set via the sign: A positive value for
-clockwise, negative for counter-clockwise.
+Default value of loiter radius in FW mode (e.g. for Loiter mode).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -10000   | 10000    | 0.5       | 80.0    | m    |
+| &nbsp; | 25       | 1000     | 0.5       | 80.0    | m    |
 
 ### NAV_MC_ALT_RAD (`FLOAT`) {#NAV_MC_ALT_RAD}
 
@@ -25458,11 +23150,7 @@ Acceptance radius for multicopter altitude.
 
 Minimum height above ground during Mission and RTL.
 
-Minimum height above ground the vehicle is allowed to descend to during Mission and RTL,
-excluding landing commands.
-Requires a distance sensor to be set up.
-Note: only prevents the vehicle from descending further, but does not force it to climb.
-Set to a negative value to disable.
+Minimum height above ground the vehicle is allowed to descend to during Mission and RTL, excluding landing commands. Requires a distance sensor to be set up. Note: only prevents the vehicle from descending further, but does not force it to climb. Set to a negative value to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25472,10 +23160,7 @@ Set to a negative value to disable.
 
 Minimum Loiter altitude.
 
-This is the minimum altitude above Home the system will always obey in Loiter (Hold) mode if switched into this
-mode without specifying an altitude (e.g. through Loiter switch on RC).
-Doesn't affect Loiters that are part of Missions or that are entered through a reposition setpoint ("Go to").
-Set to a negative value to disable.
+This is the minimum altitude above Home the system will always obey in Loiter (Hold) mode if switched into this mode without specifying an altitude (e.g. through Loiter switch on RC). Doesn't affect Loiters that are part of Missions or that are entered through a reposition setpoint ("Go to"). Set to a negative value to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25485,8 +23170,7 @@ Set to a negative value to disable.
 
 Set traffic avoidance mode.
 
-Enabling this will allow the system to respond
-to transponder data from e.g. ADSB transponders
+Enabling this will allow the system to respond to transponder data from e.g. ADSB transponders
 
 **Values:**
 
@@ -25522,8 +23206,7 @@ Set NAV TRAFFIC AVOID vertical distance.
 
 Estimated time until collision.
 
-Minimum acceptable time until collsion.
-Assumes constant speed over 3d distance.
+Minimum acceptable time until collsion. Assumes constant speed over 3d distance.
 
 | Reboot | minValue | maxValue  | increment | default | unit |
 | ------ | -------- | --------- | --------- | ------- | ---- |
@@ -25535,11 +23218,7 @@ Assumes constant speed over 3d distance.
 
 Multicopter air-mode.
 
-The air-mode enables the mixer to increase the total thrust of the multirotor
-in order to keep attitude and rate control even at low and high throttle.
-This function should be disabled during tuning as it will help the controller
-to diverge if the closed-loop is unstable (i.e. the vehicle is not tuned yet).
-Enabling air-mode for yaw requires the use of an arming switch.
+The air-mode enables the mixer to increase the total thrust of the multirotor in order to keep attitude and rate control even at low and high throttle. This function should be disabled during tuning as it will help the controller to diverge if the closed-loop is unstable (i.e. the vehicle is not tuned yet). Enabling air-mode for yaw requires the use of an arming switch.
 
 **Values:**
 
@@ -25557,8 +23236,7 @@ Enabling air-mode for yaw requires the use of an arming switch.
 
 Custom configuration for ModalAI drones.
 
-This can be set to indicate that drone behavior
-needs to be changed to match a custom setting
+This can be set to indicate that drone behavior needs to be changed to match a custom setting
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -25570,9 +23248,7 @@ needs to be changed to match a custom setting
 
 Stabilize the mount.
 
-Set to true for servo gimbal, false for passthrough.
-This is required for a gimbal which is not capable of stabilizing itself
-and relies on the IMU's attitude estimation.
+Set to true for servo gimbal, false for passthrough. This is required for a gimbal which is not capable of stabilizing itself and relies on the IMU's attitude estimation.
 
 **Values:**
 
@@ -25678,9 +23354,7 @@ If MNT_MODE_OUT is MAVLink gimbal protocol v1, mount configure/control commands 
 
 Mount input mode.
 
-This is the protocol used between the ground station and the autopilot.
-Recommended is Auto, RC only or MAVLink gimbal protocol v2.
-The rest will be deprecated.
+This is the protocol used between the ground station and the autopilot. Recommended is Auto, RC only or MAVLink gimbal protocol v2. The rest will be deprecated.
 
 **Values:**
 
@@ -25699,8 +23373,7 @@ The rest will be deprecated.
 
 Mount output mode.
 
-This is the protocol used between the autopilot and a connected gimbal.
-Recommended is the MAVLink gimbal protocol v2 if the gimbal supports it.
+This is the protocol used between the autopilot and a connected gimbal. Recommended is the MAVLink gimbal protocol v2 if the gimbal supports it.
 
 **Values:**
 
@@ -25799,9 +23472,7 @@ Input mode for RC gimbal input.
 
 Acro mode roll, pitch expo factor.
 
-Exponential factor for tuning the input curve shape.
-0 Purely linear input curve
-1 Purely cubic input curve
+Exponential factor for tuning the input curve shape. 0 Purely linear input curve 1 Purely cubic input curve
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25811,9 +23482,7 @@ Exponential factor for tuning the input curve shape.
 
 Acro mode yaw expo factor.
 
-Exponential factor for tuning the input curve shape.
-0 Purely linear input curve
-1 Purely cubic input curve
+Exponential factor for tuning the input curve shape. 0 Purely linear input curve 1 Purely cubic input curve
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25843,10 +23512,7 @@ Full stick deflection leads to this rate.
 
 Acro mode roll, pitch super expo factor.
 
-"Superexponential" factor for refining the input curve shape tuned using MC_ACRO_EXPO.
-0 Pure Expo function
-0.7 reasonable shape enhancement for intuitive stick feel
-0.95 very strong bent input curve only near maxima have effect
+"Superexponential" factor for refining the input curve shape tuned using MC_ACRO_EXPO. 0 Pure Expo function 0.7 reasonable shape enhancement for intuitive stick feel 0.95 very strong bent input curve only near maxima have effect
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25856,10 +23522,7 @@ Acro mode roll, pitch super expo factor.
 
 Acro mode yaw super expo factor.
 
-"Superexponential" factor for refining the input curve shape tuned using MC_ACRO_EXPO_Y.
-0 Pure Expo function
-0.7 reasonable shape enhancement for intuitive stick feel
-0.95 very strong bent input curve only near maxima have effect
+"Superexponential" factor for refining the input curve shape tuned using MC_ACRO_EXPO_Y. 0 Pure Expo function 0.7 reasonable shape enhancement for intuitive stick feel 0.95 very strong bent input curve only near maxima have effect
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25881,11 +23544,7 @@ Full stick deflection leads to this rate.
 
 Max pitch rate.
 
-Limit for pitch rate in manual and auto modes (except acro).
-Has effect for large rotations in autonomous mode, to avoid large control
-output and mixer saturation.
-This is not only limited by the vehicle's properties, but also by the maximum
-measurement rate of the gyro.
+Limit for pitch rate in manual and auto modes (except acro). Has effect for large rotations in autonomous mode, to avoid large control output and mixer saturation. This is not only limited by the vehicle's properties, but also by the maximum measurement rate of the gyro.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -25899,17 +23558,13 @@ Pitch proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 12       | 0.1       | 4.0     |
+| &nbsp; | 0.0      | 12       | 0.1       | 6.5     |
 
 ### MC_ROLLRATE_MAX (`FLOAT`) {#MC_ROLLRATE_MAX}
 
 Max roll rate.
 
-Limit for roll rate in manual and auto modes (except acro).
-Has effect for large rotations in autonomous mode, to avoid large control
-output and mixer saturation.
-This is not only limited by the vehicle's properties, but also by the maximum
-measurement rate of the gyro.
+Limit for roll rate in manual and auto modes (except acro). Has effect for large rotations in autonomous mode, to avoid large control output and mixer saturation. This is not only limited by the vehicle's properties, but also by the maximum measurement rate of the gyro.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -25923,7 +23578,7 @@ Roll proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 12       | 0.1       | 4.0     |
+| &nbsp; | 0.0      | 12       | 0.1       | 6.5     |
 
 ### MC_YAWRATE_MAX (`FLOAT`) {#MC_YAWRATE_MAX}
 
@@ -25947,11 +23602,7 @@ Yaw proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
 
 Yaw weight.
 
-A fraction [0,1] deprioritizing yaw compared to roll and pitch in non-linear attitude control.
-Deprioritizing yaw is necessary because multicopters have much less control authority
-in yaw compared to the other axes and it makes sense because yaw is not critical for
-stable hovering or 3D navigation.
-For yaw control tuning use MC_YAW_P. This ratio has no impact on the yaw gain.
+A fraction [0,1] deprioritizing yaw compared to roll and pitch in non-linear attitude control. Deprioritizing yaw is necessary because multicopters have much less control authority in yaw compared to the other axes and it makes sense because yaw is not critical for stable hovering or 3D navigation. For yaw control tuning use MC_YAW_P. This ratio has no impact on the yaw gain.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -25961,8 +23612,7 @@ For yaw control tuning use MC_YAW_P. This ratio has no impact on the yaw gain.
 
 Maximum yaw acceleration in autonomous modes.
 
-Limits the acceleration of the yaw setpoint to avoid large
-control output and mixer saturation.
+Limits the acceleration of the yaw setpoint to avoid large control output and mixer saturation.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -25972,8 +23622,7 @@ control output and mixer saturation.
 
 Maximum yaw rate in autonomous modes.
 
-Limits the rate of change of the yaw setpoint to avoid large
-control output and mixer saturation.
+Limits the rate of change of the yaw setpoint to avoid large control output and mixer saturation.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -26035,9 +23684,7 @@ Setting this parameter to 0 disables the filter
 
 Acceleration to tilt coupling.
 
-Set to decouple tilt from vertical acceleration.
-This provides smoother flight but slightly worse tracking in position and auto modes.
-Unset if accurate position tracking during dynamic maneuvers is more important than a smooth flight.
+Set to decouple tilt from vertical acceleration. This provides smoother flight but slightly worse tracking in position and auto modes. Unset if accurate position tracking during dynamic maneuvers is more important than a smooth flight.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -26065,9 +23712,7 @@ When piloting manually, this parameter is only used in MPC_POS_MODE Acceleration
 
 Maximum horizontal acceleration.
 
-MPC_POS_MODE
-1 just deceleration
-4 not used, use MPC_ACC_HOR instead
+MPC_POS_MODE 1 just deceleration 4 not used, use MPC_ACC_HOR instead
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -26085,13 +23730,7 @@ Maximum upwards acceleration in climb rate controlled modes.
 
 Altitude reference mode.
 
-Control height
-0: relative earth frame origin which may drift due to sensors
-1: relative to ground (requires distance sensor) which changes with terrain variation.
-It will revert to relative earth frame if the distance to ground estimate becomes invalid.
-2: relative to ground (requires distance sensor) when stationary
-and relative to earth frame when moving horizontally.
-The speed threshold is MPC_HOLD_MAX_XY
+Control height 0: relative earth frame origin which may drift due to sensors 1: relative to ground (requires distance sensor) which changes with terrain variation. It will revert to relative earth frame if the distance to ground estimate becomes invalid. 2: relative to ground (requires distance sensor) when stationary and relative to earth frame when moving horizontally. The speed threshold is MPC_HOLD_MAX_XY
 
 **Values:**
 
@@ -26102,6 +23741,16 @@ The speed threshold is MPC_HOLD_MAX_XY
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 2        |           | 2       |
+
+### MPC_HOLD_DZ (`FLOAT`) {#MPC_HOLD_DZ}
+
+Deadzone for sticks in manual piloted modes.
+
+Does not apply to manual throttle and direct attitude piloting by stick.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        | 0.01      | 0.1     |
 
 ### MPC_HOLD_MAX_XY (`FLOAT`) {#MPC_HOLD_MAX_XY}
 
@@ -26127,8 +23776,7 @@ Only used with MPC_ALT_MODE 1
 
 Jerk limit in autonomous modes.
 
-Limit the maximum jerk of the vehicle (how fast the acceleration can change).
-A lower value leads to smoother vehicle motions but also limited agility.
+Limit the maximum jerk of the vehicle (how fast the acceleration can change). A lower value leads to smoother vehicle motions but also limited agility.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -26138,10 +23786,7 @@ A lower value leads to smoother vehicle motions but also limited agility.
 
 Maximum horizontal and vertical jerk in Position/Altitude mode.
 
-Limit the maximum jerk (acceleration change) of the vehicle.
-A lower value leads to smoother motions but limits agility.
-Setting this to the maximum value essentially disables the limit.
-Only used with MPC_POS_MODE Acceleration based.
+Limit the maximum jerk (acceleration change) of the vehicle. A lower value leads to smoother motions but limits agility. Setting this to the maximum value essentially disables the limit. Only used with MPC_POS_MODE Acceleration based.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -26151,9 +23796,7 @@ Only used with MPC_POS_MODE Acceleration based.
 
 Altitude for 1. step of slow landing (descend).
 
-Below this altitude descending velocity gets limited to a value
-between "MPC_Z_VEL_MAX_DN" (or "MPC_Z_V_AUTO_DN") and "MPC_LAND_SPEED"
-Value needs to be higher than "MPC_LAND_ALT2"
+Below this altitude descending velocity gets limited to a value between "MPC_Z_VEL_MAX_DN" (or "MPC_Z_V_AUTO_DN") and "MPC_LAND_SPEED" Value needs to be higher than "MPC_LAND_ALT2"
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26163,9 +23806,7 @@ Value needs to be higher than "MPC_LAND_ALT2"
 
 Altitude for 2. step of slow landing (landing).
 
-Below this altitude descending velocity gets
-limited to "MPC_LAND_SPEED"
-Value needs to be lower than "MPC_LAND_ALT1"
+Below this altitude descending velocity gets limited to "MPC_LAND_SPEED" Value needs to be lower than "MPC_LAND_ALT1"
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26175,8 +23816,7 @@ Value needs to be lower than "MPC_LAND_ALT1"
 
 Altitude for 3. step of slow landing.
 
-If a valid distance sensor measurement to the ground is available,
-limit descending velocity to "MPC_LAND_CRWL" below this altitude.
+If a valid distance sensor measurement to the ground is available, limit descending velocity to "MPC_LAND_CRWL" below this altitude.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26196,27 +23836,17 @@ Used below MPC_LAND_ALT3 if distance sensor data is availabe.
 
 User assisted landing radius.
 
-When nudging is enabled (see MPC_LAND_RC_HELP), this defines the maximum
-allowed horizontal displacement from the original landing point.
-
-- If inside of the radius, only allow nudging inputs that do not move the vehicle outside of it.
-- If outside of the radius, only allow nudging inputs that move the vehicle back towards it.
-  Set it to -1 for infinite radius.
+When nudging is enabled (see MPC_LAND_RC_HELP), this controls the maximum allowed horizontal displacement from the original landing point.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       |          | 1         | -1.0    | m    |
+| &nbsp; | 0        |          | 1         | 1000.   | m    |
 
 ### MPC_LAND_RC_HELP (`INT32`) {#MPC_LAND_RC_HELP}
 
 Enable nudging based on user input during autonomous land routine.
 
-Using stick input the vehicle can be moved horizontally and yawed.
-The descend speed is amended:
-stick full up - 0
-stick centered - MPC_LAND_SPEED
-stick full down - 2 \* MPC_LAND_SPEED
-Manual override during auto modes has to be disabled to use this feature (see COM_RC_OVERRIDE).
+Using stick input the vehicle can be moved horizontally and yawed. The descend speed is amended: stick full up - 0 stick centered - MPC_LAND_SPEED stick full down - 2 \* MPC_LAND_SPEED Manual override during auto modes has to be disabled to use this feature (see COM_RC_OVERRIDE).
 
 **Values:**
 
@@ -26239,9 +23869,7 @@ Landing descend rate.
 
 Minimum collective thrust in Stabilized mode.
 
-The value is mapped to the lowest throttle stick position in Stabilized mode.
-Too low collective thrust leads to loss of roll/pitch/yaw torque control authority.
-Airmode is used to keep torque authority with zero thrust (see MC_AIRMODE).
+The value is mapped to the lowest throttle stick position in Stabilized mode. Too low collective thrust leads to loss of roll/pitch/yaw torque control authority. Airmode is used to keep torque authority with zero thrust (see MC_AIRMODE).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26249,7 +23877,7 @@ Airmode is used to keep torque authority with zero thrust (see MC_AIRMODE).
 
 ### MPC_MAN_TILT_MAX (`FLOAT`) {#MPC_MAN_TILT_MAX}
 
-Maximal tilt angle in Stabilized, Altitude and Altitude Cruise mode.
+Maximal tilt angle in Stabilized or Altitude mode.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26267,8 +23895,7 @@ Max manual yaw rate for Stabilized, Altitude, Position mode.
 
 Manual yaw rate input filter time constant.
 
-Not used in Stabilized mode
-Setting this parameter to 0 disables the filter
+Not used in Stabilized mode Setting this parameter to 0 disables the filter
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26278,13 +23905,7 @@ Setting this parameter to 0 disables the filter
 
 Position/Altitude mode variant.
 
-The supported sub-modes are:
-Direct velocity:
-Sticks directly map to velocity setpoints without smoothing.
-Also applies to vertical direction and Altitude mode.
-Useful for velocity control tuning.
-Acceleration based:
-Sticks map to acceleration and there's a virtual brake drag
+The supported sub-modes are: Direct velocity: Sticks directly map to velocity setpoints without smoothing. Also applies to vertical direction and Altitude mode. Useful for velocity control tuning. Acceleration based: Sticks map to acceleration and there's a virtual brake drag
 
 **Values:**
 
@@ -26299,15 +23920,7 @@ Sticks map to acceleration and there's a virtual brake drag
 
 Thrust curve mapping in Stabilized Mode.
 
-Defines how the throttle stick is mapped to collective thrust in Stabilized mode.
-Rescale to hover thrust estimate:
-Stick input is linearly rescaled, such that a centered throttle stick corresponds to the hover thrust estimator's output.
-No rescale:
-Directly map the stick 1:1 to the output.
-Can be useful with very low hover thrust which leads to much distortion and the upper half getting sensitive.
-Rescale to hover thrust parameter:
-Similar to rescaling to the hover thrust estimate, but it uses the hover thrust parameter value (see MPC_THR_HOVER) instead of estimated value.
-With MPC_THR_HOVER 0.5 it's equivalent to No rescale.
+Defines how the throttle stick is mapped to collective thrust in Stabilized mode. Rescale to hover thrust estimate: Stick input is linearly rescaled, such that a centered throttle stick corresponds to the hover thrust estimator's output. No rescale: Directly map the stick 1:1 to the output. Can be useful with very low hover thrust which leads to much distortion and the upper half getting sensitive. Rescale to hover thrust parameter: Similar to rescaling to the hover thrust estimate, but it uses the hover thrust parameter value (see MPC_THR_HOVER) instead of estimated value. With MPC_THR_HOVER 0.5 it's equivalent to No rescale.
 
 **Values:**
 
@@ -26323,10 +23936,7 @@ With MPC_THR_HOVER 0.5 it's equivalent to No rescale.
 
 Vertical thrust required to hover.
 
-Mapped to center throttle stick in Stabilized mode (see MPC_THR_CURVE).
-Used for initialization of the hover thrust estimator (see MPC_USE_HTE).
-The estimated hover thrust is used as base for zero vertical acceleration in altitude control.
-The hover thrust is important for land detection to work correctly.
+Mapped to center throttle stick in Stabilized mode (see MPC_THR_CURVE). Used for initialization of the hover thrust estimator (see MPC_USE_HTE). The estimated hover thrust is used as base for zero vertical acceleration in altitude control. The hover thrust is important for land detection to work correctly.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26346,9 +23956,7 @@ Limit allowed thrust e.g. for indoor test of overpowered vehicle.
 
 Minimum collective thrust in climb rate controlled modes.
 
-Too low thrust leads to loss of roll/pitch/yaw torque control authority.
-With airmode enabled this parameters can be set to 0
-while still keeping torque authority (see MC_AIRMODE).
+Too low thrust leads to loss of roll/pitch/yaw torque control authority. With airmode enabled this parameters can be set to 0 while still keeping torque authority (see MC_AIRMODE).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26358,8 +23966,7 @@ while still keeping torque authority (see MC_AIRMODE).
 
 Horizontal thrust margin.
 
-Margin that is kept for horizontal control when higher priority vertical thrust is saturated.
-To avoid completely starving horizontal control with high vertical error.
+Margin that is kept for horizontal control when higher priority vertical thrust is saturated. To avoid completely starving horizontal control with high vertical error.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26369,8 +23976,7 @@ To avoid completely starving horizontal control with high vertical error.
 
 Maximum tilt angle in air.
 
-Absolute maximum for all velocity or acceleration controlled modes.
-Any higher value is truncated.
+Absolute maximum for all velocity or acceleration controlled modes. Any higher value is truncated.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26390,9 +23996,7 @@ Tighter tilt limit during takeoff to avoid tip over.
 
 Smooth takeoff ramp time constant.
 
-Increasing this value will make climb rate controlled takeoff slower.
-If it's too slow the drone might scratch the ground and tip over.
-A time constant of 0 disables the ramp
+Increasing this value will make climb rate controlled takeoff slower. If it's too slow the drone might scratch the ground and tip over. A time constant of 0 disables the ramp
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26410,8 +24014,7 @@ Takeoff climb rate.
 
 Use hover thrust estimate for altitude control.
 
-Disable to use the fixed parameter MPC_THR_HOVER instead of the hover thrust estimate in the position controller.
-This parameter does not influence Stabilized mode throttle curve (see MPC_THR_CURVE).
+Disable to use the fixed parameter MPC_THR_HOVER instead of the hover thrust estimate in the position controller. This parameter does not influence Stabilized mode throttle curve (see MPC_THR_CURVE).
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -26441,9 +24044,7 @@ A value of 0 disables the filter.
 
 Maximum horizontal velocity setpoint in Position mode.
 
-Must be smaller than MPC_XY_VEL_MAX.
-The maximum sideways and backward speed can be set differently
-using MPC_VEL_MAN_SIDE and MPC_VEL_MAN_BACK, respectively.
+Must be smaller than MPC_XY_VEL_MAX. The maximum sideways and backward speed can be set differently using MPC_VEL_MAN_SIDE and MPC_VEL_MAN_BACK, respectively.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26453,8 +24054,7 @@ using MPC_VEL_MAN_SIDE and MPC_VEL_MAN_BACK, respectively.
 
 Maximum backward velocity in Position mode.
 
-If set to a negative value or larger than
-MPC_VEL_MANUAL then MPC_VEL_MANUAL is used.
+If set to a negative value or larger than MPC_VEL_MANUAL then MPC_VEL_MANUAL is used.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26464,8 +24064,7 @@ MPC_VEL_MANUAL then MPC_VEL_MANUAL is used.
 
 Maximum sideways velocity in Position mode.
 
-If set to a negative value or larger than
-MPC_VEL_MANUAL then MPC_VEL_MANUAL is used.
+If set to a negative value or larger than MPC_VEL_MANUAL then MPC_VEL_MANUAL is used.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26485,8 +24084,7 @@ A value of 0 disables the filter.
 
 Velocity notch filter frequency.
 
-The center frequency for the 2nd order notch filter on the velocity.
-A value of 0 disables the filter.
+The center frequency for the 2nd order notch filter on the velocity. A value of 0 disables the filter.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26506,16 +24104,21 @@ e.g. in Missions, RTL, Goto if the waypoint does not specify differently
 
 Maximum horizontal error allowed by the trajectory generator.
 
-The integration speed of the trajectory setpoint is linearly
-reduced with the horizontal position tracking error. When the
-error is above this parameter, the integration of the
-trajectory is stopped to wait for the drone.
-This value can be adjusted depending on the tracking
-capabilities of the vehicle.
+The integration speed of the trajectory setpoint is linearly reduced with the horizontal position tracking error. When the error is above this parameter, the integration of the trajectory is stopped to wait for the drone. This value can be adjusted depending on the tracking capabilities of the vehicle.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0.1      | 10       | 1         | 2.      |
+
+### MPC_XY_MAN_EXPO (`FLOAT`) {#MPC_XY_MAN_EXPO}
+
+Manual position control stick exponential curve sensitivity.
+
+The higher the value the less sensitivity the stick has around zero while still reaching the maximum value with full stick deflection. 0 Purely linear input curve 1 Purely cubic input curve
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        | 0.01      | 0.6     |
 
 ### MPC_XY_P (`FLOAT`) {#MPC_XY_P}
 
@@ -26539,9 +24142,7 @@ Proportional gain for horizontal trajectory position error.
 
 Overall Horizontal Velocity Limit.
 
-If set to a value greater than zero, other parameters are automatically set (such as
-MPC_XY_VEL_MAX or MPC_VEL_MANUAL).
-If set to a negative value, the existing individual parameters are used.
+If set to a value greater than zero, other parameters are automatically set (such as MPC_XY_VEL_MAX or MPC_VEL_MANUAL). If set to a negative value, the existing individual parameters are used.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26561,8 +24162,7 @@ Defined as corrective acceleration in m/s^2 per m/s^2 velocity derivative
 
 Integral gain for horizontal velocity error.
 
-Defined as correction acceleration in m/s^2 per m velocity integral
-Allows to eliminate steady state errors in disturbances like wind.
+Defined as correction acceleration in m/s^2 per m velocity integral Allows to eliminate steady state errors in disturbances like wind.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26572,8 +24172,7 @@ Allows to eliminate steady state errors in disturbances like wind.
 
 Maximum horizontal velocity.
 
-Absolute maximum for all velocity controlled modes.
-Any higher value is truncated.
+Absolute maximum for all velocity controlled modes. Any higher value is truncated.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26589,6 +24188,26 @@ Defined as corrective acceleration in m/s^2 per m/s velocity error
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 1.2      | 5        | 0.1       | 1.8     |
 
+### MPC_YAW_EXPO (`FLOAT`) {#MPC_YAW_EXPO}
+
+Manual control stick yaw rotation exponential curve.
+
+The higher the value the less sensitivity the stick has around zero while still reaching the maximum value with full stick deflection. 0 Purely linear input curve 1 Purely cubic input curve
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        | 0.01      | 0.6     |
+
+### MPC_Z_MAN_EXPO (`FLOAT`) {#MPC_Z_MAN_EXPO}
+
+Manual control stick vertical exponential curve.
+
+The higher the value the less sensitivity the stick has around zero while still reaching the maximum value with full stick deflection. 0 Purely linear input curve 1 Purely cubic input curve
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        | 0.01      | 0.6     |
+
 ### MPC_Z_P (`FLOAT`) {#MPC_Z_P}
 
 Proportional gain for vertical position error.
@@ -26603,9 +24222,7 @@ Defined as corrective velocity in m/s per m position error
 
 Overall Vertical Velocity Limit.
 
-If set to a value greater than zero, other parameters are automatically set (such as
-MPC_Z_VEL_MAX_UP or MPC_LAND_SPEED).
-If set to a negative value, the existing individual parameters are used.
+If set to a value greater than zero, other parameters are automatically set (such as MPC_Z_VEL_MAX_UP or MPC_LAND_SPEED). If set to a negative value, the existing individual parameters are used.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26635,9 +24252,7 @@ Defined as corrective acceleration in m/s^2 per m velocity integral
 
 Maximum descent velocity.
 
-Absolute maximum for all climb rate controlled modes.
-In manually piloted modes full stick deflection commands this velocity.
-For default autonomous velocity see MPC_Z_V_AUTO_UP
+Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26647,9 +24262,7 @@ For default autonomous velocity see MPC_Z_V_AUTO_UP
 
 Maximum ascent velocity.
 
-Absolute maximum for all climb rate controlled modes.
-In manually piloted modes full stick deflection commands this velocity.
-For default autonomous velocity see MPC_Z_V_AUTO_UP
+Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26685,23 +24298,11 @@ For manually controlled modes and offboard see MPC_Z_VEL_MAX_UP
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0.5      | 8        | 0.5       | 3.      | m/s  |
 
-### SC_MAN_TILT_MAX (`FLOAT`) {#SC_MAN_TILT_MAX}
-
-Maximal tilt angle in Stabilized or Manual mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 90       | 1         | 90.     | deg  |
-
 ### SYS_VEHICLE_RESP (`FLOAT`) {#SYS_VEHICLE_RESP}
 
 Responsiveness.
 
-Changes the overall responsiveness of the vehicle.
-The higher the value, the faster the vehicle will react.
-If set to a value greater than zero, other parameters are automatically set (such as
-the acceleration or jerk limits).
-If set to a negative value, the existing individual parameters are used.
+Changes the overall responsiveness of the vehicle. The higher the value, the faster the vehicle will react. If set to a value greater than zero, other parameters are automatically set (such as the acceleration or jerk limits). If set to a negative value, the existing individual parameters are used.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26737,9 +24338,7 @@ Maximum yawrate the weathervane controller is allowed to demand.
 
 Default horizontal velocity limit.
 
-This value is used in slow mode if
-no aux channel is mapped and
-no limit is commanded through MAVLink.
+This value is used in slow mode if no aux channel is mapped and no limit is commanded through MAVLink.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26749,9 +24348,7 @@ no limit is commanded through MAVLink.
 
 Default vertical velocity limit.
 
-This value is used in slow mode if
-no aux channel is mapped and
-no limit is commanded through MAVLink.
+This value is used in slow mode if no aux channel is mapped and no limit is commanded through MAVLink.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26761,9 +24358,7 @@ no limit is commanded through MAVLink.
 
 Default yaw rate limit.
 
-This value is used in slow mode if
-no aux channel is mapped and
-no limit is commanded through MAVLink.
+This value is used in slow mode if no aux channel is mapped and no limit is commanded through MAVLink.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -26877,11 +24472,7 @@ The lowest input maps and is clamped to this rate.
 
 Battery power level scaler.
 
-This compensates for voltage drop of the battery over time by attempting to
-normalize performance across the operating range of the battery. The copter
-should constantly behave as if it was fully charged with reduced max acceleration
-at lower battery percentages. i.e. if hover is at 0.5 throttle at 100% battery,
-it will still be 0.5 at 60% battery.
+This compensates for voltage drop of the battery over time by attempting to normalize performance across the operating range of the battery. The copter should constantly behave as if it was fully charged with reduced max acceleration at lower battery percentages. i.e. if hover is at 0.5 throttle at 100% battery, it will still be 0.5 at 60% battery.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -26921,14 +24512,7 @@ Pitch rate integral gain. Can be set to compensate static thrust difference or g
 
 Pitch rate controller gain.
 
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = MC_PITCHRATE_K _ (MC_PITCHRATE_P _ error
-
-- MC_PITCHRATE_I \* error_integral
-- MC_PITCHRATE_D \* error_derivative)
-  Set MC_PITCHRATE_P=1 to implement a PID in the ideal form.
-  Set MC_PITCHRATE_K=1 to implement a PID in the parallel form.
+Global gain of the controller. This gain scales the P, I and D terms of the controller: output = MC_PITCHRATE_K _ (MC_PITCHRATE_P _ error + MC_PITCHRATE_I _ error_integral + MC_PITCHRATE_D _ error_derivative) Set MC_PITCHRATE_P=1 to implement a PID in the ideal form. Set MC_PITCHRATE_K=1 to implement a PID in the parallel form.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -26988,14 +24572,7 @@ Roll rate integral gain. Can be set to compensate static thrust difference or gr
 
 Roll rate controller gain.
 
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = MC_ROLLRATE_K _ (MC_ROLLRATE_P _ error
-
-- MC_ROLLRATE_I \* error_integral
-- MC_ROLLRATE_D \* error_derivative)
-  Set MC_ROLLRATE_P=1 to implement a PID in the ideal form.
-  Set MC_ROLLRATE_K=1 to implement a PID in the parallel form.
+Global gain of the controller. This gain scales the P, I and D terms of the controller: output = MC_ROLLRATE_K _ (MC_ROLLRATE_P _ error + MC_ROLLRATE_I _ error_integral + MC_ROLLRATE_D _ error_derivative) Set MC_ROLLRATE_P=1 to implement a PID in the ideal form. Set MC_ROLLRATE_K=1 to implement a PID in the parallel form.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -27029,7 +24606,7 @@ Yaw rate differential gain. Small values help reduce fast oscillations. If value
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.0005    | 0.0     |
+| &nbsp; | 0.0      |          | 0.01      | 0.0     |
 
 ### MC_YAWRATE_FF (`FLOAT`) {#MC_YAWRATE_FF}
 
@@ -27039,7 +24616,7 @@ Improves tracking performance.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.0     |
+| &nbsp; | 0.0      |          | 0.01      | 0.0     |
 
 ### MC_YAWRATE_I (`FLOAT`) {#MC_YAWRATE_I}
 
@@ -27055,18 +24632,11 @@ Yaw rate integral gain. Can be set to compensate static thrust difference or gra
 
 Yaw rate controller gain.
 
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = MC_YAWRATE_K _ (MC_YAWRATE_P _ error
-
-- MC_YAWRATE_I \* error_integral
-- MC_YAWRATE_D \* error_derivative)
-  Set MC_YAWRATE_P=1 to implement a PID in the ideal form.
-  Set MC_YAWRATE_K=1 to implement a PID in the parallel form.
+Global gain of the controller. This gain scales the P, I and D terms of the controller: output = MC_YAWRATE_K _ (MC_YAWRATE_P _ error + MC_YAWRATE_I _ error_integral + MC_YAWRATE_D _ error_derivative) Set MC_YAWRATE_P=1 to implement a PID in the ideal form. Set MC_YAWRATE_K=1 to implement a PID in the parallel form.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 5.0      | 0.0005    | 1.0     |
+| &nbsp; | 0.0      | 5.0      | 0.0005    | 1.0     |
 
 ### MC_YAWRATE_P (`FLOAT`) {#MC_YAWRATE_P}
 
@@ -27082,8 +24652,7 @@ Yaw rate proportional gain, i.e. control output for angular speed error 1 rad/s.
 
 Low pass filter cutoff frequency for yaw torque setpoint.
 
-Reduces vibrations by lowering high frequency torque caused by rotor acceleration.
-0 disables the filter
+Reduces vibrations by lowering high frequency torque caused by rotor acceleration. 0 disables the filter
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -27098,48 +24667,6 @@ Can be set to increase the amount of integrator available to counteract disturba
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0.0      |          | 0.01      | 0.30    |
-
-## Neural Control
-
-### MC_NN_EN (`INT32`) {#MC_NN_EN}
-
-If true the neural network control is automatically started on boot.
-
-| Reboot | minValue | maxValue | increment | default     | unit |
-| ------ | -------- | -------- | --------- | ----------- | ---- |
-| &nbsp; |          |          |           | Enabled (1) |
-
-### MC_NN_MANL_CTRL (`INT32`) {#MC_NN_MANL_CTRL}
-
-Enable or disable setting the trajectory setpoint with manual control.
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### MC_NN_MAX_RPM (`INT32`) {#MC_NN_MAX_RPM}
-
-The maximum RPM of the motors. Used to normalize the output of the neural network.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 80000    |           | 22000   |
-
-### MC_NN_MIN_RPM (`INT32`) {#MC_NN_MIN_RPM}
-
-The minimum RPM of the motors. Used to normalize the output of the neural network.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 80000    |           | 1000    |
-
-### MC_NN_THRST_COEF (`FLOAT`) {#MC_NN_THRST_COEF}
-
-Thrust coefficient of the motors. Used to normalize the output of the neural network. Divided by 100 000.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 5.0      |           | 1.2     |
 
 ## OSD
 
@@ -27172,8 +24699,7 @@ Configure on which serial port to run MSP OSD.
 
 Enable/Disable the ATXXX OSD Chip.
 
-Configure the ATXXXX OSD Chip (mounted on the OmnibusF4SD board) and
-select the transmission standard.
+Configure the ATXXXX OSD Chip (mounted on the OmnibusF4SD board) and select the transmission standard.
 
 **Values:**
 
@@ -27189,9 +24715,7 @@ select the transmission standard.
 
 OSD Crosshairs Height.
 
-Controls the vertical position of the crosshair display.
-Resolution is limited by OSD to 15 discrete values. Negative
-values will display the crosshairs below the horizon
+Controls the vertical position of the crosshair display. Resolution is limited by OSD to 15 discrete values. Negative values will display the crosshairs below the horizon
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -27217,22 +24741,11 @@ Minimum security of log level to display on the OSD.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 3       |
 
-### OSD_RC_STICK (`INT32`) {#OSD_RC_STICK}
-
-OSD RC Stick commands.
-
-Forward RC stick input to VTX when disarmed
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        |           | 1       |
-
 ### OSD_SCROLL_RATE (`INT32`) {#OSD_SCROLL_RATE}
 
 OSD Scroll Rate (ms).
 
-Scroll rate in milliseconds for OSD messages longer than available character width.
-This is lower-bounded by the nominal loop rate of this module.
+Scroll rate in milliseconds for OSD messages longer than available character width. This is lower-bounded by the nominal loop rate of this module.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -27289,11 +24802,7 @@ Set to 1 to enable S.BUS version 1 output instead of RSSI.
 
 Thrust to motor control signal model parameter.
 
-Parameter used to model the nonlinear relationship between
-motor control signal (e.g. PWM) and static thrust.
-The model is: rel_thrust = factor _ rel_signal^2 + (1-factor) _ rel_signal,
-where rel_thrust is the normalized thrust between 0 and 1, and
-rel_signal is the relative motor control signal between 0 and 1.
+Parameter used to model the nonlinear relationship between motor control signal (e.g. PWM) and static thrust. The model is: rel_thrust = factor _ rel_signal^2 + (1-factor) _ rel_signal, where rel_thrust is the normalized thrust between 0 and 1, and rel_signal is the relative motor control signal between 0 and 1.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -27301,18 +24810,23 @@ rel_signal is the relative motor control signal between 0 and 1.
 
 ## Payload Deliverer
 
+### PD_GRIPPER_EN (`INT32`) {#PD_GRIPPER_EN}
+
+Enable Gripper actuation in Payload Deliverer.
+
+| Reboot  | minValue | maxValue | increment | default      | unit |
+| ------- | -------- | -------- | --------- | ------------ | ---- |
+| &check; |          |          |           | Disabled (0) |
+
 ### PD_GRIPPER_TO (`FLOAT`) {#PD_GRIPPER_TO}
 
 Timeout for successful gripper actuation acknowledgement.
 
-Maximum time Gripper will wait while the successful griper actuation isn't recognised.
-If the gripper has no feedback sensor, it will simply wait for
-this time before considering gripper actuation successful and publish a
-'VehicleCommandAck' signaling successful gripper action
+Maximum time Gripper will wait while the successful griper actuation isn't recognised. If the gripper has no feedback sensor, it will simply wait for this time before considering gripper actuation successful and publish a 'VehicleCommandAck' signaling successful gripper action
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        |          |           | 1       | s    |
+| &nbsp; | 0        |          |           | 3       | s    |
 
 ### PD_GRIPPER_TYPE (`INT32`) {#PD_GRIPPER_TYPE}
 
@@ -27465,6 +24979,16 @@ Select your RC input protocol or auto to scan.
 
 ## Radio Calibration
 
+### RC10_DZ (`FLOAT`) {#RC10_DZ}
+
+RC channel 10 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
+
 ### RC10_MAX (`FLOAT`) {#RC10_MAX}
 
 RC channel 10 maximum.
@@ -27509,6 +25033,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC11_DZ (`FLOAT`) {#RC11_DZ}
+
+RC channel 11 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
 
 ### RC11_MAX (`FLOAT`) {#RC11_MAX}
 
@@ -27555,6 +25089,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC12_DZ (`FLOAT`) {#RC12_DZ}
+
+RC channel 12 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
+
 ### RC12_MAX (`FLOAT`) {#RC12_MAX}
 
 RC channel 12 maximum.
@@ -27599,6 +25143,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC13_DZ (`FLOAT`) {#RC13_DZ}
+
+RC channel 13 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
 
 ### RC13_MAX (`FLOAT`) {#RC13_MAX}
 
@@ -27645,6 +25199,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC14_DZ (`FLOAT`) {#RC14_DZ}
+
+RC channel 14 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
+
 ### RC14_MAX (`FLOAT`) {#RC14_MAX}
 
 RC channel 14 maximum.
@@ -27689,6 +25253,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC15_DZ (`FLOAT`) {#RC15_DZ}
+
+RC channel 15 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
 
 ### RC15_MAX (`FLOAT`) {#RC15_MAX}
 
@@ -27735,6 +25309,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC16_DZ (`FLOAT`) {#RC16_DZ}
+
+RC channel 16 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
+
 ### RC16_MAX (`FLOAT`) {#RC16_MAX}
 
 RC channel 16 maximum.
@@ -27779,6 +25363,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC17_DZ (`FLOAT`) {#RC17_DZ}
+
+RC channel 17 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
 
 ### RC17_MAX (`FLOAT`) {#RC17_MAX}
 
@@ -27825,6 +25419,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC18_DZ (`FLOAT`) {#RC18_DZ}
+
+RC channel 18 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
+
 ### RC18_MAX (`FLOAT`) {#RC18_MAX}
 
 RC channel 18 maximum.
@@ -27869,6 +25473,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC1_DZ (`FLOAT`) {#RC1_DZ}
+
+RC channel 1 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    | us   |
 
 ### RC1_MAX (`FLOAT`) {#RC1_MAX}
 
@@ -27915,6 +25529,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500.0  | us   |
 
+### RC2_DZ (`FLOAT`) {#RC2_DZ}
+
+RC channel 2 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    | us   |
+
 ### RC2_MAX (`FLOAT`) {#RC2_MAX}
 
 RC channel 2 maximum.
@@ -27959,6 +25583,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500.0  | us   |
+
+### RC3_DZ (`FLOAT`) {#RC3_DZ}
+
+RC channel 3 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    | us   |
 
 ### RC3_MAX (`FLOAT`) {#RC3_MAX}
 
@@ -28005,6 +25639,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC4_DZ (`FLOAT`) {#RC4_DZ}
+
+RC channel 4 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    | us   |
+
 ### RC4_MAX (`FLOAT`) {#RC4_MAX}
 
 RC channel 4 maximum.
@@ -28049,6 +25693,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC5_DZ (`FLOAT`) {#RC5_DZ}
+
+RC channel 5 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    |
 
 ### RC5_MAX (`FLOAT`) {#RC5_MAX}
 
@@ -28095,6 +25749,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC6_DZ (`FLOAT`) {#RC6_DZ}
+
+RC channel 6 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    |
+
 ### RC6_MAX (`FLOAT`) {#RC6_MAX}
 
 RC channel 6 maximum.
@@ -28139,6 +25803,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC7_DZ (`FLOAT`) {#RC7_DZ}
+
+RC channel 7 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    |
 
 ### RC7_MAX (`FLOAT`) {#RC7_MAX}
 
@@ -28185,6 +25859,16 @@ Mid point value
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
 
+### RC8_DZ (`FLOAT`) {#RC8_DZ}
+
+RC channel 8 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 10.0    |
+
 ### RC8_MAX (`FLOAT`) {#RC8_MAX}
 
 RC channel 8 maximum.
@@ -28229,6 +25913,16 @@ Mid point value
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 800.0    | 2200.0   |           | 1500    | us   |
+
+### RC9_DZ (`FLOAT`) {#RC9_DZ}
+
+RC channel 9 dead zone.
+
+The +- range of this value around the trim value will be considered as zero.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 100.0    |           | 0.0     |
 
 ### RC9_MAX (`FLOAT`) {#RC9_MAX}
 
@@ -28279,9 +25973,7 @@ Mid point value
 
 RC channel count.
 
-This parameter is used by Ground Station software to save the number
-of channels which were used during RC calibration. It is only meant
-for ground station use.
+This parameter is used by Ground Station software to save the number of channels which were used during RC calibration. It is only meant for ground station use.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28291,11 +25983,7 @@ for ground station use.
 
 Failsafe channel PWM threshold.
 
-Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold.
-By default this is the throttle channel.
-Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event,
-but below the minimum PWM value for the channel during normal operation.
-Note: The default value of 0 disables the feature (it is below the expected range).
+Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold. By default this is the throttle channel. Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event, but below the minimum PWM value for the channel during normal operation. Note: The default value of 0 disables the feature (it is below the expected range).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28515,11 +26203,7 @@ RC channel to engage the main motor (for helicopters).
 
 Failsafe channel mapping.
 
-Configures which RC channel is used by the receiver to indicate the signal was lost
-(on receivers that use output a fixed signal value to report lost signal).
-If set to 0, the channel mapped to throttle is used.
-Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below
-the expected range and hence disabled.
+Configures which RC channel is used by the receiver to indicate the signal was lost (on receivers that use output a fixed signal value to report lost signal). If set to 0, the channel mapped to throttle is used. Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below the expected range and hence disabled.
 
 **Values:**
 
@@ -28551,8 +26235,7 @@ the expected range and hence disabled.
 
 PARAM1 tuning channel.
 
-Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel.
-Set to 0 to deactivate \*
+Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel. Set to 0 to deactivate \*
 
 **Values:**
 
@@ -28584,8 +26267,7 @@ Set to 0 to deactivate \*
 
 PARAM2 tuning channel.
 
-Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel.
-Set to 0 to deactivate \*
+Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel. Set to 0 to deactivate \*
 
 **Values:**
 
@@ -28617,8 +26299,7 @@ Set to 0 to deactivate \*
 
 PARAM3 tuning channel.
 
-Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel.
-Set to 0 to deactivate \*
+Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel. Set to 0 to deactivate \*
 
 **Values:**
 
@@ -28650,9 +26331,7 @@ Set to 0 to deactivate \*
 
 Pitch control channel mapping.
 
-The channel index (starting from 1 for channel 1) indicates
-which channel should be used for reading pitch inputs from.
-A value of zero indicates the switch is not assigned.
+The channel index (starting from 1 for channel 1) indicates which channel should be used for reading pitch inputs from. A value of zero indicates the switch is not assigned.
 
 **Values:**
 
@@ -28684,9 +26363,7 @@ A value of zero indicates the switch is not assigned.
 
 Roll control channel mapping.
 
-The channel index (starting from 1 for channel 1) indicates
-which channel should be used for reading roll inputs from.
-A value of zero indicates the switch is not assigned.
+The channel index (starting from 1 for channel 1) indicates which channel should be used for reading roll inputs from. A value of zero indicates the switch is not assigned.
 
 **Values:**
 
@@ -28718,9 +26395,7 @@ A value of zero indicates the switch is not assigned.
 
 Throttle control channel mapping.
 
-The channel index (starting from 1 for channel 1) indicates
-which channel should be used for reading throttle inputs from.
-A value of zero indicates the switch is not assigned.
+The channel index (starting from 1 for channel 1) indicates which channel should be used for reading throttle inputs from. A value of zero indicates the switch is not assigned.
 
 **Values:**
 
@@ -28752,9 +26427,7 @@ A value of zero indicates the switch is not assigned.
 
 Yaw control channel mapping.
 
-The channel index (starting from 1 for channel 1) indicates
-which channel should be used for reading yaw inputs from.
-A value of zero indicates the switch is not assigned.
+The channel index (starting from 1 for channel 1) indicates which channel should be used for reading yaw inputs from. A value of zero indicates the switch is not assigned.
 
 **Values:**
 
@@ -28786,9 +26459,7 @@ A value of zero indicates the switch is not assigned.
 
 PWM input channel that provides RSSI.
 
-0: do not read RSSI from input channel
-1-18: read RSSI from specified input channel
-Specify the range for RSSI input with RC_RSSI_PWM_MIN and RC_RSSI_PWM_MAX parameters.
+0: do not read RSSI from input channel 1-18: read RSSI from specified input channel Specify the range for RSSI input with RC_RSSI_PWM_MIN and RC_RSSI_PWM_MAX parameters.
 
 **Values:**
 
@@ -28840,8 +26511,7 @@ Only used if RC_RSSI_PWM_CHAN > 0
 
 Pitch trim.
 
-The trim value is the actuator control value the system needs
-for straight and level flight.
+The trim value is the actuator control value the system needs for straight and level flight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28851,8 +26521,7 @@ for straight and level flight.
 
 Roll trim.
 
-The trim value is the actuator control value the system needs
-for straight and level flight.
+The trim value is the actuator control value the system needs for straight and level flight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28862,8 +26531,7 @@ for straight and level flight.
 
 Yaw trim.
 
-The trim value is the actuator control value the system needs
-for straight and level flight.
+The trim value is the actuator control value the system needs for straight and level flight.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28875,12 +26543,7 @@ for straight and level flight.
 
 Threshold for the arm switch.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28890,12 +26553,7 @@ negative : true when channel<th
 
 Threshold for selecting main motor engage.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28905,12 +26563,7 @@ negative : true when channel<th
 
 Threshold for the landing gear switch.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28920,12 +26573,7 @@ negative : true when channel<th
 
 Threshold for the kill switch.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28935,12 +26583,7 @@ negative : true when channel<th
 
 Threshold for selecting loiter mode.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -28950,8 +26593,7 @@ negative : true when channel<th
 
 Arm switch channel.
 
-Use it to arm/disarm via switch instead of default throttle stick. If this is
-assigned, arming and disarming via stick is disabled.
+Use it to arm/disarm via switch instead of default throttle stick. If this is assigned, arming and disarming via stick is disabled.
 
 **Values:**
 
@@ -29013,8 +26655,7 @@ Flaps channel.
 
 Single channel flight mode selection.
 
-If this parameter is non-zero, flight modes are only selected
-by this channel and are assigned to six slots.
+If this parameter is non-zero, flight modes are only selected by this channel and are assigned to six slots.
 
 **Values:**
 
@@ -29046,11 +26687,7 @@ by this channel and are assigned to six slots.
 
 Button flight mode selection.
 
-This bitmask allows to specify multiple channels for changing flight modes using
-momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1).
-The resulting modes for each slot X is defined by the COM_FLTMODEX parameters.
-The functionality can be used only if RC_MAP_FLTMODE is disabled.
-The maximum number of available slots and hence bits set in the mask is 6.
+This bitmask allows to specify multiple channels for changing flight modes using momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1). The resulting modes for each slot X is defined by the COM_FLTMODEX parameters. The functionality can be used only if RC_MAP_FLTMODE is disabled. The maximum number of available slots and hence bits set in the mask is 6.
 
 **Bitmask:**
 
@@ -29110,10 +26747,6 @@ Landing gear switch channel.
 ### RC_MAP_KILL_SW (`INT32`) {#RC_MAP_KILL_SW}
 
 Emergency Kill switch channel.
-
-This channel immediately sets all outputs to their disarmed values, parachutes are NOT deployed.
-Unlike termination this can be undone. Quickly flipping the switch back restores control.
-System auto-disarms after COM_KILL_DISARM seconds, preflight checks and re-arming are then required.
 
 **Values:**
 
@@ -29175,10 +26808,7 @@ Loiter switch channel.
 
 Mode switch channel mapping (deprecated).
 
-This is the main flight mode selector.
-The channel index (starting from 1 for channel 1) indicates
-which channel should be used for deciding about the main mode.
-A value of zero indicates the switch is not assigned.
+This is the main flight mode selector. The channel index (starting from 1 for channel 1) indicates which channel should be used for deciding about the main mode. A value of zero indicates the switch is not assigned.
 
 **Values:**
 
@@ -29296,41 +26926,6 @@ Return switch channel.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 18       |           | 0       |
 
-### RC_MAP_TERM_SW (`INT32`) {#RC_MAP_TERM_SW}
-
-Termination switch channel.
-
-This channel triggers irreversible flight termination:
-All outputs are disabled and set to their failsafe values (disarmed by default)
-and MAVLink parachutes are triggered.
-Unlike a kill switch, this cannot be undone until system reboot. Use with caution.
-
-**Values:**
-
-- `0`: Unassigned
-- `1`: Channel 1
-- `2`: Channel 2
-- `3`: Channel 3
-- `4`: Channel 4
-- `5`: Channel 5
-- `6`: Channel 6
-- `7`: Channel 7
-- `8`: Channel 8
-- `9`: Channel 9
-- `10`: Channel 10
-- `11`: Channel 11
-- `12`: Channel 12
-- `13`: Channel 13
-- `14`: Channel 14
-- `15`: Channel 15
-- `16`: Channel 16
-- `17`: Channel 17
-- `18`: Channel 18
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 18       |           | 0       |
-
 ### RC_MAP_TRANS_SW (`INT32`) {#RC_MAP_TRANS_SW}
 
 VTOL transition switch channel mapping.
@@ -29365,42 +26960,17 @@ VTOL transition switch channel mapping.
 
 Threshold for selecting offboard mode.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | -1       | 1        |           | 0.75    |
 
-### RC_PAYLOAD_MIDTH (`FLOAT`) {#RC_PAYLOAD_MIDTH}
-
-Threshold for mid position of payload power switch.
-
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 1        |           | 0.25    |
-
 ### RC_PAYLOAD_TH (`FLOAT`) {#RC_PAYLOAD_TH}
 
-Threshold for on position of payload power switch.
+Threshold for selecting payload power switch.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29410,12 +26980,7 @@ negative : true when channel<th
 
 Threshold for selecting return to launch mode.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29425,12 +26990,7 @@ negative : true when channel<th
 
 Threshold for the VTOL transition switch.
 
-0-1 indicate where in the full channel range the threshold sits
-0 : min
-1 : max
-sign indicates polarity of comparison
-positive : true when channel>th
-negative : true when channel<th
+0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel>th negative : true when channel<th
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29442,8 +27002,7 @@ negative : true when channel<th
 
 Half-angle of the return mode altitude cone.
 
-Defines the half-angle of a cone centered around the destination position that
-affects the altitude at which the vehicle returns.
+Defines the half-angle of a cone centered around the destination position that affects the altitude at which the vehicle returns.
 
 **Values:**
 
@@ -29462,9 +27021,7 @@ affects the altitude at which the vehicle returns.
 
 Return mode loiter altitude.
 
-Descend to this altitude (above destination position) after return, and wait for time defined in RTL_LAND_DELAY.
-Land (i.e. slowly descend) from this altitude if autolanding allowed.
-VTOLs do transition to hover in this altitdue above the landing point.
+Descend to this altitude (above destination position) after return, and wait for time defined in RTL_LAND_DELAY. Land (i.e. slowly descend) from this altitude if autolanding allowed. VTOLs do transition to hover in this altitdue above the landing point.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29474,8 +27031,7 @@ VTOLs do transition to hover in this altitdue above the landing point.
 
 Return mode delay.
 
-Delay before landing (after initial descent) in Return mode.
-If set to -1 the system will not land but loiter at RTL_DESCEND_ALT.
+Delay before landing (after initial descent) in Return mode. If set to -1 the system will not land but loiter at RTL_DESCEND_ALT.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29495,8 +27051,7 @@ Set the radius for loitering to a safe altitude for VTOL transition.
 
 Horizontal radius from return point within which special rules for return mode apply.
 
-The return altitude will be calculated based on RTL_CONE_ANG parameter.
-The yaw setpoint will switch to the one defined by corresponding waypoint.
+The return altitude will be calculated based on RTL_CONE_ANG parameter. The yaw setpoint will switch to the one defined by corresponding waypoint.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29506,8 +27061,7 @@ The yaw setpoint will switch to the one defined by corresponding waypoint.
 
 RTL precision land mode.
 
-Use precision landing when doing an RTL landing phase.
-This setting does not apply for RTL destinations planned as part of a mission.
+Use precision landing when doing an RTL landing phase. This setting does not apply for RTL destinations planned as part of a mission.
 
 **Values:**
 
@@ -29523,9 +27077,7 @@ This setting does not apply for RTL destinations planned as part of a mission.
 
 Return mode return altitude.
 
-Default minimum altitude above destination (e.g. home, safe point, landing pattern) for return flight.
-The vehicle will climb to this altitude when Return mode is enganged, unless it currently is flying higher already.
-This is affected by RTL_MIN_DIST and RTL_CONE_ANG.
+Default minimum altitude above destination (e.g. home, safe point, landing pattern) for return flight. The vehicle will climb to this altitude when Return mode is enganged, unless it currently is flying higher already. This is affected by RTL_MIN_DIST and RTL_CONE_ANG.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29565,8 +27117,7 @@ Only consider RTL point, if it has an approach defined.
 
 RTL time estimate safety margin factor.
 
-Safety factor that is used to scale the actual RTL time estimate.
-Time with margin = RTL_TIME_FACTOR \* time + RTL_TIME_MARGIN
+Safety factor that is used to scale the actual RTL time estimate. Time with margin = RTL_TIME_FACTOR \* time + RTL_TIME_MARGIN
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29576,8 +27127,7 @@ Time with margin = RTL_TIME_FACTOR \* time + RTL_TIME_MARGIN
 
 RTL time estimate safety margin offset.
 
-Margin that is added to the time estimate, after it has already been scaled
-Time with margin = RTL_TIME_FACTOR \* time + RTL_TIME_MARGIN
+Margin that is added to the time estimate, after it has already been scaled Time with margin = RTL_TIME_FACTOR \* time + RTL_TIME_MARGIN
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29649,9 +27199,7 @@ The default value of 1200 corresponds to the default configuration of the Aion R
 
 Tuning parameter for corner cutting.
 
-The geometric ideal acceptance radius is multiplied by this factor
-to account for kinematic and dynamic effects.
-Higher value -> The rover starts to cut the corner earlier.
+The geometric ideal acceptance radius is multiplied by this factor to account for kinematic and dynamic effects. Higher value -> The rover starts to cut the corner earlier.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29661,10 +27209,7 @@ Higher value -> The rover starts to cut the corner earlier.
 
 Maximum acceptance radius for the waypoints.
 
-The controller scales the acceptance radius based on the angle between
-the previous, current and next waypoint.
-Higher value -> smoother trajectory at the cost of how close the rover gets
-to the waypoint (Set to -1 to disable corner cutting).
+The controller scales the acceptance radius based on the angle between the previous, current and next waypoint. Higher value -> smoother trajectory at the cost of how close the rover gets to the waypoint (Set to -1 to disable corner cutting).
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -29710,14 +27255,31 @@ Proportional gain for closed loop yaw controller.
 
 ## Rover Differential
 
+### RD_MAX_THR_YAW_R (`FLOAT`) {#RD_MAX_THR_YAW_R}
+
+Yaw rate turning left/right wheels at max speed in opposite directions.
+
+This parameter is used to calculate the feedforward term of the closed loop yaw rate control. The controller first calculates the required speed difference between the left and right motor to achieve the desired yaw rate. This desired speed difference is then linearly mapped to normalized motor commands. A good starting point is half the speed the rover drives at maximum throttle (RD_MAX_THR_SPD)). Increase this parameter if the rover turns faster than the setpoint, and decrease if the rover turns slower.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 100      | 0.01      | 0       | m/s  |
+
+### RD_MISS_SPD_GAIN (`FLOAT`) {#RD_MISS_SPD_GAIN}
+
+Tuning parameter for the speed reduction during waypoint transition.
+
+The waypoint transition speed is calculated as: Transition_speed = Maximum_speed _ (1 - normalized_transition_angle _ RM_MISS_VEL_GAIN) The normalized transition angle is the angle between the line segment from prev-curr WP and curr-next WP interpolated from [0, 180] -> [0, 1]. Higher value -> More speed reduction during waypoint transitions. Set to -1 to disable any speed reduction during waypoint transition.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | -1       | 100      | 0.01      | -1      |
+
 ### RD_TRANS_DRV_TRN (`FLOAT`) {#RD_TRANS_DRV_TRN}
 
 Yaw error threshhold to switch from driving to spot turning.
 
-This threshold is used for the state machine to switch from driving to turning based on the
-error between the desired and actual yaw. It is also used as the threshold whether the rover should come
-to a smooth stop at the next waypoint. This slow down effect is active if the angle between the
-line segments from prevWP-currWP and currWP-nextWP is smaller then 180 - RD_TRANS_DRV_TRN.
+This threshold is used for the state machine to switch from driving to turning based on the error between the desired and actual yaw. It is also used as the threshold whether the rover should come to a smooth stop at the next waypoint. This slow down effect is active if the angle between the line segments from prevWP-currWP and currWP-nextWP is smaller then 180 - RD_TRANS_DRV_TRN.
 
 | Reboot | minValue | maxValue | increment | default  | unit |
 | ------ | -------- | -------- | --------- | -------- | ---- |
@@ -29727,8 +27289,7 @@ line segments from prevWP-currWP and currWP-nextWP is smaller then 180 - RD_TRAN
 
 Yaw error threshhold to switch from spot turning to driving.
 
-This threshold is used for the state machine to switch from turning to driving based on the
-error between the desired and actual yaw.
+This threshold is used for the state machine to switch from turning to driving based on the error between the desired and actual yaw.
 
 | Reboot | minValue | maxValue | increment | default   | unit |
 | ------ | -------- | -------- | --------- | --------- | ---- |
@@ -29744,30 +27305,37 @@ Distance from the center of the right wheel to the center of the left wheel.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 100      | 0.001     | 0       | m    |
 
-### RD_YAW_STK_GAIN (`FLOAT`) {#RD_YAW_STK_GAIN}
-
-Yaw stick gain for Manual mode.
-
-Assign value <1.0 to decrease stick response for yaw control.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.1      | 1        | 0.01      | 1       |
-
 ## Rover Mecanum
 
 ### RM_COURSE_CTL_TH (`FLOAT`) {#RM_COURSE_CTL_TH}
 
 Threshold to update course control in manual position mode.
 
-Threshold for the angle between the active cruise direction and the cruise direction given
-by the stick inputs.
-This can be understood as a deadzone for the combined stick inputs for forward/backwards
-and lateral speed which defines a course direction.
+Threshold for the angle between the active cruise direction and the cruise direction given by the stick inputs. This can be understood as a deadzone for the combined stick inputs for forward/backwards and lateral speed which defines a course direction.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 3.14     | 0.01      | 0.17    | rad  |
+
+### RM_MAX_THR_YAW_R (`FLOAT`) {#RM_MAX_THR_YAW_R}
+
+Yaw rate turning left/right wheels at max speed in opposite directions.
+
+This parameter is used to calculate the feedforward term of the closed loop yaw rate control. The controller first calculates the required speed difference between the left and right motor to achieve the desired yaw rate. This desired speed difference is then linearly mapped to normalized motor commands. A good starting point is half the speed the rover drives at maximum throttle (RD_MAX_THR_SPD)). Increase this parameter if the rover turns faster than the setpoint, and decrease if the rover turns slower.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 100      | 0.01      | 0       | m/s  |
+
+### RM_MISS_SPD_GAIN (`FLOAT`) {#RM_MISS_SPD_GAIN}
+
+Tuning parameter for the speed reduction during waypoint transition.
+
+The waypoint transition speed is calculated as: Transition_speed = Maximum_speed _ (1 - normalized_transition_angle _ RM_MISS_VEL_GAIN) The normalized transition angle is the angle between the line segment from prev-curr waypoint and curr-next waypoint interpolated from [0, 180] -> [0, 1]. Higher value -> More speed reduction during waypoint transitions. Set to -1 to disable any speed reduction during waypoint transition.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | -1       | 100      | 0.01      | -1      |
 
 ### RM_WHEEL_TRACK (`FLOAT`) {#RM_WHEEL_TRACK}
 
@@ -29779,15 +27347,176 @@ Distance from the center of the right wheel to the center of the left wheel.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 100      | 0.001     | 0       | m    |
 
-### RM_YAW_STK_GAIN (`FLOAT`) {#RM_YAW_STK_GAIN}
+## Rover Position Control (Deprecated)
 
-Yaw stick gain for Manual mode.
+### GND_L1_DAMPING (`FLOAT`) {#GND_L1_DAMPING}
 
-Assign value <1.0 to decrease stick response for yaw control.
+L1 damping.
+
+Damping factor for L1 control.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.1      | 1        | 0.01      | 1       |
+| &nbsp; | 0.6      | 0.9      | 0.05      | 0.75    |
+
+### GND_L1_DIST (`FLOAT`) {#GND_L1_DIST}
+
+L1 distance.
+
+This is the distance at which the next waypoint is activated. This should be set to about 2-4x of GND_WHEEL_BASE and not smaller than one meter (due to GPS accuracy).
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 1.0      | 50.0     | 0.1       | 1.0     | m    |
+
+### GND_L1_PERIOD (`FLOAT`) {#GND_L1_PERIOD}
+
+L1 period.
+
+This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.5      | 50.0     | 0.5       | 5.0     | m    |
+
+### GND_MAN_Y_MAX (`FLOAT`) {#GND_MAN_Y_MAX}
+
+Max manual yaw rate.
+
+| Reboot | minValue | maxValue | increment | default | unit  |
+| ------ | -------- | -------- | --------- | ------- | ----- |
+| &nbsp; | 0.0      | 400      |           | 150.0   | deg/s |
+
+### GND_MAX_ANG (`FLOAT`) {#GND_MAX_ANG}
+
+Maximum turn angle for Ackerman steering.
+
+At a control output of 0, the steering wheels are at 0 radians. At a control output of 1, the steering wheels are at GND_MAX_ANG radians.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 3.14159  | 0.01      | 0.7854  | rad  |
+
+### GND_SPEED_D (`FLOAT`) {#GND_SPEED_D}
+
+Speed proportional gain.
+
+This is the derivative gain for the speed closed loop controller
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.00     | 50.0     | 0.005     | 0.001   | %m/s |
+
+### GND_SPEED_I (`FLOAT`) {#GND_SPEED_I}
+
+Speed Integral gain.
+
+This is the integral gain for the speed closed loop controller
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.00     | 50.0     | 0.005     | 3.0     | %m/s |
+
+### GND_SPEED_IMAX (`FLOAT`) {#GND_SPEED_IMAX}
+
+Speed integral maximum value.
+
+This is the maxim value the integral can reach to prevent wind-up.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.005    | 50.0     | 0.005     | 1.0     | %m/s |
+
+### GND_SPEED_MAX (`FLOAT`) {#GND_SPEED_MAX}
+
+Maximum ground speed.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 40       | 0.5       | 10.0    | m/s  |
+
+### GND_SPEED_P (`FLOAT`) {#GND_SPEED_P}
+
+Speed proportional gain.
+
+This is the proportional gain for the speed closed loop controller
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.005    | 50.0     | 0.005     | 2.0     | %m/s |
+
+### GND_SPEED_THR_SC (`FLOAT`) {#GND_SPEED_THR_SC}
+
+Speed to throttle scaler.
+
+This is a gain to map the speed control output to the throttle linearly.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.005    | 50.0     | 0.005     | 1.0     | %m/s |
+
+### GND_SPEED_TRIM (`FLOAT`) {#GND_SPEED_TRIM}
+
+Trim ground speed.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 40       | 0.5       | 3.0     | m/s  |
+
+### GND_SP_CTRL_MODE (`INT32`) {#GND_SP_CTRL_MODE}
+
+Control mode for speed.
+
+This allows the user to choose between closed loop gps speed or open loop cruise throttle speed
+
+**Values:**
+
+- `0`: open loop control
+- `1`: close the loop with gps speed
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0        | 1        |           | 1       |
+
+### GND_THR_CRUISE (`FLOAT`) {#GND_THR_CRUISE}
+
+Cruise throttle.
+
+This is the throttle setting required to achieve the desired cruise speed. 10% is ok for a traxxas stampede vxl with ESC set to training mode
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 1.0      | 0.01      | 0.1     | norm |
+
+### GND_THR_MAX (`FLOAT`) {#GND_THR_MAX}
+
+Throttle limit max.
+
+This is the maximum throttle % that can be used by the controller. For a Traxxas stampede vxl with the ESC set to training, 30 % is enough
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 1.0      | 0.01      | 0.3     | norm |
+
+### GND_THR_MIN (`FLOAT`) {#GND_THR_MIN}
+
+Throttle limit min.
+
+This is the minimum throttle % that can be used by the controller. Set to 0 for rover
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      | 1.0      | 0.01      | 0.0     | norm |
+
+### GND_WHEEL_BASE (`FLOAT`) {#GND_WHEEL_BASE}
+
+Distance from front axle to rear axle.
+
+A value of 0.31 is typical for 1/10 RC cars.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; | 0.0      |          | 0.01      | 0.31    | m    |
 
 ## Rover Rate Control
 
@@ -29795,8 +27524,7 @@ Assign value <1.0 to decrease stick response for yaw control.
 
 Yaw acceleration limit.
 
-Used to cap how quickly the magnitude of yaw rate setpoints can increase.
-Set to -1 to disable.
+Used to cap how quickly the magnitude of yaw rate setpoints can increase. Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -29806,37 +27534,11 @@ Set to -1 to disable.
 
 Yaw deceleration limit.
 
-Used to cap how quickly the magnitude of yaw rate setpoints can decrease.
-Set to -1 to disable.
+Used to cap how quickly the magnitude of yaw rate setpoints can decrease. Set to -1 to disable.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
 | &nbsp; | -1       | 10000    | 0.01      | -1.     | deg/s^2 |
-
-### RO_YAW_EXPO (`FLOAT`) {#RO_YAW_EXPO}
-
-Yaw rate expo factor.
-
-Exponential factor for tuning the input curve shape.
-0 Purely linear input curve
-1 Purely cubic input curve
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        |           | 0.      |
-
-### RO_YAW_RATE_CORR (`FLOAT`) {#RO_YAW_RATE_CORR}
-
-Yaw rate correction factor.
-
-Multiplicative correction factor for the feedforward mapping of the yaw rate controller.
-Increase this value (x > 1) if the measured yaw rate is lower than the setpoint, decrease (0 < x < 1) otherwise.
-Note: Tuning this is particularly useful for skid-steered rovers, or rovers with misaligned wheels/steering axes
-that cause a lot of friction when turning.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 10000    | 0.01      | 1.      |
 
 ### RO_YAW_RATE_I (`FLOAT`) {#RO_YAW_RATE_I}
 
@@ -29850,8 +27552,7 @@ Integral gain for closed loop yaw rate controller.
 
 Yaw rate limit.
 
-Used to cap yaw rate setpoints and map controller inputs to yaw rate setpoints
-in Acro, Stabilized and Position mode.
+Used to cap yaw rate setpoints and map controller inputs to yaw rate setpoints in Acro, Stabilized and Position mode.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -29885,27 +27586,13 @@ Percentage of stick input range that will be interpreted as zero around the stic
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 1        | 0.01      | 0.1     |
 
-### RO_YAW_SUPEXPO (`FLOAT`) {#RO_YAW_SUPEXPO}
-
-Yaw rate super expo factor.
-
-"Superexponential" factor for refining the input curve shape tuned using RO_YAW_EXPO.
-0 Pure Expo function
-0.7 reasonable shape enhancement for intuitive stick feel
-0.95 very strong bent input curve only near maxima have effect
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 0.95     |           | 0.      |
-
 ## Rover Velocity Control
 
 ### RO_ACCEL_LIM (`FLOAT`) {#RO_ACCEL_LIM}
 
 Acceleration limit.
 
-Set to -1 to disable.
-For mecanum rovers this limit is used for longitudinal and lateral acceleration.
+Set to -1 to disable. For mecanum rovers this limit is used for longitudinal and lateral acceleration.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -29915,9 +27602,7 @@ For mecanum rovers this limit is used for longitudinal and lateral acceleration.
 
 Deceleration limit.
 
-Set to -1 to disable.
-Note that if it is disabled the rover will not slow down when approaching waypoints in auto modes.
-For mecanum rovers this limit is used for longitudinal and lateral deceleration.
+Set to -1 to disable. Note that if it is disabled the rover will not slow down when approaching waypoints in auto modes. For mecanum rovers this limit is used for longitudinal and lateral deceleration.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -29927,9 +27612,7 @@ For mecanum rovers this limit is used for longitudinal and lateral deceleration.
 
 Jerk limit.
 
-Set to -1 to disable.
-Note that if it is disabled the rover will not slow down when approaching waypoints in auto modes.
-For mecanum rovers this limit is used for longitudinal and lateral jerk.
+Set to -1 to disable. Note that if it is disabled the rover will not slow down when approaching waypoints in auto modes. For mecanum rovers this limit is used for longitudinal and lateral jerk.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -29971,27 +27654,11 @@ Proportional gain for ground speed controller.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 100      | 0.01      | 0.      |
 
-### RO_SPEED_RED (`FLOAT`) {#RO_SPEED_RED}
-
-Tuning parameter for the speed reduction based on the course error.
-
-Reduced_speed = RO_MAX_THR_SPEED _ (1 - normalized_course_error _ RO_SPEED_RED)
-The normalized course error is the angle between the current course and the bearing setpoint
-interpolated from [0, 180] -> [0, 1].
-Higher value -> More speed reduction.
-Note: This is also used to calculate the speed at which the vehicle arrives at a waypoint in auto modes.
-Set to -1 to disable bearing error based speed reduction.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -1       | 100      | 0.01      | -1.     |
-
 ### RO_SPEED_TH (`FLOAT`) {#RO_SPEED_TH}
 
 Speed measurement threshold.
 
-Set to -1 to disable.
-The minimum threshold for the speed measurement not to be interpreted as zero.
+Set to -1 to disable. The minimum threshold for the speed measurement not to be interpreted as zero.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -30011,8 +27678,7 @@ Throttle during runway takeoff.
 
 Enable use of yaw stick for nudging the wheel during runway ground roll.
 
-This is useful when map, GNSS, or yaw errors on ground are misaligned with what the operator intends for takeoff course.
-Particularly useful for skinny runways or if the wheel servo is a bit off trim.
+This is useful when map, GNSS, or yaw errors on ground are misaligned with what the operator intends for takeoff course. Particularly useful for skinny runways or if the wheel servo is a bit off trim.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -30022,9 +27688,7 @@ Particularly useful for skinny runways or if the wheel servo is a bit off trim.
 
 Pitch setpoint during taxi / before takeoff rotation airspeed is reached.
 
-A taildragger with steerable wheel might need to pitch up
-a little to keep its wheel on the ground before airspeed
-to takeoff is reached.
+A taildragger with steerable wheel might need to pitch up a little to keep its wheel on the ground before airspeed to takeoff is reached.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -30042,9 +27706,7 @@ Throttle ramp up time for runway takeoff.
 
 Takeoff rotation airspeed.
 
-The calibrated airspeed threshold during the takeoff ground roll when the plane should start rotating (pitching up).
-Must be less than the takeoff airspeed, will otherwise be capped at the takeoff airpeed (see FW_TKO_AIRSPD).
-If set <= 0.0, defaults to 0.9 \* takeoff airspeed (see FW_TKO_AIRSPD)
+The calibrated airspeed threshold during the takeoff ground roll when the plane should start rotating (pitching up). Must be less than the takeoff airspeed, will otherwise be capped at the takeoff airpeed (see FW_TKO_AIRSPD). If set <= 0.0, defaults to 0.9 \* takeoff airspeed (see FW_TKO_AIRSPD)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -30084,21 +27746,6 @@ Selects the algorithm used for logfile encryption
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 2       |
-
-### SDLOG_BACKEND (`INT32`) {#SDLOG_BACKEND}
-
-Logging Backend (integer bitmask).
-
-If no logging is set the logger will not be started. Set bits true to enable: 0: SD card logging 1: Mavlink logging
-
-**Bitmask:**
-
-- `0`: SD card logging
-- `1`: Mavlink logging
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 3        |           | 3       |
 
 ### SDLOG_BOOT_BAT (`INT32`) {#SDLOG_BOOT_BAT}
 
@@ -30160,10 +27807,11 @@ If enabled, a small additional "mission" log file will be written to the SD card
 
 Logging Mode.
 
-Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. Note: The logging start/end points that can be configured here only apply to SD logging. The mavlink backend is started/stopped independently of these points.
+Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming.
 
 **Values:**
 
+- `-1`: disabled
 - `0`: when armed until disarm (default)
 - `1`: from boot until disarm
 - `2`: from boot until shutdown
@@ -30233,9 +27881,7 @@ Simulator Battery drain interval.
 
 Simulator Battery enabled.
 
-Enable or disable the internal battery simulation. This is useful
-when the battery is simulated externally and interfaced with PX4
-through MAVLink for example.
+Enable or disable the internal battery simulation. This is useful when the battery is simulated externally and interfaced with PX4 through MAVLink for example.
 
 | Reboot | minValue | maxValue | increment | default     | unit |
 | ------ | -------- | -------- | --------- | ----------- | ---- |
@@ -30245,8 +27891,7 @@ through MAVLink for example.
 
 Simulator Battery minimal percentage.
 
-Can be used to alter the battery level during SITL- or HITL-simulation on the fly.
-Particularly useful for testing different low-battery behaviour.
+Can be used to alter the battery level during SITL- or HITL-simulation on the fly. Particularly useful for testing different low-battery behaviour.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31402,8 +29047,7 @@ Setting this parameter changes CAL_MAG0_ROT to "Custom Euler Angle"
 
 Magnetometer 0 rotation relative to airframe.
 
-An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero.
-Set to "Custom Euler Angle" to define the rotation using CAL_MAG0_ROLL, CAL_MAG0_PITCH and CAL_MAG0_YAW.
+An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero. Set to "Custom Euler Angle" to define the rotation using CAL_MAG0_ROLL, CAL_MAG0_PITCH and CAL_MAG0_YAW.
 
 **Values:**
 
@@ -31459,11 +29103,7 @@ Set to "Custom Euler Angle" to define the rotation using CAL_MAG0_ROLL, CAL_MAG0
 
 Magnetometer 0 X Axis throttle compensation.
 
-Coefficient describing linear relationship between
-X component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between X component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31507,11 +29147,7 @@ Setting this parameter changes CAL_MAG0_ROT to "Custom Euler Angle"
 
 Magnetometer 0 Y Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Y component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Y component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31545,11 +29181,7 @@ Magnetometer 0 Y-axis scaling factor.
 
 Magnetometer 0 Z Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Z component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Z component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31631,8 +29263,7 @@ Setting this parameter changes CAL_MAG1_ROT to "Custom Euler Angle"
 
 Magnetometer 1 rotation relative to airframe.
 
-An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero.
-Set to "Custom Euler Angle" to define the rotation using CAL_MAG1_ROLL, CAL_MAG1_PITCH and CAL_MAG1_YAW.
+An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero. Set to "Custom Euler Angle" to define the rotation using CAL_MAG1_ROLL, CAL_MAG1_PITCH and CAL_MAG1_YAW.
 
 **Values:**
 
@@ -31688,11 +29319,7 @@ Set to "Custom Euler Angle" to define the rotation using CAL_MAG1_ROLL, CAL_MAG1
 
 Magnetometer 1 X Axis throttle compensation.
 
-Coefficient describing linear relationship between
-X component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between X component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31736,11 +29363,7 @@ Setting this parameter changes CAL_MAG1_ROT to "Custom Euler Angle"
 
 Magnetometer 1 Y Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Y component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Y component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31774,11 +29397,7 @@ Magnetometer 1 Y-axis scaling factor.
 
 Magnetometer 1 Z Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Z component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Z component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31860,8 +29479,7 @@ Setting this parameter changes CAL_MAG2_ROT to "Custom Euler Angle"
 
 Magnetometer 2 rotation relative to airframe.
 
-An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero.
-Set to "Custom Euler Angle" to define the rotation using CAL_MAG2_ROLL, CAL_MAG2_PITCH and CAL_MAG2_YAW.
+An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero. Set to "Custom Euler Angle" to define the rotation using CAL_MAG2_ROLL, CAL_MAG2_PITCH and CAL_MAG2_YAW.
 
 **Values:**
 
@@ -31917,11 +29535,7 @@ Set to "Custom Euler Angle" to define the rotation using CAL_MAG2_ROLL, CAL_MAG2
 
 Magnetometer 2 X Axis throttle compensation.
 
-Coefficient describing linear relationship between
-X component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between X component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -31965,11 +29579,7 @@ Setting this parameter changes CAL_MAG2_ROT to "Custom Euler Angle"
 
 Magnetometer 2 Y Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Y component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Y component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32003,11 +29613,7 @@ Magnetometer 2 Y-axis scaling factor.
 
 Magnetometer 2 Z Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Z component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Z component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32089,8 +29695,7 @@ Setting this parameter changes CAL_MAG3_ROT to "Custom Euler Angle"
 
 Magnetometer 3 rotation relative to airframe.
 
-An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero.
-Set to "Custom Euler Angle" to define the rotation using CAL_MAG3_ROLL, CAL_MAG3_PITCH and CAL_MAG3_YAW.
+An internal sensor will force a value of -1, so a GCS should only attempt to configure the rotation if the value is greater than or equal to zero. Set to "Custom Euler Angle" to define the rotation using CAL_MAG3_ROLL, CAL_MAG3_PITCH and CAL_MAG3_YAW.
 
 **Values:**
 
@@ -32146,11 +29751,7 @@ Set to "Custom Euler Angle" to define the rotation using CAL_MAG3_ROLL, CAL_MAG3
 
 Magnetometer 3 X Axis throttle compensation.
 
-Coefficient describing linear relationship between
-X component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between X component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32194,11 +29795,7 @@ Setting this parameter changes CAL_MAG3_ROT to "Custom Euler Angle"
 
 Magnetometer 3 Y Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Y component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Y component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32232,11 +29829,7 @@ Magnetometer 3 Y-axis scaling factor.
 
 Magnetometer 3 Z Axis throttle compensation.
 
-Coefficient describing linear relationship between
-Z component of magnetometer in body frame axis
-and either current or throttle depending on value of CAL_MAG_COMP_TYP.
-Unit for throttle-based compensation is [G] and
-for current-based compensation [G/kA]
+Coefficient describing linear relationship between Z component of magnetometer in body frame axis and either current or throttle depending on value of CAL_MAG_COMP_TYP. Unit for throttle-based compensation is [G] and for current-based compensation [G/kA]
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32285,11 +29878,7 @@ Type of magnetometer compensation.
 
 Differential pressure sensor analog scaling.
 
-Pick the appropriate scaling from the datasheet.
-this number defines the (linear) conversion from voltage
-to Pascal (pa). For the MPXV7002DP this is 1000.
-NOTE: If the sensor always registers zero, try switching
-the static and dynamic tubes.
+Pick the appropriate scaling from the datasheet. this number defines the (linear) conversion from voltage to Pascal (pa). For the MPXV7002DP this is 1000. NOTE: If the sensor always registers zero, try switching the static and dynamic tubes.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32309,8 +29898,7 @@ The offset (zero-reading) in Pascal
 
 Reverse differential pressure sensor readings.
 
-Reverse the raw measurements of all differential pressure sensors.
-This can be enabled if the sensors have static and dynamic ports swapped.
+Reverse the raw measurements of all differential pressure sensors. This can be enabled if the sensors have static and dynamic ports swapped.
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -32320,10 +29908,7 @@ This can be enabled if the sensors have static and dynamic ports swapped.
 
 Maximum height above ground when reliant on optical flow.
 
-This parameter defines the maximum distance from ground at which the optical flow sensor operates reliably.
-The height setpoint will be limited to be no greater than this value when the navigation system
-is completely reliant on optical flow data and the height above ground estimate is valid.
-The sensor may be usable above this height, but accuracy will progressively degrade.
+This parameter defines the maximum distance from ground at which the optical flow sensor operates reliably. The height setpoint will be limited to be no greater than this value when the navigation system is completely reliant on optical flow data and the height above ground estimate is valid. The sensor may be usable above this height, but accuracy will progressively degrade.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32333,9 +29918,7 @@ The sensor may be usable above this height, but accuracy will progressively degr
 
 Magnitude of maximum angular flow rate reliably measurable by the optical flow sensor.
 
-Optical flow data will not fused by the estimators if the magnitude of the flow rate exceeds this value and
-control loops will be instructed to limit ground speed such that the flow rate produced by movement over ground
-is less than 50% of this value.
+Optical flow data will not fused by the estimators if the magnitude of the flow rate exceeds this value and control loops will be instructed to limit ground speed such that the flow rate produced by movement over ground is less than 50% of this value.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -32345,8 +29928,7 @@ is less than 50% of this value.
 
 Minimum height above ground when reliant on optical flow.
 
-This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably.
-The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.
+This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably. The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -32412,15 +29994,7 @@ Parameter to enable BatMon module.
 
 Airspeed sensor compensation model for the SDP3x.
 
-Model with Pitot
-CAL_AIR_TUBED_MM: Not used, 1.5 mm tubes assumed.
-CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor.
-Model without Pitot (1.5 mm tubes)
-CAL_AIR_TUBED_MM: Not used, 1.5 mm tubes assumed.
-CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor.
-Tube Pressure Drop
-CAL_AIR_TUBED_MM: Diameter in mm of the pitot and tubes, must have the same diameter.
-CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor and the static + dynamic port length of the pitot.
+Model with Pitot CAL_AIR_TUBED_MM: Not used, 1.5 mm tubes assumed. CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor. Model without Pitot (1.5 mm tubes) CAL_AIR_TUBED_MM: Not used, 1.5 mm tubes assumed. CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor. Tube Pressure Drop CAL_AIR_TUBED_MM: Diameter in mm of the pitot and tubes, must have the same diameter. CAL_AIR_TUBELEN: Length of the tubes connecting the pitot to the sensor and the static + dynamic port length of the pitot.
 
 **Values:**
 
@@ -32460,28 +30034,11 @@ Use SENS_MAG_SIDES instead
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 63      |
 
-### ILABS_MODE (`INT32`) {#ILABS_MODE}
-
-InertialLabs INS sensor mode configuration.
-
-Configures whether the driver outputs only raw sensor output (the default),
-or additionally supplies INS data such as position and velocity estimates.
-
-**Values:**
-
-- `0`: Sensors Only (default)
-- `1`: INS
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0       |
-
 ### IMU_ACCEL_CUTOFF (`FLOAT`) {#IMU_ACCEL_CUTOFF}
 
 Low pass filter cutoff frequency for accel.
 
-The cutoff frequency for the 2nd order butterworth filter on the primary accelerometer.
-This only affects the signal sent to the controllers, not the estimators. 0 disables the filter.
+The cutoff frequency for the 2nd order butterworth filter on the primary accelerometer. This only affects the signal sent to the controllers, not the estimators. 0 disables the filter.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32491,17 +30048,11 @@ This only affects the signal sent to the controllers, not the estimators. 0 disa
 
 Cutoff frequency for angular acceleration (D-Term filter).
 
-The cutoff frequency for the 2nd order butterworth filter used on
-the time derivative of the measured angular velocity, also known as
-the D-term filter in the rate controller. The D-term uses the derivative of
-the rate and thus is the most susceptible to noise. Therefore, using
-a D-term filter allows to increase IMU_GYRO_CUTOFF, which
-leads to reduced control latency and permits to increase the P gains.
-A value of 0 disables the filter.
+The cutoff frequency for the 2nd order butterworth filter used on the time derivative of the measured angular velocity, also known as the D-term filter in the rate controller. The D-term uses the derivative of the rate and thus is the most susceptible to noise. Therefore, using a D-term filter allows to increase IMU_GYRO_CUTOFF, which leads to reduced control latency and permits to increase the P gains. A value of 0 disables the filter.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 1000     | 0.1       | 20.0    | Hz   |
+| &check; | 0        | 1000     | 0.1       | 30.0    | Hz   |
 
 ### IMU_GYRO_CAL_EN (`INT32`) {#IMU_GYRO_CAL_EN}
 
@@ -32515,10 +30066,7 @@ IMU gyro auto calibration enable.
 
 Low pass filter cutoff frequency for gyro.
 
-The cutoff frequency for the 2nd order butterworth filter on the primary gyro.
-This only affects the angular velocity sent to the controllers, not the estimators.
-It applies also to the angular acceleration (D-Term filter), see IMU_DGYRO_CUTOFF.
-A value of 0 disables the filter.
+The cutoff frequency for the 2nd order butterworth filter on the primary gyro. This only affects the angular velocity sent to the controllers, not the estimators. It applies also to the angular acceleration (D-Term filter), see IMU_DGYRO_CUTOFF. A value of 0 disables the filter.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32538,8 +30086,7 @@ Bandwidth per notch filter when using dynamic notch filtering with ESC RPM.
 
 IMU gyro dynamic notch filtering.
 
-Enable bank of dynamically updating notch filters.
-Requires ESC RPM feedback or onboard FFT (IMU_GYRO_FFT_EN).
+Enable bank of dynamically updating notch filters. Requires ESC RPM feedback or onboard FFT (IMU_GYRO_FFT_EN).
 
 **Bitmask:**
 
@@ -32621,9 +30168,7 @@ IMU gyro FFT SNR.
 
 Notch filter bandwidth for gyro.
 
-The frequency width of the stop band for the 2nd order notch filter on the primary gyro.
-See "IMU_GYRO_NF0_FRQ" to activate the filter and to set the notch frequency.
-Applies to both angular velocity and angular acceleration sent to the controllers.
+The frequency width of the stop band for the 2nd order notch filter on the primary gyro. See "IMU_GYRO_NF0_FRQ" to activate the filter and to set the notch frequency. Applies to both angular velocity and angular acceleration sent to the controllers.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32633,12 +30178,7 @@ Applies to both angular velocity and angular acceleration sent to the controller
 
 Notch filter frequency for gyro.
 
-The center frequency for the 2nd order notch filter on the primary gyro.
-This filter can be enabled to avoid feedback amplification of structural resonances at a specific frequency.
-This only affects the signal sent to the controllers, not the estimators.
-Applies to both angular velocity and angular acceleration sent to the controllers.
-See "IMU_GYRO_NF0_BW" to set the bandwidth of the filter.
-A value of 0 disables the filter.
+The center frequency for the 2nd order notch filter on the primary gyro. This filter can be enabled to avoid feedback amplification of structural resonances at a specific frequency. This only affects the signal sent to the controllers, not the estimators. Applies to both angular velocity and angular acceleration sent to the controllers. See "IMU_GYRO_NF0_BW" to set the bandwidth of the filter. A value of 0 disables the filter.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32648,9 +30188,7 @@ A value of 0 disables the filter.
 
 Notch filter 1 bandwidth for gyro.
 
-The frequency width of the stop band for the 2nd order notch filter on the primary gyro.
-See "IMU_GYRO_NF1_FRQ" to activate the filter and to set the notch frequency.
-Applies to both angular velocity and angular acceleration sent to the controllers.
+The frequency width of the stop band for the 2nd order notch filter on the primary gyro. See "IMU_GYRO_NF1_FRQ" to activate the filter and to set the notch frequency. Applies to both angular velocity and angular acceleration sent to the controllers.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32660,12 +30198,7 @@ Applies to both angular velocity and angular acceleration sent to the controller
 
 Notch filter 2 frequency for gyro.
 
-The center frequency for the 2nd order notch filter on the primary gyro.
-This filter can be enabled to avoid feedback amplification of structural resonances at a specific frequency.
-This only affects the signal sent to the controllers, not the estimators.
-Applies to both angular velocity and angular acceleration sent to the controllers.
-See "IMU_GYRO_NF1_BW" to set the bandwidth of the filter.
-A value of 0 disables the filter.
+The center frequency for the 2nd order notch filter on the primary gyro. This filter can be enabled to avoid feedback amplification of structural resonances at a specific frequency. This only affects the signal sent to the controllers, not the estimators. Applies to both angular velocity and angular acceleration sent to the controllers. See "IMU_GYRO_NF1_BW" to set the bandwidth of the filter. A value of 0 disables the filter.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -32675,9 +30208,7 @@ A value of 0 disables the filter.
 
 Gyro control data maximum publication rate (inner loop rate).
 
-The maximum rate the gyro control data (vehicle_angular_velocity) will be
-allowed to publish at. This is the loop rate for the rate controller and outputs.
-Note: sensor data is always read and filtered at the full raw rate (eg commonly 8 kHz) regardless of this setting.
+The maximum rate the gyro control data (vehicle_angular_velocity) will be allowed to publish at. This is the loop rate for the rate controller and outputs. Note: sensor data is always read and filtered at the full raw rate (eg commonly 8 kHz) regardless of this setting.
 
 **Values:**
 
@@ -32696,8 +30227,7 @@ Note: sensor data is always read and filtered at the full raw rate (eg commonly 
 
 IMU integration rate.
 
-The rate at which raw IMU data is integrated to produce delta angles and delta velocities.
-Recommended to set this to a multiple of the estimator update period (currently 10 ms for ekf2).
+The rate at which raw IMU data is integrated to produce delta angles and delta velocities. Recommended to set this to a multiple of the estimator update period (currently 10 ms for ekf2).
 
 **Values:**
 
@@ -32814,426 +30344,6 @@ INA238 Power Monitor Shunt.
 | ------- | ----------- | -------- | ---------- | ------- | ---- |
 | &check; | 0.000000001 | 0.1      | .000000001 | 0.0005  |
 
-### MS_ACCEL_RANGE (`INT32`) {#MS_ACCEL_RANGE}
-
-MicroStrain accelerometer range.
-
--1 = Will not be configured, and will use the device default range.
-Ranges vary by device and map to integer codes. Check the device's [User Manual](https://www.hbkworld.com/en/products/transducers/inertial-sensors#!ref_microstrain.com) for supported ranges and set the corresponding integer.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | -1      |
-
-### MS_ALIGNMENT (`INT32`) {#MS_ALIGNMENT}
-
-MicroStrain heading alignment type.
-
-Select the source of heading alignment.
-
-**Bitmask:**
-
-- `0`: Dual-antenna GNSS
-- `1`: GNSS kinematic (requires motion, e.g. a GNSS velocity)
-- `2`: Magnetometer
-- `3`: External Heading (first valid external heading will be used to initialize the filter)
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 1        | 15       |           | 2       |
-
-### MS_BARO_RATE_HZ (`INT32`) {#MS_BARO_RATE_HZ}
-
-MicroStrain barometer data rate.
-
-Barometer data rate (Hz).
-Valid rates: 0 or any factor of 1000.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 1000     |           | 50      |
-
-### MS_EHEAD_YAW (`FLOAT`) {#MS_EHEAD_YAW}
-
-MicroStrain External Heading Orientation (Yaw).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the z axis.
-Requires MS_EXT_HEAD_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_EMAG_PTCH (`FLOAT`) {#MS_EMAG_PTCH}
-
-MicroStrain External Magnetometer Orientation (Pitch).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the y axis.
-Requires MS_EXT_MAG_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_EMAG_ROLL (`FLOAT`) {#MS_EMAG_ROLL}
-
-MicroStrain External Magnetometer Orientation (Roll).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the x axis.
-Requires MS_EXT_MAG_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_EMAG_UNCERT (`FLOAT`) {#MS_EMAG_UNCERT}
-
-MicroStrain external magnetometer uncertainty.
-
-The 1-sigma uncertainty (in Gauss) for all axes, which will remain constant across all aiding measurements.
-Requires MS_EXT_MAG_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.1     |
-
-### MS_EMAG_YAW (`FLOAT`) {#MS_EMAG_YAW}
-
-MicroStrain External Magnetometer Orientation (Yaw).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the z axis.
-Requires MS_EXT_MAG_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_EXT_HEAD_EN (`INT32`) {#MS_EXT_HEAD_EN}
-
-Enable MicroStrain external heading aiding.
-
-Toggles external heading as an aiding measurement.
-If enabled, the filter will be configured to accept external heading as an aiding meaurement.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_EXT_MAG_EN (`INT32`) {#MS_EXT_MAG_EN}
-
-Enable MicroStrain external magnetometer aiding.
-
-Toggles external magnetometer aiding in the device filter.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_FILT_RATE_HZ (`INT32`) {#MS_FILT_RATE_HZ}
-
-MicroStrain EKF data rate.
-
-The rate at which the INS data is published (Hz).
-Valid rates: 0 or any factor of 1000.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 1000     |           | 250     |
-
-### MS_GNSS_AID_SRC (`INT32`) {#MS_GNSS_AID_SRC}
-
-MicroStrain GNSS aiding source control.
-
-Select the source of gnss aiding (GNSS/INS).
-
-**Values:**
-
-- `1`: All internal receivers
-- `2`: External GNSS messages
-- `3`: GNSS receiver 1 only
-- `4`: GNSS receiver 2 only
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 1       |
-
-### MS_GNSS_OFF1_X (`FLOAT`) {#MS_GNSS_OFF1_X}
-
-MicroStrain GNSS lever arm offset 1 (X).
-
-Lever arm offset (m) in the X direction for the external GNSS receiver.
-In the case of a dual antenna setup, this is antenna 1.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_OFF1_Y (`FLOAT`) {#MS_GNSS_OFF1_Y}
-
-MicroStrain GNSS lever arm offset 1 (Y).
-
-Lever arm offset (m) in the Y direction for the external GNSS receiver.
-In the case of a dual antenna setup, this is antenna 1.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_OFF1_Z (`FLOAT`) {#MS_GNSS_OFF1_Z}
-
-MicroStrain GNSS lever arm offset 1 (Z).
-
-Lever arm offset (m) in the Z direction for the external GNSS receiver.
-In the case of a dual antenna setup, this is antenna 1.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_OFF2_X (`FLOAT`) {#MS_GNSS_OFF2_X}
-
-MicroStrain GNSS lever arm offset 2 (X).
-
-Lever arm offset (m) in the X direction for antenna 2
-This will only be used if the device supports a dual antenna setup.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_OFF2_Y (`FLOAT`) {#MS_GNSS_OFF2_Y}
-
-MicroStrain GNSS lever arm offset 2 (Y).
-
-Lever arm offset (m) in the Y direction for antenna 2.
-This will only be used if the device supports a dual antenna setup.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_OFF2_Z (`FLOAT`) {#MS_GNSS_OFF2_Z}
-
-MicroStrain GNSS lever arm offset 2 (Z).
-
-Lever arm offset (m) in the X direction for antenna 2.
-This will only be used if the device supports a dual antenna setup.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_GNSS_RATE_HZ (`INT32`) {#MS_GNSS_RATE_HZ}
-
-MicroStrain GNSS data rate.
-
-GNSS receiver 1 and 2 data rate (Hz).
-Valid rates: 0, 1 or 5.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 5        |           | 5       |
-
-### MS_GYRO_RANGE (`INT32`) {#MS_GYRO_RANGE}
-
-MicroStrain gyroscope range.
-
--1 = Will not be configured, and will use the device default range.
-Ranges vary by device and map to integer codes. Check the device's [User Manual](https://www.hbkworld.com/en/products/transducers/inertial-sensors#!ref_microstrain.com) for supported ranges and set the corresponding integer.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | -1      |
-
-### MS_IMU_RATE_HZ (`INT32`) {#MS_IMU_RATE_HZ}
-
-MicroStrain IMU data rate.
-
-Accelerometer and Gyroscope data rate (Hz).
-Valid rates: 0 or any factor of 1000.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 1000     |           | 500     |
-
-### MS_INT_HEAD_EN (`INT32`) {#MS_INT_HEAD_EN}
-
-Enable MicroStrain internal heading aiding.
-
-Toggles internal heading as an aiding measurement.
-If dual antennas are supported (CV7-GNSS/INS). The filter will be configured to use dual antenna heading as an aiding measurement.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_INT_MAG_EN (`INT32`) {#MS_INT_MAG_EN}
-
-Enable MicroStrain internal magnetometer.
-
-Toggles internal magnetometer aiding in the device filter.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_MAG_RATE_HZ (`INT32`) {#MS_MAG_RATE_HZ}
-
-MicroStrain magnetometer data rate.
-
-Magnetometer data rate (Hz).
-Valid rates: 0 or any factor of 1000.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 1000     |           | 50      |
-
-### MS_MODE (`INT32`) {#MS_MODE}
-
-MicroStrain device mode.
-
-Sensor mode publishes raw IMU data to be used by EKF2. INS data from the device is published to the external INS topics.
-INS mode publishes the INS data to the vehicle topics to be used for navigation.
-
-**Values:**
-
-- `0`: Sensor Mode
-- `1`: INS Mode
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_OFLW_OFF_X (`FLOAT`) {#MS_OFLW_OFF_X}
-
-MicroStrain optical flow offset (X).
-
-Offset (m) in the X direction if an Optical Flow sensor is connected.
-Requires MS_OPT_FLOW_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_OFLW_OFF_Y (`FLOAT`) {#MS_OFLW_OFF_Y}
-
-MicroStrain optical flow offset (Y).
-
-Offset (m) in the Y direction if an Optical Flow sensor is connected.
-Requires MS_OPT_FLOW_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_OFLW_OFF_Z (`FLOAT`) {#MS_OFLW_OFF_Z}
-
-MicroStrain optical flow offset (Z).
-
-Offset (m) in the Z direction if an Optical Flow sensor is connected.
-Requires MS_OPT_FLOW_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_OFLW_UNCERT (`FLOAT`) {#MS_OFLW_UNCERT}
-
-MicroStrain optical flow uncertainty.
-
-The 1-sigma uncertainty (in m/s) for the X and Y axes, which will remain constant across all aiding measurements.
-The Z axis is not used for aiding.
-Requires MS_OPT_FLOW_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.1     |
-
-### MS_OPT_FLOW_EN (`INT32`) {#MS_OPT_FLOW_EN}
-
-Enable MicroStrain optical flow aiding.
-
-Toggles body frame velocity as an aiding measurement.
-The driver uses the body frame velocity from the optical flow sensor as the aiding measurements.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
-### MS_SENSOR_PTCH (`FLOAT`) {#MS_SENSOR_PTCH}
-
-MicroStrain Sensor to Vehicle Transform (Pitch).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the y axis.
-Requires MS_SVT_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_SENSOR_ROLL (`FLOAT`) {#MS_SENSOR_ROLL}
-
-MicroStrain Sensor to vehicle transform (Roll).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the x axis.
-Requires MS_SVT_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_SENSOR_YAW (`FLOAT`) {#MS_SENSOR_YAW}
-
-MicroStrain Sensor to Vehicle Transform (Yaw).
-
-The orientation of the device (Radians) with respect to the vehicle frame around the z axis.
-Requires MS_SVT_EN to be enabled to be used.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0.0     |
-
-### MS_SVT_EN (`INT32`) {#MS_SVT_EN}
-
-Enables Microstrain sensor to vehicle transform.
-
-If the sensor has a different orientation with respect to the vehicle. This will enable a transform to correct itself.
-The transform is described by MS_SENSOR_ROLL, MS_SENSOR_PITCH, MS_SENSOR_YAW.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
 ### PCF8583_MAGNET (`INT32`) {#PCF8583_MAGNET}
 
 PCF8583 rotorfreq (i2c) pulse count.
@@ -33258,57 +30368,11 @@ Determines how often the sensor is read out.
 
 PCF8583 rotorfreq (i2c) pulse reset value.
 
-Internal device counter is reset to 0 when overrun this value,
-counter is able to store up to 6 digits
-reset of counter takes some time - measurement with reset has worse accuracy.
-0 means reset counter after every measurement.
+Internal device counter is reset to 0 when overrun this value, counter is able to store up to 6 digits reset of counter takes some time - measurement with reset has worse accuracy. 0 means reset counter after every measurement.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; |          |          |           | 500000  |
-
-### SBG_BAUDRATE (`INT32`) {#SBG_BAUDRATE}
-
-sbgECom driver baudrate.
-
-Baudrate used by default for serial communication between PX4
-and SBG Systems INS through sbgECom driver.
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 9600     | 921600   |           | 921600  |
-
-### SBG_CONFIGURE_EN (`INT32`) {#SBG_CONFIGURE_EN}
-
-sbgECom driver INS configuration enable.
-
-Enable SBG Systems INS configuration through sbgECom driver
-on start.
-
-| Reboot | minValue | maxValue | increment | default      | unit |
-| ------ | -------- | -------- | --------- | ------------ | ---- |
-| &nbsp; |          |          |           | Disabled (0) |
-
-### SBG_MODE (`INT32`) {#SBG_MODE}
-
-sbgECom driver mode.
-
-Modes available for sbgECom driver.
-In Sensors Only mode, use external IMU and magnetometer.
-In GNSS mode, use external GNSS in addition to sensors only mode.
-In INS mode, use external Kalman Filter in addition to GNSS mode.
-In INS mode, requires EKF2_EN 0. Keeping both enabled
-can lead to an unexpected behavior and vehicle instability.
-
-**Values:**
-
-- `0`: Sensors Only
-- `1`: GNSS
-- `2`: INS (default)
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 2       |
 
 ### SENS_AFBR_HYSTER (`INT32`) {#SENS_AFBR_HYSTER}
 
@@ -33361,38 +30425,11 @@ This parameter defines measurement rate of the AFBR Rangefinder in short range m
 
 AFBR Rangefinder Short/Long Range Threshold.
 
-This parameter defines the threshold for switching between short and long range mode.
-The mode will switch from short to long range when the distance is greater than the threshold plus the hysteresis.
-The mode will switch from long to short range when the distance is less than the threshold minus the hysteresis.
+This parameter defines the threshold for switching between short and long range mode. The mode will switch from short to long range when the distance is greater than the threshold plus the hysteresis. The mode will switch from long to short range when the distance is less than the threshold minus the hysteresis.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 1        | 50       |           | 4       | m    |
-
-### SENS_BAHRS_CFG (`INT32`) {#SENS_BAHRS_CFG}
-
-Serial Configuration for EULER-NAV BAHRS.
-
-Configure on which serial port to run EULER-NAV BAHRS.
-
-**Values:**
-
-- `0`: Disabled
-- `6`: UART 6
-- `101`: TELEM 1
-- `102`: TELEM 2
-- `103`: TELEM 3
-- `104`: TELEM/SERIAL 4
-- `201`: GPS 1
-- `202`: GPS 2
-- `203`: GPS 3
-- `300`: Radio Controller
-- `301`: Wifi Port
-- `401`: EXT2
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
 
 ### SENS_BARO_QNH (`FLOAT`) {#SENS_BARO_QNH}
 
@@ -33406,8 +30443,7 @@ QNH for barometer.
 
 Baro max rate.
 
-Barometric air data maximum publication rate. This is an upper bound,
-actual barometric data rate is still dependent on the sensor.
+Barometric air data maximum publication rate. This is an upper bound, actual barometric data rate is still dependent on the sensor.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -33419,9 +30455,9 @@ Barometer auto calibration.
 
 Automatically calibrate barometer based on the GNSS height
 
-| Reboot | minValue | maxValue | increment | default     | unit |
-| ------ | -------- | -------- | --------- | ----------- | ---- |
-| &nbsp; |          |          |           | Enabled (1) |
+| Reboot | minValue | maxValue | increment | default      | unit |
+| ------ | -------- | -------- | --------- | ------------ | ---- |
+| &nbsp; |          |          |           | Disabled (0) |
 
 ### SENS_BOARD_ROT (`INT32`) {#SENS_BOARD_ROT}
 
@@ -33479,38 +30515,33 @@ This parameter defines the rotation of the FMU board relative to the platform.
 
 ### SENS_BOARD_X_OFF (`FLOAT`) {#SENS_BOARD_X_OFF}
 
-Board rotation X (roll) offset.
+Board rotation X (Roll) offset.
 
-Rotation from flight controller board to vehicle body frame.
-This parameter gets set during the "level horizon" calibration or can be
-set manually.
+This parameter defines a rotational offset in degrees around the X (Roll) axis It allows the user to fine tune the board offset in the event of misalignment.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -45.0    | 45.0     |           | 0.0     | deg  |
+| &nbsp; |          |          |           | 0.0     | deg  |
 
 ### SENS_BOARD_Y_OFF (`FLOAT`) {#SENS_BOARD_Y_OFF}
 
-Board rotation Y (pitch) offset.
+Board rotation Y (Pitch) offset.
 
-Rotation from flight controller board to vehicle body frame.
-This parameter gets set during the "level horizon" calibration or can be
-set manually.
+This parameter defines a rotational offset in degrees around the Y (Pitch) axis. It allows the user to fine tune the board offset in the event of misalignment.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -45.0    | 45.0     |           | 0.0     | deg  |
+| &nbsp; |          |          |           | 0.0     | deg  |
 
 ### SENS_BOARD_Z_OFF (`FLOAT`) {#SENS_BOARD_Z_OFF}
 
-Board rotation Z (yaw) offset.
+Board rotation Z (YAW) offset.
 
-Rotation from flight controller board to vehicle body frame.
-Has to be set manually (not set by any calibration).
+This parameter defines a rotational offset in degrees around the Z (Yaw) axis. It allows the user to fine tune the board offset in the event of misalignment.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -45.0    | 45.0     |           | 0.0     | deg  |
+| &nbsp; |          |          |           | 0.0     | deg  |
 
 ### SENS_CM8JL65_CFG (`INT32`) {#SENS_CM8JL65_CFG}
 
@@ -33751,14 +30782,6 @@ Maxbotix Sonar (mb12xx).
 | ------- | -------- | -------- | --------- | ------------ | ---- |
 | &check; |          |          |           | Disabled (0) |
 
-### SENS_EN_MCP9808 (`INT32`) {#SENS_EN_MCP9808}
-
-Enable MCP9808 temperature sensor (external I2C).
-
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
-
 ### SENS_EN_MPDT (`INT32`) {#SENS_EN_MPDT}
 
 Enable Mappydot rangefinder (i2c).
@@ -33908,7 +30931,7 @@ Lightware SF1xx/SF20/LW20 laser rangefinder (i2c).
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | 0        | 7        |           | 0       |
+| &check; | 0        | 6        |           | 0       |
 
 ### SENS_EN_SF45_CFG (`INT32`) {#SENS_EN_SF45_CFG}
 
@@ -34036,8 +31059,7 @@ Probe for optional external I2C devices.
 
 Optical flow max rate.
 
-Optical flow data maximum publication rate. This is an upper bound,
-actual optical flow data rate is still dependent on the sensor.
+Optical flow data maximum publication rate. This is an upper bound, actual optical flow data rate is still dependent on the sensor.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -34047,8 +31069,7 @@ actual optical flow data rate is still dependent on the sensor.
 
 Optical flow rotation.
 
-This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame.
-Zero rotation is defined as X on flow board pointing towards front of vehicle.
+This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame. Zero rotation is defined as X on flow board pointing towards front of vehicle.
 
 **Values:**
 
@@ -34102,10 +31123,7 @@ Configure on which serial port to run FT Technologies Digital Wind Sensor (seria
 
 Multi GPS Blending Control Mask.
 
-Set bits in the following positions to set which GPS accuracy metrics will be used to calculate the blending weight. Set to zero to disable and always used first GPS instance.
-0 : Set to true to use speed accuracy
-1 : Set to true to use horizontal position accuracy
-2 : Set to true to use vertical position accuracy
+Set bits in the following positions to set which GPS accuracy metrics will be used to calculate the blending weight. Set to zero to disable and always used first GPS instance. 0 : Set to true to use speed accuracy 1 : Set to true to use horizontal position accuracy 2 : Set to true to use vertical position accuracy
 
 **Bitmask:**
 
@@ -34121,13 +31139,7 @@ Set bits in the following positions to set which GPS accuracy metrics will be us
 
 Multi GPS primary instance.
 
-When no blending is active, this defines the preferred GPS receiver instance.
-The GPS selection logic waits until the primary receiver is available to
-send data to the EKF even if a secondary instance is already available.
-The secondary instance is then only used if the primary one times out.
-To have an equal priority of all the instances, set this parameter to -1 and
-the best receiver will be used.
-This parameter has no effect if blending is active.
+When no blending is active, this defines the preferred GPS receiver instance. The GPS selection logic waits until the primary receiver is available to send data to the EKF even if a secondary instance is already available. The secondary instance is then only used if the primary one times out. To have an equal priority of all the instances, set this parameter to -1 and the best receiver will be used. This parameter has no effect if blending is active.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -34142,31 +31154,6 @@ Sets the longest time constant that will be applied to the calculation of GPS po
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 1.0      | 100.0    |           | 10.0    | s    |
-
-### SENS_ILABS_CFG (`INT32`) {#SENS_ILABS_CFG}
-
-Serial Configuration for InertialLabs.
-
-Configure on which serial port to run InertialLabs.
-
-**Values:**
-
-- `0`: Disabled
-- `6`: UART 6
-- `101`: TELEM 1
-- `102`: TELEM 2
-- `103`: TELEM 3
-- `104`: TELEM/SERIAL 4
-- `201`: GPS 1
-- `202`: GPS 2
-- `203`: GPS 3
-- `300`: Radio Controller
-- `301`: Wifi Port
-- `401`: EXT2
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
 
 ### SENS_IMU_AUTOCAL (`INT32`) {#SENS_IMU_AUTOCAL}
 
@@ -34305,8 +31292,7 @@ Sensors hub mag mode.
 
 Magnetometer max rate.
 
-Magnetometer data maximum publication rate. This is an upper bound,
-actual magnetometer data rate is still dependent on the sensor.
+Magnetometer data maximum publication rate. This is an upper bound, actual magnetometer data rate is still dependent on the sensor.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -34316,16 +31302,7 @@ actual magnetometer data rate is still dependent on the sensor.
 
 Bitfield selecting mag sides for calibration.
 
-If set to two side calibration, only the offsets are estimated, the scale
-calibration is left unchanged. Thus an initial six side calibration is
-recommended.
-Bits:
-ORIENTATION_TAIL_DOWN = 1
-ORIENTATION_NOSE_DOWN = 2
-ORIENTATION_LEFT = 4
-ORIENTATION_RIGHT = 8
-ORIENTATION_UPSIDE_DOWN = 16
-ORIENTATION_RIGHTSIDE_UP = 32
+If set to two side calibration, only the offsets are estimated, the scale calibration is left unchanged. Thus an initial six side calibration is recommended. Bits: ORIENTATION_TAIL_DOWN = 1 ORIENTATION_NOSE_DOWN = 2 ORIENTATION_LEFT = 4 ORIENTATION_RIGHT = 8 ORIENTATION_UPSIDE_DOWN = 16 ORIENTATION_RIGHTSIDE_UP = 32
 
 **Values:**
 
@@ -34841,31 +31818,6 @@ This parameter defines the rotation of the Mappydot sensor relative to the platf
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 0        | 7        |           | 0       |
 
-### SENS_MS_CFG (`INT32`) {#SENS_MS_CFG}
-
-Serial Configuration for MICROSTRAIN.
-
-Configure on which serial port to run MICROSTRAIN.
-
-**Values:**
-
-- `0`: Disabled
-- `6`: UART 6
-- `101`: TELEM 1
-- `102`: TELEM 2
-- `103`: TELEM 3
-- `104`: TELEM/SERIAL 4
-- `201`: GPS 1
-- `202`: GPS 2
-- `203`: GPS 3
-- `300`: Radio Controller
-- `301`: Wifi Port
-- `401`: EXT2
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
-
 ### SENS_OR_ADIS164X (`INT32`) {#SENS_OR_ADIS164X}
 
 Analog Devices ADIS16448 IMU Orientation(external SPI).
@@ -34878,31 +31830,6 @@ Analog Devices ADIS16448 IMU Orientation(external SPI).
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; | 0        | 101      |           | 0       |
-
-### SENS_SBG_CFG (`INT32`) {#SENS_SBG_CFG}
-
-Serial Configuration for sbgECom.
-
-Configure on which serial port to run sbgECom.
-
-**Values:**
-
-- `0`: Disabled
-- `6`: UART 6
-- `101`: TELEM 1
-- `102`: TELEM 2
-- `103`: TELEM 3
-- `104`: TELEM/SERIAL 4
-- `201`: GPS 1
-- `202`: GPS 2
-- `203`: GPS 3
-- `300`: Radio Controller
-- `301`: Wifi Port
-- `401`: EXT2
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
 
 ### SENS_SF0X_CFG (`INT32`) {#SENS_SF0X_CFG}
 
@@ -35160,9 +32087,7 @@ VOXL Power Monitor Shunt, Regulator.
 
 Toggle automatic receiver configuration.
 
-By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes.
-If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration.
-A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.
+By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes. If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration. A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -35172,8 +32097,7 @@ A good way to use this is to enable automatic configuration, let the receiver be
 
 Usage of different constellations.
 
-Choice of which constellations the receiver should use for PVT computation.
-When this is 0, the constellation usage isn't changed.
+Choice of which constellations the receiver should use for PVT computation. When this is 0, the constellation usage isn't changed.
 
 **Bitmask:**
 
@@ -35191,8 +32115,7 @@ When this is 0, the constellation usage isn't changed.
 
 Log GPS communication data.
 
-Log raw communication between the driver and connected receivers.
-For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.
+Log raw communication between the driver and connected receivers. For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.
 
 **Values:**
 
@@ -35209,8 +32132,7 @@ For example, "To receiver" will log all commands and corrections sent by the dri
 
 Setup and expected use of the hardware.
 
-- Default: Use two receivers as completely separate instances.
-- Moving base: Use two receivers in a rover & moving base setup for heading.
+- Default: Use two receivers as completely separate instances. - Moving base: Use two receivers in a rover & moving base setup for heading.
 
 **Values:**
 
@@ -35293,11 +32215,7 @@ The output frequency of the main SBF blocks needed for PVT information.
 
 Pitch offset for dual antenna GPS.
 
-Vertical offsets can be compensated for by adjusting the Pitch offset.
-Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis.
-This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame.
-Since pitch is defined as the right-handed rotation about the vehicle Y axis,
-a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.
+Vertical offsets can be compensated for by adjusting the Pitch offset. Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis. This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame. Since pitch is defined as the right-handed rotation about the vehicle Y axis, a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -35367,8 +32285,7 @@ Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
 
 Logging stream used during automatic configuration.
 
-The stream the autopilot sets up on the receiver to output the logging data.
-Set this to another value if the default stream is already used for another purpose.
+The stream the autopilot sets up on the receiver to output the logging data. Set this to another value if the default stream is already used for another purpose.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -35378,8 +32295,7 @@ Set this to another value if the default stream is already used for another purp
 
 Main stream used during automatic configuration.
 
-The stream the autopilot sets up on the receiver to output the main data.
-Set this to another value if the default stream is already used for another purpose.
+The stream the autopilot sets up on the receiver to output the main data. Set this to another value if the default stream is already used for another purpose.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -35389,12 +32305,7 @@ Set this to another value if the default stream is already used for another purp
 
 Heading/Yaw offset for dual antenna GPS.
 
-Heading offset angle for dual antenna GPS setups that support heading estimation.
-Set this to 0 if the antennas are parallel to the forward-facing direction
-of the vehicle and the rover antenna is in front.
-The offset angle increases clockwise.
-Set this to 90 if the rover antenna is placed on the
-right side of the vehicle and the moving base antenna is on the left side.
+Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover antenna is placed on the right side of the vehicle and the moving base antenna is on the left side.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -35406,8 +32317,7 @@ right side of the vehicle and the moving base antenna is on the left side.
 
 Serial Configuration for CRSF RC Input Driver.
 
-Configure on which serial port to run CRSF RC Input Driver.
-Crossfire RC (CRSF) driver.
+Configure on which serial port to run CRSF RC Input Driver. Crossfire RC (CRSF) driver.
 
 **Values:**
 
@@ -35432,8 +32342,7 @@ Crossfire RC (CRSF) driver.
 
 Serial Configuration for DSM RC Input Driver.
 
-Configure on which serial port to run DSM RC Input Driver.
-DSM RC (Spektrum) driver.
+Configure on which serial port to run DSM RC Input Driver. DSM RC (Spektrum) driver.
 
 **Values:**
 
@@ -35458,8 +32367,7 @@ DSM RC (Spektrum) driver.
 
 Serial Configuration for GHST RC Input Driver.
 
-Configure on which serial port to run GHST RC Input Driver.
-Ghost (GHST) RC driver.
+Configure on which serial port to run GHST RC Input Driver. Ghost (GHST) RC driver.
 
 **Values:**
 
@@ -35484,8 +32392,7 @@ Ghost (GHST) RC driver.
 
 Serial Configuration for RC Input Driver.
 
-Configure on which serial port to run RC Input Driver.
-Setting this to 'Disabled' will use a board-specific default port for RC input.
+Configure on which serial port to run RC Input Driver. Setting this to 'Disabled' will use a board-specific default port for RC input.
 
 **Values:**
 
@@ -35510,8 +32417,7 @@ Setting this to 'Disabled' will use a board-specific default port for RC input.
 
 Serial Configuration for SBUS RC Input Driver.
 
-Configure on which serial port to run SBUS RC Input Driver.
-SBUS RC driver.
+Configure on which serial port to run SBUS RC Input Driver. SBUS RC driver.
 
 **Values:**
 
@@ -35530,14 +32436,13 @@ SBUS RC driver.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; |          |          |           | 0       |
+| &check; |          |          |           | 300     |
 
 ### SER_EXT2_BAUD (`INT32`) {#SER_EXT2_BAUD}
 
 Baudrate for the EXT2 Serial Port.
 
-Configure the Baudrate for the EXT2 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the EXT2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35576,8 +32481,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the GPS 1 Serial Port.
 
-Configure the Baudrate for the GPS 1 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the GPS 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35616,8 +32520,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the GPS 2 Serial Port.
 
-Configure the Baudrate for the GPS 2 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the GPS 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35656,8 +32559,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the GPS 3 Serial Port.
 
-Configure the Baudrate for the GPS 3 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the GPS 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35720,8 +32622,7 @@ Baudrate for the Serial Port connected to the MXS Transponder
 
 Baudrate for the Radio Controller Serial Port.
 
-Configure the Baudrate for the Radio Controller Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the Radio Controller Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35760,8 +32661,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the TELEM 1 Serial Port.
 
-Configure the Baudrate for the TELEM 1 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the TELEM 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35800,8 +32700,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the TELEM 2 Serial Port.
 
-Configure the Baudrate for the TELEM 2 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the TELEM 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35840,8 +32739,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the TELEM 3 Serial Port.
 
-Configure the Baudrate for the TELEM 3 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the TELEM 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35880,8 +32778,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the TELEM/SERIAL 4 Serial Port.
 
-Configure the Baudrate for the TELEM/SERIAL 4 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the TELEM/SERIAL 4 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35920,8 +32817,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the UART 6 Serial Port.
 
-Configure the Baudrate for the UART 6 Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the UART 6 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35960,8 +32856,7 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 Baudrate for the Wifi Port Serial Port.
 
-Configure the Baudrate for the Wifi Port Serial Port.
-Note: certain drivers such as the GPS can determine the Baudrate automatically.
+Configure the Baudrate for the Wifi Port Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.
 
 **Values:**
 
@@ -35996,86 +32891,6 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; |          |          |           | 1       |
 
-## Simulation
-
-### SIM_GZ_EN_ASPD (`INT32`) {#SIM_GZ_EN_ASPD}
-
-Enable airspeed sensor in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### SIM_GZ_EN_BARO (`INT32`) {#SIM_GZ_EN_BARO}
-
-Enable barometer/air pressure sensor in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### SIM_GZ_EN_FLOW (`INT32`) {#SIM_GZ_EN_FLOW}
-
-Enable optical flow sensor in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### SIM_GZ_EN_GPS (`INT32`) {#SIM_GZ_EN_GPS}
-
-Enable GPS/NavSat sensor in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### SIM_GZ_EN_LIDAR (`INT32`) {#SIM_GZ_EN_LIDAR}
-
-Enable laser/lidar sensors in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
-### SIM_GZ_EN_ODOM (`INT32`) {#SIM_GZ_EN_ODOM}
-
-Enable odometry in Gazebo bridge.
-
-**Values:**
-
-- `0`: Disabled
-- `1`: Enabled
-
-| Reboot  | minValue | maxValue | increment | default     | unit |
-| ------- | -------- | -------- | --------- | ----------- | ---- |
-| &check; |          |          |           | Enabled (1) |
-
 ## Simulation In Hardware
 
 ### SIH_DISTSNSR_MAX (`FLOAT`) {#SIH_DISTSNSR_MAX}
@@ -36108,8 +32923,7 @@ Absolute value superior to 10000 will disable distance sensor
 
 Vehicle inertia about X axis.
 
-The inertia is a 3 by 3 symmetric matrix.
-It represents the difficulty of the vehicle to modify its angular rate.
+The inertia is a 3 by 3 symmetric matrix. It represents the difficulty of the vehicle to modify its angular rate.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36119,8 +32933,7 @@ It represents the difficulty of the vehicle to modify its angular rate.
 
 Vehicle cross term inertia xy.
 
-The inertia is a 3 by 3 symmetric matrix.
-This value can be set to 0 for a quad symmetric about its center of mass.
+The inertia is a 3 by 3 symmetric matrix. This value can be set to 0 for a quad symmetric about its center of mass.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36130,8 +32943,7 @@ This value can be set to 0 for a quad symmetric about its center of mass.
 
 Vehicle cross term inertia xz.
 
-The inertia is a 3 by 3 symmetric matrix.
-This value can be set to 0 for a quad symmetric about its center of mass.
+The inertia is a 3 by 3 symmetric matrix. This value can be set to 0 for a quad symmetric about its center of mass.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36141,8 +32953,7 @@ This value can be set to 0 for a quad symmetric about its center of mass.
 
 Vehicle inertia about Y axis.
 
-The inertia is a 3 by 3 symmetric matrix.
-It represents the difficulty of the vehicle to modify its angular rate.
+The inertia is a 3 by 3 symmetric matrix. It represents the difficulty of the vehicle to modify its angular rate.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36152,8 +32963,7 @@ It represents the difficulty of the vehicle to modify its angular rate.
 
 Vehicle cross term inertia yz.
 
-The inertia is a 3 by 3 symmetric matrix.
-This value can be set to 0 for a quad symmetric about its center of mass.
+The inertia is a 3 by 3 symmetric matrix. This value can be set to 0 for a quad symmetric about its center of mass.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36163,8 +32973,7 @@ This value can be set to 0 for a quad symmetric about its center of mass.
 
 Vehicle inertia about Z axis.
 
-The inertia is a 3 by 3 symmetric matrix.
-It represents the difficulty of the vehicle to modify its angular rate.
+The inertia is a 3 by 3 symmetric matrix. It represents the difficulty of the vehicle to modify its angular rate.
 
 | Reboot | minValue | maxValue | increment | default | unit   |
 | ------ | -------- | -------- | --------- | ------- | ------ |
@@ -36174,10 +32983,7 @@ It represents the difficulty of the vehicle to modify its angular rate.
 
 First order drag coefficient.
 
-Physical coefficient representing the friction with air particules.
-The greater this value, the slower the quad will move.
-Drag force function of velocity: D=-KDV*V.
-The maximum freefall velocity can be computed as V=10*MASS/KDV [m/s]
+Physical coefficient representing the friction with air particules. The greater this value, the slower the quad will move. Drag force function of velocity: D=-KDV*V. The maximum freefall velocity can be computed as V=10*MASS/KDV [m/s]
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -36187,10 +32993,7 @@ The maximum freefall velocity can be computed as V=10*MASS/KDV [m/s]
 
 First order angular damper coefficient.
 
-Physical coefficient representing the friction with air particules during rotations.
-The greater this value, the slower the quad will rotate.
-Aerodynamic moment function of body rate: Ma=-KDW\*W_B.
-This value can be set to 0 if unknown.
+Physical coefficient representing the friction with air particules during rotations. The greater this value, the slower the quad will rotate. Aerodynamic moment function of body rate: Ma=-KDW\*W_B. This value can be set to 0 if unknown.
 
 | Reboot | minValue | maxValue | increment | default | unit       |
 | ------ | -------- | -------- | --------- | ------- | ---------- |
@@ -36200,11 +33003,7 @@ This value can be set to 0 if unknown.
 
 Initial AMSL ground altitude.
 
-This value represents the Above Mean Sea Level (AMSL) altitude where the simulation begins.
-If using FlightGear as a visual animation,
-this value can be tweaked such that the vehicle lies on the ground at takeoff.
-LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others
-to represent a physical ground location on Earth.
+This value represents the Above Mean Sea Level (AMSL) altitude where the simulation begins. If using FlightGear as a visual animation, this value can be tweaked such that the vehicle lies on the ground at takeoff. LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others to represent a physical ground location on Earth.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -36214,9 +33013,7 @@ to represent a physical ground location on Earth.
 
 Initial geodetic latitude.
 
-This value represents the North-South location on Earth where the simulation begins.
-LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others
-to represent a physical ground location on Earth.
+This value represents the North-South location on Earth where the simulation begins. LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others to represent a physical ground location on Earth.
 
 | Reboot | minValue | maxValue | increment | default   | unit |
 | ------ | -------- | -------- | --------- | --------- | ---- |
@@ -36226,9 +33023,7 @@ to represent a physical ground location on Earth.
 
 Initial geodetic longitude.
 
-This value represents the East-West location on Earth where the simulation begins.
-LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others
-to represent a physical ground location on Earth.
+This value represents the East-West location on Earth where the simulation begins. LAT0, LON0, H0, MU_X, MU_Y, and MU_Z should ideally be consistent among each others to represent a physical ground location on Earth.
 
 | Reboot | minValue | maxValue | increment | default  | unit |
 | ------ | -------- | -------- | --------- | -------- | ---- |
@@ -36238,9 +33033,7 @@ to represent a physical ground location on Earth.
 
 Pitch arm length.
 
-This is the arm length generating the pitching moment
-This value can be measured with a ruler.
-This corresponds to half the distance between the front and rear motors.
+This is the arm length generating the pitching moment This value can be measured with a ruler. This corresponds to half the distance between the front and rear motors.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -36250,9 +33043,7 @@ This corresponds to half the distance between the front and rear motors.
 
 Roll arm length.
 
-This is the arm length generating the rolling moment
-This value can be measured with a ruler.
-This corresponds to half the distance between the left and right motors.
+This is the arm length generating the rolling moment This value can be measured with a ruler. This corresponds to half the distance between the left and right motors.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -36272,9 +33063,7 @@ This value can be measured by weighting the quad on a scale.
 
 Max propeller torque.
 
-This is the maximum torque delivered by one propeller
-when the motor is running at full speed.
-This value is usually about few percent of the maximum thrust force.
+This is the maximum torque delivered by one propeller when the motor is running at full speed. This value is usually about few percent of the maximum thrust force.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -36284,9 +33073,7 @@ This value is usually about few percent of the maximum thrust force.
 
 Max propeller thrust force.
 
-This is the maximum force delivered by one propeller
-when the motor is running at full speed.
-This value is usually about 5 times the mass of the quadrotor.
+This is the maximum force delivered by one propeller when the motor is running at full speed. This value is usually about 5 times the mass of the quadrotor.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -36313,7 +33100,6 @@ Vehicle type.
 - `2`: Tailsitter
 - `3`: Standard VTOL
 - `4`: Hexacopter
-- `5`: Rover Ackermann
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -36325,8 +33111,7 @@ Vehicle type.
 
 AGP failure mode.
 
-Stuck: freeze the measurement to the current location
-Drift: add a linearly growing bias to the sensor data
+Stuck: freeze the measurement to the current location Drift: add a linearly growing bias to the sensor data
 
 **Bitmask:**
 
@@ -36385,614 +33170,6 @@ simulated magnetometer Z offset.
 | ------ | -------- | -------- | --------- | ------- | ----- |
 | &nbsp; |          |          |           | 0.0     | gauss |
 
-## Spacecraft Attitude Control
-
-### SC_PITCHRATE_MAX (`FLOAT`) {#SC_PITCHRATE_MAX}
-
-Max pitch rate.
-
-Limit for pitch rate in manual and auto modes (except acro).
-Has effect for large rotations in autonomous mode, to avoid large control
-output and mixer saturation.
-This is not only limited by the vehicle's properties, but also by the maximum
-measurement rate of the gyro.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 220.0   | deg/s |
-
-### SC_PITCH_P (`FLOAT`) {#SC_PITCH_P}
-
-Pitch P gain.
-
-Pitch proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 12       | 0.1       | 6.5     |
-
-### SC_ROLLRATE_MAX (`FLOAT`) {#SC_ROLLRATE_MAX}
-
-Max roll rate.
-
-Limit for roll rate in manual and auto modes (except acro).
-Has effect for large rotations in autonomous mode, to avoid large control
-output and mixer saturation.
-This is not only limited by the vehicle's properties, but also by the maximum
-measurement rate of the gyro.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 220.0   | deg/s |
-
-### SC_ROLL_P (`FLOAT`) {#SC_ROLL_P}
-
-Roll P gain.
-
-Roll proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 12       | 0.1       | 6.5     |
-
-### SC_YAWRATE_MAX (`FLOAT`) {#SC_YAWRATE_MAX}
-
-Max yaw rate.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 200.0   | deg/s |
-
-### SC_YAW_P (`FLOAT`) {#SC_YAW_P}
-
-Yaw P gain.
-
-Yaw proportional gain, i.e. desired angular speed in rad/s for error 1 rad.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 5        | 0.1       | 2.8     |
-
-### SC_YAW_WEIGHT (`FLOAT`) {#SC_YAW_WEIGHT}
-
-Yaw weight.
-
-A fraction [0,1] deprioritizing yaw compared to roll and pitch in non-linear attitude control.
-Deprioritizing yaw is necessary because multicopters have much less control authority
-in yaw compared to the other axes and it makes sense because yaw is not critical for
-stable hovering or 3D navigation.
-For yaw control tuning use SC_YAW_P. This ratio has no impact on the yaw gain.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 1.0      | 0.1       | 0.4     |
-
-## Spacecraft Position Control
-
-### SC_MAN_TILT_TAU (`FLOAT`) {#SC_MAN_TILT_TAU}
-
-Manual tilt input filter time constant.
-
-Setting this parameter to 0 disables the filter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 2.0      |           | 0.0     | s    |
-
-### SC_MAN_Y_SCALE (`FLOAT`) {#SC_MAN_Y_SCALE}
-
-Max manual yaw rate for Stabilized, Altitude, Position mode.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0        | 400      | 10        | 150.    | deg/s |
-
-### SPC_ACC (`FLOAT`) {#SPC_ACC}
-
-Acceleration for autonomous and for manual modes.
-
-When piloting manually, this parameter is only used in MPC_POS_MODE 4.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 2        | 15       | 1         | 3.      | m/s^2 |
-
-### SPC_ACC_MAX (`FLOAT`) {#SPC_ACC_MAX}
-
-Maximum accelaration in autonomous modes.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 2        | 15       | 1         | 5.      | m/s^2 |
-
-### SPC_JERK_AUTO (`FLOAT`) {#SPC_JERK_AUTO}
-
-Jerk limit in autonomous modes.
-
-Limit the maximum jerk of the vehicle (how fast the acceleration can change).
-A lower value leads to smoother vehicle motions but also limited agility.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 1        | 80       | 1         | 4.      | m/s^3 |
-
-### SPC_JERK_MAX (`FLOAT`) {#SPC_JERK_MAX}
-
-Maximum jerk in Position/Altitude mode.
-
-Limit the maximum jerk of the vehicle (how fast the acceleration can change).
-A lower value leads to smoother motions but limits agility
-(how fast it can change directions or break).
-Setting this to the maximum value essentially disables the limit.
-Only used with smooth MPC_POS_MODE 3 and 4.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.5      | 500      | 1         | 8.      | m/s^3 |
-
-### SPC_MAN_Y_MAX (`FLOAT`) {#SPC_MAN_Y_MAX}
-
-Max manual yaw rate for Stabilized, Altitude, Position mode.
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0        | 400      | 10        | 150.    | deg/s |
-
-### SPC_MAN_Y_TAU (`FLOAT`) {#SPC_MAN_Y_TAU}
-
-Manual yaw rate input filter time constant.
-
-Not used in Stabilized mode
-Setting this parameter to 0 disables the filter
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 5        | 0.01      | 0.08    | s    |
-
-### SPC_POS_I (`FLOAT`) {#SPC_POS_I}
-
-Integral gain for position error.
-
-Defined as corrective velocity in m/s per m velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 15       | 0.1       | 0.      |
-
-### SPC_POS_I_LIM (`FLOAT`) {#SPC_POS_I_LIM}
-
-Integral limit for position error.
-
-Defined as corrective velocity in m/s per m velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 5        | 0.01      | 1.      |
-
-### SPC_POS_P (`FLOAT`) {#SPC_POS_P}
-
-Proportional gain for position error.
-
-Defined as corrective velocity in m/s per m position error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 2        | 0.1       | 0.2     |
-
-### SPC_THR_MAX (`FLOAT`) {#SPC_THR_MAX}
-
-Maximum collective thrust.
-
-Limit allowed thrust
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        | 0.05      | 1.      | norm |
-
-### SPC_VELD_LP (`FLOAT`) {#SPC_VELD_LP}
-
-Numerical velocity derivative low pass cutoff frequency.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 10       | 0.5       | 5.0     | Hz   |
-
-### SPC_VEL_ALL (`FLOAT`) {#SPC_VEL_ALL}
-
-Overall Velocity Limit.
-
-If set to a value greater than zero, other parameters are automatically set (such as
-MPC_VEL_MAX or MPC_VEL_MANUAL).
-If set to a negative value, the existing individual parameters are used.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -20      | 20       | 1         | -10.    |
-
-### SPC_VEL_CRUISE (`FLOAT`) {#SPC_VEL_CRUISE}
-
-Cruising elocity setpoint in autonomous modes.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 3        | 20       | 1         | 10.     | m/s  |
-
-### SPC_VEL_D (`FLOAT`) {#SPC_VEL_D}
-
-Derivative gain for velocity error.
-
-Defined as corrective acceleration in m/s^2 per m/s velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 15       | 0.1       | 0.0     |
-
-### SPC_VEL_I (`FLOAT`) {#SPC_VEL_I}
-
-Integral gain for velocity error.
-
-Defined as corrective acceleration in m/s^2 per m/s velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 15       | 0.1       | 0.      |
-
-### SPC_VEL_I_LIM (`FLOAT`) {#SPC_VEL_I_LIM}
-
-Integral limit for velocity error.
-
-Defined as corrective acceleration in m/s^2 per m/s velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 5        | 0.1       | 1.      |
-
-### SPC_VEL_MANUAL (`FLOAT`) {#SPC_VEL_MANUAL}
-
-Maximum velocity setpoint in Position mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 3        | 20       | 1         | 10.     | m/s  |
-
-### SPC_VEL_MAX (`FLOAT`) {#SPC_VEL_MAX}
-
-Maximum velocity.
-
-Absolute maximum for all velocity controlled modes.
-Any higher value is truncated.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 20       | 1         | 12.     | m/s  |
-
-### SPC_VEL_P (`FLOAT`) {#SPC_VEL_P}
-
-Proportional gain for velocity error.
-
-Defined as corrective acceleration in m/s^2 per m/s velocity error
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 15       | 0.1       | 6.55    |
-
-## Spacecraft Rate Control
-
-### SC_ACRO_EXPO (`FLOAT`) {#SC_ACRO_EXPO}
-
-Acro mode Expo factor for Roll and Pitch.
-
-Exponential factor for tuning the input curve shape.
-0 Purely linear input curve
-1 Purely cubic input curve
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        |           | 0.69    |
-
-### SC_ACRO_EXPO_Y (`FLOAT`) {#SC_ACRO_EXPO_Y}
-
-Acro mode Expo factor for Yaw.
-
-Exponential factor for tuning the input curve shape.
-0 Purely linear input curve
-1 Purely cubic input curve
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        |           | 0.69    |
-
-### SC_ACRO_P_MAX (`FLOAT`) {#SC_ACRO_P_MAX}
-
-Max acro pitch rate.
-
-default: 2 turns per second
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 720.0   | deg/s |
-
-### SC_ACRO_R_MAX (`FLOAT`) {#SC_ACRO_R_MAX}
-
-Max acro roll rate.
-
-default: 2 turns per second
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 720.0   | deg/s |
-
-### SC_ACRO_SUPEXPO (`FLOAT`) {#SC_ACRO_SUPEXPO}
-
-Acro mode SuperExpo factor for Roll and Pitch.
-
-SuperExpo factor for refining the input curve shape tuned using SC_ACRO_EXPO.
-0 Pure Expo function
-0.7 reasonable shape enhancement for intuitive stick feel
-0.95 very strong bent input curve only near maxima have effect
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 0.95     |           | 0.7     |
-
-### SC_ACRO_SUPEXPOY (`FLOAT`) {#SC_ACRO_SUPEXPOY}
-
-Acro mode SuperExpo factor for Yaw.
-
-SuperExpo factor for refining the input curve shape tuned using SC_ACRO_EXPO_Y.
-0 Pure Expo function
-0.7 reasonable shape enhancement for intuitive stick feel
-0.95 very strong bent input curve only near maxima have effect
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 0.95     |           | 0.7     |
-
-### SC_ACRO_Y_MAX (`FLOAT`) {#SC_ACRO_Y_MAX}
-
-Max acro yaw rate.
-
-default 1.5 turns per second
-
-| Reboot | minValue | maxValue | increment | default | unit  |
-| ------ | -------- | -------- | --------- | ------- | ----- |
-| &nbsp; | 0.0      | 1800.0   | 5         | 540.0   | deg/s |
-
-### SC_BAT_SCALE_EN (`INT32`) {#SC_BAT_SCALE_EN}
-
-Battery power level scaler.
-
-This compensates for voltage drop of the battery over time by attempting to
-normalize performance across the operating range of the battery. The copter
-should constantly behave as if it was fully charged with reduced max acceleration
-at lower battery percentages. i.e. if hover is at 0.5 throttle at 100% battery,
-it will still be 0.5 at 60% battery.
-
-| Reboot | minValue | maxValue | increment | default      | unit |
-| ------ | -------- | -------- | --------- | ------------ | ---- |
-| &nbsp; |          |          |           | Disabled (0) |
-
-### SC_MAN_F_MAX (`FLOAT`) {#SC_MAN_F_MAX}
-
-Manual mode maximum force.
-
--
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1.0      |           | 1.0     |
-
-### SC_MAN_T_MAX (`FLOAT`) {#SC_MAN_T_MAX}
-
-Manual mode maximum torque.
-
--
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1.0      |           | 1.0     |
-
-### SC_PITCHRATE_D (`FLOAT`) {#SC_PITCHRATE_D}
-
-Pitch rate D gain.
-
-Pitch rate differential gain. Small values help reduce fast oscillations. If value is too big oscillations will appear again.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.0005    | 0.003   |
-
-### SC_PITCHRATE_FF (`FLOAT`) {#SC_PITCHRATE_FF}
-
-Pitch rate feedforward.
-
-Improves tracking performance.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.0     |
-
-### SC_PITCHRATE_I (`FLOAT`) {#SC_PITCHRATE_I}
-
-Pitch rate I gain.
-
-Pitch rate integral gain. Can be set to compensate static thrust difference or gravity center offset.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.2     |
-
-### SC_PITCHRATE_K (`FLOAT`) {#SC_PITCHRATE_K}
-
-Pitch rate controller gain.
-
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = SC_PITCHRATE_K _ (SC_PITCHRATE_P _ error
-
-- SC_PITCHRATE_I \* error_integral
-- SC_PITCHRATE_D \* error_derivative)
-  Set SC_PITCHRATE_P=1 to implement a PID in the ideal form.
-  Set SC_PITCHRATE_K=1 to implement a PID in the parallel form.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 5.0      | 0.0005    | 1.0     |
-
-### SC_PITCHRATE_P (`FLOAT`) {#SC_PITCHRATE_P}
-
-Pitch rate P gain.
-
-Pitch rate proportional gain, i.e. control output for angular speed error 1 rad/s.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 0.6      | 0.01      | 0.15    |
-
-### SC_PR_INT_LIM (`FLOAT`) {#SC_PR_INT_LIM}
-
-Pitch rate integrator limit.
-
-Can be set to increase the amount of integrator available to counteract disturbances or reduced to improve settling time after large pitch moment trim changes.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.30    |
-
-### SC_ROLLRATE_D (`FLOAT`) {#SC_ROLLRATE_D}
-
-Roll rate D gain.
-
-Roll rate differential gain. Small values help reduce fast oscillations. If value is too big oscillations will appear again.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 0.01     | 0.0005    | 0.003   |
-
-### SC_ROLLRATE_FF (`FLOAT`) {#SC_ROLLRATE_FF}
-
-Roll rate feedforward.
-
-Improves tracking performance.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.0     |
-
-### SC_ROLLRATE_I (`FLOAT`) {#SC_ROLLRATE_I}
-
-Roll rate I gain.
-
-Roll rate integral gain. Can be set to compensate static thrust difference or gravity center offset.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.2     |
-
-### SC_ROLLRATE_K (`FLOAT`) {#SC_ROLLRATE_K}
-
-Roll rate controller gain.
-
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = SC_ROLLRATE_K _ (SC_ROLLRATE_P _ error
-
-- SC_ROLLRATE_I \* error_integral
-- SC_ROLLRATE_D \* error_derivative)
-  Set SC_ROLLRATE_P=1 to implement a PID in the ideal form.
-  Set SC_ROLLRATE_K=1 to implement a PID in the parallel form.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 5.0      | 0.0005    | 1.0     |
-
-### SC_ROLLRATE_P (`FLOAT`) {#SC_ROLLRATE_P}
-
-Roll rate P gain.
-
-Roll rate proportional gain, i.e. control output for angular speed error 1 rad/s.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.01     | 0.5      | 0.01      | 0.15    |
-
-### SC_RR_INT_LIM (`FLOAT`) {#SC_RR_INT_LIM}
-
-Roll rate integrator limit.
-
-Can be set to increase the amount of integrator available to counteract disturbances or reduced to improve settling time after large roll moment trim changes.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.30    |
-
-### SC_YAWRATE_D (`FLOAT`) {#SC_YAWRATE_D}
-
-Yaw rate D gain.
-
-Yaw rate differential gain. Small values help reduce fast oscillations. If value is too big oscillations will appear again.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.0     |
-
-### SC_YAWRATE_FF (`FLOAT`) {#SC_YAWRATE_FF}
-
-Yaw rate feedforward.
-
-Improves tracking performance.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.0     |
-
-### SC_YAWRATE_I (`FLOAT`) {#SC_YAWRATE_I}
-
-Yaw rate I gain.
-
-Yaw rate integral gain. Can be set to compensate static thrust difference or gravity center offset.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.865   |
-
-### SC_YAWRATE_K (`FLOAT`) {#SC_YAWRATE_K}
-
-Yaw rate controller gain.
-
-Global gain of the controller.
-This gain scales the P, I and D terms of the controller:
-output = SC_YAWRATE_K _ (SC_YAWRATE_P _ error
-
-- SC_YAWRATE_I \* error_integral
-- SC_YAWRATE_D \* error_derivative)
-  Set SC_YAWRATE_P=1 to implement a PID in the ideal form.
-  Set SC_YAWRATE_K=1 to implement a PID in the parallel form.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 5.0      | 0.0005    | 1.0     |
-
-### SC_YAWRATE_P (`FLOAT`) {#SC_YAWRATE_P}
-
-Yaw rate P gain.
-
-Yaw rate proportional gain, i.e. control output for angular speed error 1 rad/s.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 10.0     | 0.01      | 10.0    |
-
-### SC_YR_INT_LIM (`FLOAT`) {#SC_YR_INT_LIM}
-
-Yaw rate integrator limit.
-
-Can be set to increase the amount of integrator available to counteract disturbances or reduced to improve settling time after large yaw moment trim changes.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          | 0.01      | 0.2     |
-
 ## System
 
 ### RPM_CAP_ENABLE (`INT32`) {#RPM_CAP_ENABLE}
@@ -37019,9 +33196,7 @@ Number of voltage pulses per one rotor revolution on the capturing pin.
 
 Automatically configure default values.
 
-Set to 1 to reset parameters on next system startup (setting defaults).
-Platform-specific values are used if available.
-RC\* parameters are preserved.
+Set to 1 to reset parameters on next system startup (setting defaults). Platform-specific values are used if available. RC\* parameters are preserved.
 
 **Values:**
 
@@ -37046,16 +33221,7 @@ CHANGING THIS VALUE REQUIRES A RESTART. Defines the auto-start script used to bo
 
 Bootloader update.
 
-If enabled, update the bootloader on the next boot.
-WARNING: do not cut the power during an update process, otherwise you will
-have to recover using some alternative method (e.g. JTAG).
-Instructions:
-
-- Insert an SD card
-- Enable this parameter
-- Reboot the board (plug the power or send a reboot command)
-- Wait until the board comes back up (or at least 2 minutes)
-- If it does not come back, check the file bootlog.txt on the SD card
+If enabled, update the bootloader on the next boot. WARNING: do not cut the power during an update process, otherwise you will have to recover using some alternative method (e.g. JTAG). Instructions: - Insert an SD card - Enable this parameter - Reboot the board (plug the power or send a reboot command) - Wait until the board comes back up (or at least 2 minutes) - If it does not come back, check the file bootlog.txt on the SD card
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -37065,10 +33231,7 @@ Instructions:
 
 Enable auto start of accelerometer thermal calibration at the next power up.
 
-0 : Set to 0 to do nothing
-1 : Set to 1 to start a calibration at next boot
-This parameter is reset to zero when the temperature calibration starts.
-default (0, no calibration)
+0 : Set to 0 to do nothing 1 : Set to 1 to start a calibration at next boot This parameter is reset to zero when the temperature calibration starts. default (0, no calibration)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -37078,10 +33241,7 @@ default (0, no calibration)
 
 Enable auto start of barometer thermal calibration at the next power up.
 
-0 : Set to 0 to do nothing
-1 : Set to 1 to start a calibration at next boot
-This parameter is reset to zero when the temperature calibration starts.
-default (0, no calibration)
+0 : Set to 0 to do nothing 1 : Set to 1 to start a calibration at next boot This parameter is reset to zero when the temperature calibration starts. default (0, no calibration)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -37091,10 +33251,7 @@ default (0, no calibration)
 
 Enable auto start of rate gyro thermal calibration at the next power up.
 
-0 : Set to 0 to do nothing
-1 : Set to 1 to start a calibration at next boot
-This parameter is reset to zero when the temperature calibration starts.
-default (0, no calibration)
+0 : Set to 0 to do nothing 1 : Set to 1 to start a calibration at next boot This parameter is reset to zero when the temperature calibration starts. default (0, no calibration)
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -37104,9 +33261,7 @@ default (0, no calibration)
 
 Required temperature rise during thermal calibration.
 
-A temperature increase greater than this value is required during calibration.
-Calibration will complete for each sensor when the temperature increase above the starting temperature exceeds the value set by SYS_CAL_TDEL.
-If the temperature rise is insufficient, the calibration will continue indefinitely and the board will need to be repowered to exit.
+A temperature increase greater than this value is required during calibration. Calibration will complete for each sensor when the temperature increase above the starting temperature exceeds the value set by SYS_CAL_TDEL. If the temperature rise is insufficient, the calibration will continue indefinitely and the board will need to be repowered to exit.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -37136,9 +33291,7 @@ Temperature calibration for each sensor will ignore data if the temperature is l
 
 Dataman storage backend.
 
-If the board supports persistent storage (i.e., the KConfig variable DATAMAN_PERSISTENT_STORAGE is set),
-the 'Default storage' backend uses a file on persistent storage. If not supported, this backend uses
-non-persistent storage in RAM.
+If the board supports persistent storage (i.e., the KConfig variable DATAMAN_PERSISTENT_STORAGE is set), the 'Default storage' backend uses a file on persistent storage. If not supported, this backend uses non-persistent storage in RAM.
 
 **Values:**
 
@@ -37154,9 +33307,7 @@ non-persistent storage in RAM.
 
 Enable factory calibration mode.
 
-If enabled, future sensor calibrations will be stored to /fs/mtd_caldata.
-Note: this is only supported on boards with a separate calibration storage
-/fs/mtd_caldata.
+If enabled, future sensor calibrations will be stored to /fs/mtd_caldata. Note: this is only supported on boards with a separate calibration storage /fs/mtd_caldata.
 
 **Values:**
 
@@ -37172,8 +33323,7 @@ Note: this is only supported on boards with a separate calibration storage
 
 Enable failure injection.
 
-If enabled allows MAVLink INJECT_FAILURE commands.
-WARNING: the failures can easily cause crashes and are to be used with caution!
+If enabled allows MAVLink INJECT_FAILURE commands. WARNING: the failures can easily cause crashes and are to be used with caution!
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -37183,10 +33333,7 @@ WARNING: the failures can easily cause crashes and are to be used with caution!
 
 Control if the vehicle has a barometer.
 
-Disable this if the board has no barometer, such as some of the Omnibus
-F4 SD variants.
-If disabled, the preflight checks will not check for the presence of a
-barometer.
+Disable this if the board has no barometer, such as some of the Omnibus F4 SD variants. If disabled, the preflight checks will not check for the presence of a barometer.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -37196,9 +33343,7 @@ barometer.
 
 Control if the vehicle has a GPS.
 
-Disable this if the system has no GPS.
-If disabled, the sensors hub will not process sensor_gps,
-and GPS will not be available for the rest of the system.
+Disable this if the system has no GPS. If disabled, the sensors hub will not process sensor_gps, and GPS will not be available for the rest of the system.
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -37208,8 +33353,7 @@ and GPS will not be available for the rest of the system.
 
 Control if and how many magnetometers are expected.
 
-0: System has no magnetometer, preflight checks should pass without one.
-1-N: Require the presence of N magnetometer sensors for check to pass.
+0: System has no magnetometer, preflight checks should pass without one. 1-N: Require the presence of N magnetometer sensors for check to pass.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -37219,9 +33363,7 @@ Control if and how many magnetometers are expected.
 
 Control if the vehicle has an airspeed sensor.
 
-Set this to 0 if the board has no airspeed sensor.
-If set to 0, the preflight checks will not check for the presence of an
-airspeed sensor.
+Set this to 0 if the board has no airspeed sensor. If set to 0, the preflight checks will not check for the presence of an airspeed sensor.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -37231,8 +33373,7 @@ airspeed sensor.
 
 Number of distance sensors to check being available.
 
-The preflight check will fail if fewer than this number of distance sensors with valid data is present.
-Disable the check with 0.
+The preflight check will fail if fewer than this number of distance sensors with valid data is present. Disable the check with 0.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -37248,28 +33389,11 @@ The preflight check will fail if fewer than this number of optical flow sensors 
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 1        |           | 0       |
 
-### SYS_HF_MAV (`INT32`) {#SYS_HF_MAV}
-
-Enable FMU SD card hardfault streaming.
-
-When this is enabled all the hardfaults on the SD card are streamed
-over MAVLink. This is useful for cases where the FMU does reset in-flight due
-to a hardfault and the SD card may not survive a crash.
-
-| Reboot | minValue | maxValue | increment | default     | unit |
-| ------ | -------- | -------- | --------- | ----------- | ---- |
-| &nbsp; |          |          |           | Enabled (1) |
-
 ### SYS_HITL (`INT32`) {#SYS_HITL}
 
 Enable HITL/SIH mode on next boot.
 
-While enabled the system will boot in Hardware-In-The-Loop (HITL)
-or Simulation-In-Hardware (SIH) mode and not enable all sensors and checks.
-When disabled the same vehicle can be flown normally.
-Set to 'external HITL', if the system should perform as if it were a real
-vehicle (the only difference to a real system is then only the parameter
-value, which can be used for log analysis).
+While enabled the system will boot in Hardware-In-The-Loop (HITL) or Simulation-In-Hardware (SIH) mode and not enable all sensors and checks. When disabled the same vehicle can be flown normally. Set to 'external HITL', if the system should perform as if it were a real vehicle (the only difference to a real system is then only the parameter value, which can be used for log analysis).
 
 **Values:**
 
@@ -37286,10 +33410,7 @@ value, which can be used for log analysis).
 
 Parameter version.
 
-This is used internally only: an airframe configuration might set an expected
-parameter version value via PARAM_DEFAULTS_VER. This is checked on bootup
-against SYS_PARAM_VER, and if they do not match, parameters are reset and
-reloaded from the airframe configuration.
+This is used internally only: an airframe configuration might set an expected parameter version value via PARAM_DEFAULTS_VER. This is checked on bootup against SYS_PARAM_VER, and if they do not match, parameters are reset and reloaded from the airframe configuration.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -39491,14 +35612,6 @@ UAVCAN CAN bus bitrate.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 20000    | 1000000  |           | 1000000 |
 
-### CANNODE_NODE_ID (`INT32`) {#CANNODE_NODE_ID}
-
-UAVCAN CAN node ID (0 for dynamic allocation).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 127      |           | 0       |
-
 ### CANNODE_PUB_IMU (`INT32`) {#CANNODE_PUB_IMU}
 
 Enable RawIMU pub.
@@ -39559,10 +35672,7 @@ UAVCAN CAN bus bitrate.
 
 UAVCAN fuel tank fuel type.
 
-This parameter defines the type of fuel used in the vehicle's fuel tank.
-0: Unknown
-1: Liquid (e.g., gasoline, diesel)
-2: Gas (e.g., hydrogen, methane, propane)
+This parameter defines the type of fuel used in the vehicle's fuel tank. 0: Unknown 1: Liquid (e.g., gasoline, diesel) 2: Gas (e.g., hydrogen, methane, propane)
 
 **Values:**
 
@@ -39588,10 +35698,7 @@ This parameter defines the maximum fuel capacity of the vehicle's fuel tank.
 
 UAVCAN mode.
 
-0 - UAVCAN disabled.
-1 - Enables support for UAVCAN sensors without dynamic node ID allocation and firmware update.
-2 - Enables support for UAVCAN sensors with dynamic node ID allocation and firmware update.
-3 - Enables support for UAVCAN sensors and actuators with dynamic node ID allocation and firmware update. Also sets the motor control outputs to UAVCAN.
+0 - UAVCAN disabled. 1 - Enables support for UAVCAN sensors without dynamic node ID allocation and firmware update. 2 - Enables support for UAVCAN sensors with dynamic node ID allocation and firmware update. 3 - Enables support for UAVCAN sensors and actuators with dynamic node ID allocation and firmware update. Also sets the motor control outputs to UAVCAN.
 
 **Values:**
 
@@ -39608,10 +35715,7 @@ UAVCAN mode.
 
 Which CAN interfaces to output ESC messages on.
 
-Since ESC messages are high priority and sent at a high rate, it is
-recommended to only enable the interfaces that are actually used.
-Otherwise, the ESC messages will arbitrate lower priority messages and
-starve other nodes on the bus.
+Since ESC messages are high priority and sent at a high rate, it is recommended to only enable the interfaces that are actually used. Otherwise, the ESC messages will arbitrate lower priority messages and starve other nodes on the bus.
 
 **Bitmask:**
 
@@ -39632,12 +35736,7 @@ starve other nodes on the bus.
 
 UAVCAN ANTI_COLLISION light operating mode.
 
-This parameter defines the minimum condition under which the system will command
-the ANTI_COLLISION lights on
-0 - Always off
-1 - When autopilot is armed
-2 - When autopilot is prearmed
-3 - Always on
+This parameter defines the minimum condition under which the system will command the ANTI_COLLISION lights on 0 - Always off 1 - When autopilot is armed 2 - When autopilot is prearmed 3 - Always on
 
 **Values:**
 
@@ -39654,12 +35753,7 @@ the ANTI_COLLISION lights on
 
 UAVCAN LIGHT_ID_LANDING light operating mode.
 
-This parameter defines the minimum condition under which the system will command
-the LIGHT_ID_LANDING lights on
-0 - Always off
-1 - When autopilot is armed
-2 - When autopilot is prearmed
-3 - Always on
+This parameter defines the minimum condition under which the system will command the LIGHT_ID_LANDING lights on 0 - Always off 1 - When autopilot is armed 2 - When autopilot is prearmed 3 - Always on
 
 **Values:**
 
@@ -39676,12 +35770,7 @@ the LIGHT_ID_LANDING lights on
 
 UAVCAN RIGHT_OF_WAY light operating mode.
 
-This parameter defines the minimum condition under which the system will command
-the RIGHT_OF_WAY lights on
-0 - Always off
-1 - When autopilot is armed
-2 - When autopilot is prearmed
-3 - Always on
+This parameter defines the minimum condition under which the system will command the RIGHT_OF_WAY lights on 0 - Always off 1 - When autopilot is armed 2 - When autopilot is prearmed 3 - Always on
 
 **Values:**
 
@@ -39698,12 +35787,7 @@ the RIGHT_OF_WAY lights on
 
 UAVCAN STROBE light operating mode.
 
-This parameter defines the minimum condition under which the system will command
-the STROBE lights on
-0 - Always off
-1 - When autopilot is armed
-2 - When autopilot is prearmed
-3 - Always on
+This parameter defines the minimum condition under which the system will command the STROBE lights on 0 - Always off 1 - When autopilot is armed 2 - When autopilot is prearmed 3 - Always on
 
 **Values:**
 
@@ -39720,7 +35804,7 @@ the STROBE lights on
 
 UAVCAN Node ID.
 
-Read the specs at https://dronecan.github.io/ to learn more about Node ID.
+Read the specs at http://uavcan.org to learn more about Node ID.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -39730,8 +35814,7 @@ Read the specs at https://dronecan.github.io/ to learn more about Node ID.
 
 publish Arming Status stream.
 
-Enable UAVCAN Arming Status stream publication
-uavcan::equipment::safety::ArmingStatus
+Enable UAVCAN Arming Status stream publication uavcan::equipment::safety::ArmingStatus
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39741,8 +35824,7 @@ uavcan::equipment::safety::ArmingStatus
 
 publish moving baseline data RTCM stream.
 
-Enable UAVCAN RTCM stream publication
-ardupilot::gnss::MovingBaselineData
+Enable UAVCAN RTCM stream publication ardupilot::gnss::MovingBaselineData
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39752,8 +35834,7 @@ ardupilot::gnss::MovingBaselineData
 
 publish RTCM stream.
 
-Enable UAVCAN RTCM stream publication
-uavcan::equipment::gnss::RTCMStream
+Enable UAVCAN RTCM stream publication uavcan::equipment::gnss::RTCMStream
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39783,10 +35864,7 @@ This parameter defines the minimum valid range for a rangefinder connected via U
 
 subscription airspeed.
 
-Enable UAVCAN airspeed subscriptions.
-uavcan::equipment::air_data::IndicatedAirspeed
-uavcan::equipment::air_data::TrueAirspeed
-uavcan::equipment::air_data::StaticTemperature
+Enable UAVCAN airspeed subscriptions. uavcan::equipment::air_data::IndicatedAirspeed uavcan::equipment::air_data::TrueAirspeed uavcan::equipment::air_data::StaticTemperature
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39796,9 +35874,7 @@ uavcan::equipment::air_data::StaticTemperature
 
 subscription barometer.
 
-Enable UAVCAN barometer subscription.
-uavcan::equipment::air_data::StaticPressure
-uavcan::equipment::air_data::StaticTemperature
+Enable UAVCAN barometer subscription. uavcan::equipment::air_data::StaticPressure uavcan::equipment::air_data::StaticTemperature
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39808,13 +35884,7 @@ uavcan::equipment::air_data::StaticTemperature
 
 subscription battery.
 
-Enable UAVCAN battery subscription.
-uavcan::equipment::power::BatteryInfo
-ardupilot::equipment::power::BatteryInfoAux
-cuav::equipment::power::CBAT
-0 - Disable
-1 - Use raw data. Recommended for Smart battery
-2 - Filter the data with internal battery library (unsupported with CBAT)
+Enable UAVCAN battery subscription. uavcan::equipment::power::BatteryInfo ardupilot::equipment::power::BatteryInfoAux 0 - Disable 1 - Use raw data. Recommended for Smart battery 2 - Filter the data with internal battery library
 
 **Values:**
 
@@ -39830,8 +35900,7 @@ cuav::equipment::power::CBAT
 
 subscription button.
 
-Enable UAVCAN button subscription.
-ardupilot::indication::Button
+Enable UAVCAN button subscription. ardupilot::indication::Button
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39841,8 +35910,7 @@ ardupilot::indication::Button
 
 subscription differential pressure.
 
-Enable UAVCAN differential pressure subscription.
-uavcan::equipment::air_data::RawAirData
+Enable UAVCAN differential pressure subscription. uavcan::equipment::air_data::RawAirData
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39872,10 +35940,7 @@ Enable UAVCAN fuel tank status subscription.
 
 subscription GPS.
 
-Enable UAVCAN GPS subscriptions.
-uavcan::equipment::gnss::Fix
-uavcan::equipment::gnss::Fix2
-uavcan::equipment::gnss::Auxiliary
+Enable UAVCAN GPS subscriptions. uavcan::equipment::gnss::Fix uavcan::equipment::gnss::Fix2 uavcan::equipment::gnss::Auxiliary
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -39885,8 +35950,7 @@ uavcan::equipment::gnss::Auxiliary
 
 subscription GPS Relative.
 
-Enable UAVCAN GPS Relative subscription.
-ardupilot::gnss::RelPosHeading
+Enable UAVCAN GPS Relative subscription. ardupilot::gnss::RelPosHeading
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
@@ -39896,8 +35960,7 @@ ardupilot::gnss::RelPosHeading
 
 subscription hygrometer.
 
-Enable UAVCAN hygrometer subscriptions.
-dronecan::sensors::hygrometer::Hygrometer
+Enable UAVCAN hygrometer subscriptions. dronecan::sensors::hygrometer::Hygrometer
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39907,8 +35970,7 @@ dronecan::sensors::hygrometer::Hygrometer
 
 subscription ICE.
 
-Enable UAVCAN internal combustion engine (ICE) subscription.
-uavcan::equipment::ice::reciprocating::Status
+Enable UAVCAN internal combustion engine (ICE) subscription. uavcan::equipment::ice::reciprocating::Status
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39918,8 +35980,7 @@ uavcan::equipment::ice::reciprocating::Status
 
 subscription IMU.
 
-Enable UAVCAN IMU subscription.
-uavcan::equipment::ahrs::RawIMU
+Enable UAVCAN IMU subscription. uavcan::equipment::ahrs::RawIMU
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39929,31 +35990,17 @@ uavcan::equipment::ahrs::RawIMU
 
 subscription magnetometer.
 
-Enable UAVCAN mag subscription.
-uavcan::equipment::ahrs::MagneticFieldStrength
-uavcan::equipment::ahrs::MagneticFieldStrength2
+Enable UAVCAN mag subscription. uavcan::equipment::ahrs::MagneticFieldStrength uavcan::equipment::ahrs::MagneticFieldStrength2
 
 | Reboot  | minValue | maxValue | increment | default     | unit |
 | ------- | -------- | -------- | --------- | ----------- | ---- |
 | &check; |          |          |           | Enabled (1) |
 
-### UAVCAN_SUB_MBD (`INT32`) {#UAVCAN_SUB_MBD}
-
-subscription MovingBaselineData.
-
-Enable UAVCAN MovingBaselineData subscription.
-ardupilot::gnss::MovingBaselineData
-
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
-
 ### UAVCAN_SUB_RNG (`INT32`) {#UAVCAN_SUB_RNG}
 
 subscription range finder.
 
-Enable UAVCAN range finder subscription.
-uavcan::equipment::range_sensor::Measurement
+Enable UAVCAN range finder subscription. uavcan::equipment::range_sensor::Measurement
 
 | Reboot  | minValue | maxValue | increment | default      | unit |
 | ------- | -------- | -------- | --------- | ------------ | ---- |
@@ -39961,37 +36008,50 @@ uavcan::equipment::range_sensor::Measurement
 
 ## UUV Attitude Control
 
-### UUV_MGM_PITCH (`FLOAT`) {#UUV_MGM_PITCH}
+### UUV_DIRCT_PITCH (`FLOAT`) {#UUV_DIRCT_PITCH}
 
-Pitch gain for manual inputs in manual control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.05    |
-
-### UUV_MGM_ROLL (`FLOAT`) {#UUV_MGM_ROLL}
-
-Roll gain for manual inputs in manual control mode.
+Direct pitch input.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.05    |
+| &nbsp; |          |          |           | 0.0     |
 
-### UUV_MGM_THRTL (`FLOAT`) {#UUV_MGM_THRTL}
+### UUV_DIRCT_ROLL (`FLOAT`) {#UUV_DIRCT_ROLL}
 
-Throttle gain for manual inputs in manual control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.1     |
-
-### UUV_MGM_YAW (`FLOAT`) {#UUV_MGM_YAW}
-
-Yaw gain for manual inputs in manual control mode.
+Direct roll input.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.05    |
+| &nbsp; |          |          |           | 0.0     |
+
+### UUV_DIRCT_THRUST (`FLOAT`) {#UUV_DIRCT_THRUST}
+
+Direct thrust input.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0.0     |
+
+### UUV_DIRCT_YAW (`FLOAT`) {#UUV_DIRCT_YAW}
+
+Direct yaw input.
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0.0     |
+
+### UUV_INPUT_MODE (`INT32`) {#UUV_INPUT_MODE}
+
+Select Input Mode.
+
+**Values:**
+
+- `0`: use Attitude Setpoints
+- `1`: Direct Feedthrough
+
+| Reboot | minValue | maxValue | increment | default | unit |
+| ------ | -------- | -------- | --------- | ------- | ---- |
+| &nbsp; |          |          |           | 0       |
 
 ### UUV_PITCH_D (`FLOAT`) {#UUV_PITCH_D}
 
@@ -40009,38 +36069,6 @@ Pitch proportional gain.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 4.0     |
 
-### UUV_RGM_PITCH (`FLOAT`) {#UUV_RGM_PITCH}
-
-Pitch gain for manual inputs in rate control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 100.0   |
-
-### UUV_RGM_ROLL (`FLOAT`) {#UUV_RGM_ROLL}
-
-Roll gain for manual inputs in rate control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 100.0   |
-
-### UUV_RGM_THRTL (`FLOAT`) {#UUV_RGM_THRTL}
-
-Throttle gain for manual inputs in rate control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 10.0    |
-
-### UUV_RGM_YAW (`FLOAT`) {#UUV_RGM_YAW}
-
-Yaw gain for manual inputs in rate control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 100.0   |
-
 ### UUV_ROLL_D (`FLOAT`) {#UUV_ROLL_D}
 
 Roll differential gain.
@@ -40056,70 +36084,6 @@ Roll proportional gain.
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 4.0     |
-
-### UUV_SGM_PITCH (`FLOAT`) {#UUV_SGM_PITCH}
-
-Pitch gain for manual inputs in attitude control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.5     |
-
-### UUV_SGM_ROLL (`FLOAT`) {#UUV_SGM_ROLL}
-
-Roll gain for manual inputs in attitude control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.5     |
-
-### UUV_SGM_THRTL (`FLOAT`) {#UUV_SGM_THRTL}
-
-Throttle gain for manual inputs in attitude control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.1     |
-
-### UUV_SGM_YAW (`FLOAT`) {#UUV_SGM_YAW}
-
-Yaw gain for manual inputs in attitude control mode.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      |          |           | 0.5     |
-
-### UUV_SP_MAX_AGE (`FLOAT`) {#UUV_SP_MAX_AGE}
-
-Maximum time (in seconds) before resetting setpoint.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 2.0     |
-
-### UUV_STICK_MODE (`INT32`) {#UUV_STICK_MODE}
-
-Stick mode selector (0=Heave/sway control, roll/pitch leveled; 1=Pitch/roll control).
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 1        |           | 0       |
-
-### UUV_THRUST_SAT (`FLOAT`) {#UUV_THRUST_SAT}
-
-UUV Thrust setpoint Saturation.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 1.0      |           | 0.1     |
-
-### UUV_TORQUE_SAT (`FLOAT`) {#UUV_TORQUE_SAT}
-
-UUV Torque setpoint Saturation.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0.0      | 1.0      |           | 0.3     |
 
 ### UUV_YAW_D (`FLOAT`) {#UUV_YAW_D}
 
@@ -40187,43 +36151,14 @@ Gain of P controller Z.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; |          |          |           | 1.0     |
 
-### UUV_PGM_VEL (`FLOAT`) {#UUV_PGM_VEL}
-
-Gain for position control velocity setpoint update.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0.5     |
-
-### UUV_POS_MODE (`INT32`) {#UUV_POS_MODE}
-
-Stabilization mode(1) or Position Control(0).
-
-**Values:**
-
-- `0`: Moves position setpoint in world frame
-- `1`: Moves position setpoint in body frame
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 1       |
-
-### UUV_POS_STICK_DB (`FLOAT`) {#UUV_POS_STICK_DB}
-
-Deadband for changing position setpoint.
-
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0.1     |
-
 ### UUV_STAB_MODE (`INT32`) {#UUV_STAB_MODE}
 
 Stabilization mode(1) or Position Control(0).
 
 **Values:**
 
-- `0`: Tracks previous attitude setpoint
-- `1`: Tracks horizontal attitude (allows yaw change)
+- `0`: Position Control
+- `1`: Stabilization Mode
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -40346,11 +36281,7 @@ The orientation of the sensor relative to the forward direction of the body fram
 
 uXRCE-DDS Agent IP address.
 
-If ethernet is enabled and is the selected configuration for uXRCE-DDS,
-the selected Agent IP address will be set and used.
-Decimal dot notation is not supported. IP address must be provided
-in int32 format. For example, 192.168.1.2 is mapped to -1062731518;
-127.0.0.1 is mapped to 2130706433.
+If ethernet is enabled and is the selected configuration for uXRCE-DDS, the selected Agent IP address will be set and used. Decimal dot notation is not supported. IP address must be provided in int32 format. For example, 192.168.1.2 is mapped to -1062731518; 127.0.0.1 is mapped to 2130706433.
 
 | Reboot  | minValue | maxValue | increment | default    | unit |
 | ------- | -------- | -------- | --------- | ---------- | ---- |
@@ -40396,31 +36327,17 @@ uXRCE-DDS domain ID
 
 uXRCE-DDS session key.
 
-uXRCE-DDS key, must be different from zero.
-In a single agent - multi client configuration, each client
-must have a unique session key.
+uXRCE-DDS key, must be different from zero. In a single agent - multi client configuration, each client must have a unique session key.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
 | &check; |          |          |           | 1       |
 
-### UXRCE_DDS_NS_IDX (`INT32`) {#UXRCE_DDS_NS_IDX}
-
-Define an index-based message namespace.
-
-Defines an index-based namespace for DDS messages, e.g, uav_0, uav_1, up to uav_9999
-A value less than zero leaves the namespace empty
-
-| Reboot  | minValue | maxValue | increment | default | unit |
-| ------- | -------- | -------- | --------- | ------- | ---- |
-| &check; | -1       | 9999     |           | -1      |
-
 ### UXRCE_DDS_PRT (`INT32`) {#UXRCE_DDS_PRT}
 
 uXRCE-DDS UDP port.
 
-If ethernet is enabled and is the selected configuration for uXRCE-DDS,
-the selected UDP port will be set and used.
+If ethernet is enabled and is the selected configuration for uXRCE-DDS, the selected UDP port will be set and used.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -40430,11 +36347,7 @@ the selected UDP port will be set and used.
 
 uXRCE-DDS participant configuration.
 
-Set the participant configuration on the Agent's system.
-0: Use the default configuration.
-1: Restrict messages to localhost
-(use in combination with ROS_LOCALHOST_ONLY=1).
-2: Use a custom participant with the profile name "px4_participant".
+Set the participant configuration on the Agent's system. 0: Use the default configuration. 1: Restrict messages to localhost (use in combination with ROS_LOCALHOST_ONLY=1). 2: Use a custom participant with the profile name "px4_participant".
 
 **Values:**
 
@@ -40450,8 +36363,7 @@ Set the participant configuration on the Agent's system.
 
 RX rate timeout configuration.
 
-Specifies after how many seconds without receiving data the DDS connection is reestablished.
-A value less than one disables the RX rate timeout.
+Specifies after how many seconds without receiving data the DDS connection is reestablished. A value less than one disables the RX rate timeout.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -40481,8 +36393,7 @@ When enabled, uxrce_dds_client will synchronize the timestamps of the incoming a
 
 TX rate timeout configuration.
 
-Specifies after how many seconds without sending data the DDS connection is reestablished.
-A value less than one disables the TX rate timeout.
+Specifies after how many seconds without sending data the DDS connection is reestablished. A value less than one disables the TX rate timeout.
 
 | Reboot  | minValue | maxValue | increment | default | unit |
 | ------- | -------- | -------- | --------- | ------- | ---- |
@@ -40808,7 +36719,7 @@ Time in seconds it takes to tilt form VT_TILT_FW to VT_TILT_MC.
 
 ### VT_B_DEC_I (`FLOAT`) {#VT_B_DEC_I}
 
-Backtransition deceleration setpoint to tilt I gain.
+Backtransition deceleration setpoint to pitch I gain.
 
 | Reboot | minValue | maxValue | increment | default | unit    |
 | ------ | -------- | -------- | --------- | ------- | ------- |
@@ -40818,8 +36729,7 @@ Backtransition deceleration setpoint to tilt I gain.
 
 Approximate deceleration during back transition.
 
-Used to calculate back transition distance in an auto mode.
-For standard vtol and tiltrotors a controller is used to track this value during the transition.
+Used to calculate back transition distance in an auto mode. For standard vtol and tiltrotors a controller is used to track this value during the transition.
 
 | Reboot | minValue | maxValue | increment | default | unit  |
 | ------ | -------- | -------- | --------- | ------- | ----- |
@@ -40859,12 +36769,7 @@ If set to 1 the control surfaces are locked at the disarmed value in multicopter
 
 Use fixed-wing actuation in hover to accelerate forward.
 
-Prevents downforce from pitching the body down when facing wind.
-Uses puller/pusher (standard VTOL), or forward-tilt (tiltrotor VTOL) to accelerate forward instead.
-Only active if demanded pitch is below VT_PITCH_MIN.
-Use VT_FWD_THRUST_SC to tune it.
-Descend mode is treated as Landing too.
-Only active (if enabled) in height-rate controlled modes.
+Prevents downforce from pitching the body down when facing wind. Uses puller/pusher (standard VTOL), or forward-tilt (tiltrotor VTOL) to accelerate forward instead. Only active if demanded pitch is below VT_PITCH_MIN. Use VT_FWD_THRUST_SC to tune it. Descend mode is treated as Landing too. Only active (if enabled) in height-rate controlled modes.
 
 **Values:**
 
@@ -40884,8 +36789,7 @@ Only active (if enabled) in height-rate controlled modes.
 
 Fixed-wing actuation thrust scale in hover.
 
-Scale applied to the demanded pitch (below VT_PITCH_MIN) to get the fixed-wing forward actuation in hover mode.
-Enabled via VT_FWD_THRUST_EN.
+Scale applied to the demanded pitch (below VT_PITCH_MIN) to get the fixed-wing forward actuation in hover mode. Enabled via VT_FWD_THRUST_EN.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -40895,9 +36799,7 @@ Enabled via VT_FWD_THRUST_EN.
 
 Differential thrust in forwards flight.
 
-Enable differential thrust seperately for roll, pitch, yaw in forward (fixed-wing) mode.
-The effectiveness of differential thrust around the corresponding axis can be
-tuned by setting VT_FW_DIFTHR_S_R / VT_FW_DIFTHR_S_P / VT_FW_DIFTHR_S_Y.
+Enable differential thrust seperately for roll, pitch, yaw in forward (fixed-wing) mode. The effectiveness of differential thrust around the corresponding axis can be tuned by setting VT_FW_DIFTHR_S_R / VT_FW_DIFTHR_S_P / VT_FW_DIFTHR_S_Y.
 
 **Bitmask:**
 
@@ -40943,9 +36845,7 @@ Differential thrust in forward flight is enabled via VT_FW_DIFTHR_EN.
 
 Quad-chute altitude.
 
-Minimum altitude for fixed-wing flight. When the vehicle is in fixed-wing mode
-and the altitude drops below this altitude (relative altitude above local origin),
-it will instantly switch back to MC mode and execute behavior defined in COM_QC_ACT.
+Minimum altitude for fixed-wing flight. When the vehicle is in fixed-wing mode and the altitude drops below this altitude (relative altitude above local origin), it will instantly switch back to MC mode and execute behavior defined in COM_QC_ACT.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -40955,9 +36855,7 @@ it will instantly switch back to MC mode and execute behavior defined in COM_QC_
 
 Quad-chute maximum height.
 
-Maximum height above the ground (if available, otherwise above
-Home if available, otherwise above the local origin) where triggering a quad-chute is possible.
-At high altitudes there is a big risk to deplete the battery and therefore crash if quad-chuting there.
+Maximum height above the ground (if available, otherwise above Home if available, otherwise above the local origin) where triggering a quad-chute is possible. At high altitudes there is a big risk to deplete the battery and therefore crash if quad-chuting there.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -40967,9 +36865,7 @@ At high altitudes there is a big risk to deplete the battery and therefore crash
 
 Quad-chute max pitch threshold.
 
-Absolute pitch threshold for quad-chute triggering in FW mode.
-Above this the vehicle will transition back to MC mode and execute behavior defined in COM_QC_ACT.
-Set to 0 do disable this threshold.
+Absolute pitch threshold for quad-chute triggering in FW mode. Above this the vehicle will transition back to MC mode and execute behavior defined in COM_QC_ACT. Set to 0 do disable this threshold.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -40979,9 +36875,7 @@ Set to 0 do disable this threshold.
 
 Quad-chute max roll threshold.
 
-Absolute roll threshold for quad-chute triggering in FW mode.
-Above this the vehicle will transition back to MC mode and execute behavior defined in COM_QC_ACT.
-Set to 0 do disable this threshold.
+Absolute roll threshold for quad-chute triggering in FW mode. Above this the vehicle will transition back to MC mode and execute behavior defined in COM_QC_ACT. Set to 0 do disable this threshold.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41009,9 +36903,7 @@ Target throttle value for the transition to fixed-wing flight.
 
 Airspeed-less front transition time (open loop).
 
-The duration of the front transition when there is no airspeed feedback available.
-When airspeed is used, transition timeout is declared if airspeed does not
-reach VT_ARSP_BLEND after this time.
+The duration of the front transition when there is no airspeed feedback available. When airspeed is used, transition timeout is declared if airspeed does not reach VT_ARSP_BLEND after this time.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41021,31 +36913,27 @@ reach VT_ARSP_BLEND after this time.
 
 Minimum pitch angle during hover landing.
 
-Overrides VT_PITCH_MIN when the vehicle is in LAND mode (hovering).
-During landing it can be beneficial to reduce the pitch angle to reduce the generated lift in head wind.
+Overrides VT_PITCH_MIN when the vehicle is in LAND mode (hovering). During landing it can be beneficial to reduce the pitch angle to reduce the generated lift in head wind.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -10.0    | 45.0     | 0.1       | 0.0     | deg  |
+| &nbsp; | -10.0    | 45.0     | 0.1       | -5.0    | deg  |
 
 ### VT_PITCH_MIN (`FLOAT`) {#VT_PITCH_MIN}
 
 Minimum pitch angle during hover.
 
-Any pitch setpoint below this value is translated to a forward force by the fixed-wing forward actuation if
-VT_FWD_TRHUST_EN is set.
+Any pitch setpoint below this value is translated to a forward force by the fixed-wing forward actuation if VT_FWD_TRHUST_EN is set.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | -10.0    | 45.0     | 0.1       | 0.0     | deg  |
+| &nbsp; | -10.0    | 45.0     | 0.1       | -5.0    | deg  |
 
 ### VT_PSHER_SLEW (`FLOAT`) {#VT_PSHER_SLEW}
 
 Pusher throttle ramp up slew rate.
 
-Defines the slew rate of the puller/pusher throttle during transitions.
-Zero will deactivate the slew rate limiting and thus produce an instant throttle
-rise to the transition throttle VT_F_TRANS_THR.
+Defines the slew rate of the puller/pusher throttle during transitions. Zero will deactivate the slew rate limiting and thus produce an instant throttle rise to the transition throttle VT_F_TRANS_THR.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41055,11 +36943,7 @@ rise to the transition throttle VT_F_TRANS_THR.
 
 Quad-chute uncommanded descent threshold.
 
-Altitude error threshold for quad-chute triggering during fixed-wing flight.
-The check is only active if altitude is controlled and the vehicle is below the current altitude reference.
-The altitude error is relative to the highest altitude the vehicle has achieved since it has flown below the current
-altitude reference.
-Set to 0 do disable.
+Altitude error threshold for quad-chute triggering during fixed-wing flight. The check is only active if altitude is controlled and the vehicle is below the current altitude reference. The altitude error is relative to the highest altitude the vehicle has achieved since it has flown below the current altitude reference. Set to 0 do disable.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41069,12 +36953,7 @@ Set to 0 do disable.
 
 Quad-chute transition altitude loss threshold.
 
-Altitude loss threshold for quad-chute triggering during VTOL transition to fixed-wing flight
-in altitude-controlled flight modes.
-Active until 5s after completing transition to fixed-wing.
-If the current altitude is more than this value below the altitude at the beginning of the
-transition, it will instantly switch back to MC mode and execute behavior defined in COM_QC_ACT.
-Set to 0 do disable this threshold.
+Altitude loss threshold for quad-chute triggering during VTOL transition to fixed-wing flight in altitude-controlled flight modes. Active until 5s after completing transition to fixed-wing. If the current altitude is more than this value below the altitude at the beginning of the transition, it will instantly switch back to MC mode and execute behavior defined in COM_QC_ACT. Set to 0 do disable this threshold.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41234,12 +37113,7 @@ The baud rate (in bits per second) used by the serial port connected with IQUART
 
 Module Param - The module's control mechanism.
 
-PWM Mode: Commands a fraction of battery voltage. This changes as the battery voltage changes.
-This is the least safe mode because the upper throttle limit is determined by the battery voltage.
-Voltage Mode: Commands a voltage. The motor will behave the same way throughout the life of a battery, assuming the commanded voltage is less than the battery voltage.
-You must set the MAX_VOLTS parameter.
-Velocity Mode: Closed-loop, commands a velocity. The controller will adjust the applied voltage so that the motor spins at the commanded velocity.
-This mode has faster reaction times. Only use this if you know the properties of your propeller. You must set the MAX_VELOCITY parameter.
+PWM Mode: Commands a fraction of battery voltage. This changes as the battery voltage changes. This is the least safe mode because the upper throttle limit is determined by the battery voltage. Voltage Mode: Commands a voltage. The motor will behave the same way throughout the life of a battery, assuming the commanded voltage is less than the battery voltage. You must set the MAX_VOLTS parameter. Velocity Mode: Closed-loop, commands a velocity. The controller will adjust the applied voltage so that the motor spins at the commanded velocity. This mode has faster reaction times. Only use this if you know the properties of your propeller. You must set the MAX_VELOCITY parameter.
 
 **Values:**
 
@@ -41255,8 +37129,7 @@ This mode has faster reaction times. Only use this if you know the properties of
 
 The triggered behavior sent to the motors on PX4 disarm.
 
-The behavior triggered when the flight controller disarms. You have the option to trigger your motors' disarm behaviors, set all motors to coast,
-or set a predefined throttle setpoint
+The behavior triggered when the flight controller disarms. You have the option to trigger your motors' disarm behaviors, set all motors to coast, or set a predefined throttle setpoint
 
 **Values:**
 
@@ -41282,8 +37155,7 @@ This is the velocity that will be sent to all motors when PX4 is disarmed and DI
 
 Module Param - If the flight controller uses 2D or 3D communication.
 
-The FC and the ESC must agree upon the meaning of the signal coming out of the ESC. When FCs are in 3D mode
-they re-map negative signals. This parameter keeps the FC and ESC in agreement.
+The FC and the ESC must agree upon the meaning of the signal coming out of the ESC. When FCs are in 3D mode they re-map negative signals. This parameter keeps the FC and ESC in agreement.
 
 **Values:**
 
@@ -41356,8 +37228,7 @@ This sets the max pulsing voltage limit when in Voltage Limit Mode.
 
 Module Param - 0 = Supply Voltage Mode, 1 = Voltage Limit Mode.
 
-Supply Voltage Mode means that the maximum voltage applied to pulsing is the supplied voltage. Voltage Limit Mode
-indicates that PULSE_VOLT_LIM is the maximum allowed voltage to apply towards pulsing.
+Supply Voltage Mode means that the maximum voltage applied to pulsing is the supplied voltage. Voltage Limit Mode indicates that PULSE_VOLT_LIM is the maximum allowed voltage to apply towards pulsing.
 
 **Values:**
 
@@ -41372,8 +37243,7 @@ indicates that PULSE_VOLT_LIM is the maximum allowed voltage to apply towards pu
 
 Reinitialize the target module's values into the PX4 parameters.
 
-Setting this value to true will reinitialize PX4's IQUART connected parameters to the value stored on the currently targeted motor.
-This is especially useful if your flight controller powered on before your connected modules
+Setting this value to true will reinitialize PX4's IQUART connected parameters to the value stored on the currently targeted motor. This is especially useful if your flight controller powered on before your connected modules
 
 | Reboot | minValue | maxValue | increment | default      | unit |
 | ------ | -------- | -------- | --------- | ------------ | ---- |
@@ -41492,9 +37362,7 @@ This offsets where the pulse starts around the motor to allow for propeller mech
 
 The Module ID of the module you would like to communicate with.
 
-This is the value used as the target module ID of all configuration parameters (not operational parameters). The Vertiq module with the
-module ID matching this value will react to all get and set requests from PX4. Any Vertiq client made with dynamic object IDs should
-use this value to instantiate itself.
+This is the value used as the target module ID of all configuration parameters (not operational parameters). The Vertiq module with the module ID matching this value will react to all get and set requests from PX4. Any Vertiq client made with dynamic object IDs should use this value to instantiate itself.
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
@@ -41544,15 +37412,13 @@ The encoder angle at which theta is zero. Adjust this number to change the locat
 
 ### ZENOH_ENABLE (`INT32`) {#ZENOH_ENABLE}
 
-Enable Zenoh.
+Zenoh Enable.
 
-Set true (1) to start the Zenoh driver module (a.k.a the "Zenoh-Pico Node").
-See https://docs.px4.io/main/en/middleware/zenoh and
-https://docs.px4.io/main/en/modules/modules_driver.html#zenoh
+Zenoh
 
-| Reboot  | minValue | maxValue | increment | default      | unit |
-| ------- | -------- | -------- | --------- | ------------ | ---- |
-| &check; |          |          |           | Disabled (0) |
+| Reboot  | minValue | maxValue | increment | default | unit |
+| ------- | -------- | -------- | --------- | ------- | ---- |
+| &check; |          |          |           | 0       |
 
 ## Miscellaneous
 
@@ -41622,18 +37488,15 @@ Lightware SF1xx/SF20/LW20 Operation Mode.
 | ------ | -------- | -------- | --------- | ------- | ---- |
 | &nbsp; | 0        | 2        |           | 1       |
 
-### SPC_VEHICLE_RESP (`FLOAT`) {#SPC_VEHICLE_RESP}
+### UUV_SKIP_CTRL (`INT32`) {#UUV_SKIP_CTRL}
 
-SPC_VEHICLE_RESP.
+Skip the controller.
 
-| Reboot | minValue | maxValue | increment | default | unit |
-| ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; |          |          |           | 0.5     |
+**Values:**
 
-### ZENOH_DOMAIN_ID (`INT32`) {#ZENOH_DOMAIN_ID}
-
-ROS2 RMW_ZENOH_CPP Domain id.
+- `0`: use the module's controller
+- `1`: skip the controller and feedthrough the setpoints
 
 | Reboot | minValue | maxValue | increment | default | unit |
 | ------ | -------- | -------- | --------- | ------- | ---- |
-| &nbsp; | 0        | 232      |           | 0       |
+| &nbsp; |          |          |           | 0       |

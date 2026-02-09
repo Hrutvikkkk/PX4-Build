@@ -127,10 +127,6 @@ commander <command> [arguments...]
 
    check         Run preflight checks
 
-   safety        Change prearm safety state
-     on|off      [on] to activate safety, [off] to deactivate safety and allow
-                 control surface movements
-
    arm
      [-f]        Force arming (do not run preflight checks)
 
@@ -144,22 +140,19 @@ commander <command> [arguments...]
    transition    VTOL transition
 
    mode          Change flight mode
-     manual|acro|offboard|stabilized|altctl|posctl|altitude_cruise|position:slow
-                 |auto:mission|auto:loiter|auto:rtl|auto:takeoff|auto:land|auto:
-                 precland|ext1 Flight mode
+     manual|acro|offboard|stabilized|altctl|posctl|position:slow|auto:mission|au
+                 to:loiter|auto:rtl|auto:takeoff|auto:land|auto:precland|ext1
+                 Flight mode
 
    pair
 
-   termination
+   lockdown
      on|off      Turn lockdown on or off
 
    set_ekf_origin
      lat, lon, alt Origin Latitude, Longitude, Altitude
 
    lat|lon|alt   Origin latitude longitude altitude
-
-   set_heading   Set current heading
-     heading     degrees from True North [0 360]
 
    poweroff      Power off board (if supported)
 
@@ -282,33 +275,6 @@ Source: [modules/gyro_fft](https://github.com/PX4/PX4-Autopilot/tree/main/src/mo
 gyro_fft <command> [arguments...]
  Commands:
    start
-
-   stop
-
-   status        print status info
-```
-
-## hardfault_stream
-
-Source: [modules/hardfault_stream](https://github.com/PX4/PX4-Autopilot/tree/main/src/modules/hardfault_stream)
-
-### Description
-
-Background process that streams the latest hardfault via MAVLink.
-
-The module is especially useful when it is necessary to quickly push a hard fault to the ground station.
-This is useful in cases where the drone experiences a hard fault during flight.
-It ensures that some data is retained in case the permanent storage is destroyed during a crash.
-
-To reliably stream, it is necessary to send the STATUSTEXT message via MAVLink at a
-high enough frequency. The recommended frequency is 10 Hz or higher.
-
-### Usage {#hardfault_stream_usage}
-
-```
-hardfault_stream <command> [arguments...]
- Commands:
-   start         Start the background task
 
    stop
 
@@ -1069,9 +1035,7 @@ uxrce_dds_client <command> [arguments...]
                  values: <IP>
      [-p <val>]  Agent listening port. If not provided, defaults to
                  UXRCE_DDS_PRT
-     [-n <val>]  Client DDS namespace. If not provided but UXRCE_DDS_NS_IDX is
-                 between 0 and 9999 inclusive, then uav_ + UXRCE_DDS_NS_IDX will
-                 be used
+     [-n <val>]  Client DDS namespace
 
    stop
 
