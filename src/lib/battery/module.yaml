@@ -183,3 +183,18 @@ parameters:
             decimal: 2
             increment: 0.1
             default: 15
+
+        BAT_TEMP_MAX:
+            description:
+                short: Maximum battery temperature
+                long: |
+                    The temperature at which a battery over-temperature fault
+                    will be declared, warning the user and advising immediate
+                    landing. Note that depending on the vehicle setup, this is
+                    the battery or the power module temperature.
+            type: float
+            unit: celcius
+            min: 0.0
+            decimal: 1
+            increment: 1.0
+            default: 10000.0
