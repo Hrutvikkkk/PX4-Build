@@ -147,6 +147,7 @@ protected:
 		param_t emergen_thr;
 		param_t source;
 		param_t bat_avrg_current;
+		param_t temp_max;
 	} _param_handles{};
 
 	struct {
@@ -159,6 +160,7 @@ protected:
 		float emergen_thr;
 		int32_t source;
 		float bat_avrg_current;
+		float temp_max;
 	} _params{};
 
 	const int _index;
